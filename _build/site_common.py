@@ -57,7 +57,7 @@ def apply_frame(source):
     source = re.sub(r'(<a [^>]*class="nav-cta"[^>]*?)aria-label="[^"]*">[^<]*</a>', r'\1' + label, source)
     source = re.sub(r'(class="nav-brand-icon"><img src=")[^"]*("[^>]*?)(?: width="\d+" height="\d+")?>', r'\1/assets/logo-96.webp\2 width="32" height="32">', source)
     source = re.sub(r'(<nav class="footer-nav" aria-label="Seitenübersicht") style="[^"]*"', r'\1', source)
-    return re.sub(r'/assets/site-enhancements\.css\?v=\d+', '/assets/site-enhancements.css?v=20261223', source)
+    return re.sub(r'/assets/site-enhancements\.css\?v=\d+', '/assets/site-enhancements.css?v=20261224', source)
 
 def normalize_html(source, path):
     replacements = {
@@ -110,9 +110,9 @@ def normalize_html(source, path):
                 points = threshold['minPct'] / 100 * float(maximum.get('value', '100'))
                 points_text = f'{points:.4f}'.rstrip('0').rstrip('.').replace('.', ',')
                 value = threshold['grade']
-                display = NP_MAP[value] if primary or path.parent.name == 'punkte-in-noten' else str(value) + ' <span class="grade-label">' + NP_MAP[value] + '</span>'
-                rows.append(f'<tr><td><div class="grade-cell"><span class="grade-name">{display}</span></div></td><td>{points_text} Punkte <span class="grade-label">({threshold["minPct"]} %)</span></td></tr>')
-            source = replace_element(source, '#tableBody', '<tbody id="tableBody">\n' + '\n'.join(rows) + '\n</tbody>')
+                display = NP_MAP[value] if primary or path.parent.name == 'punkte-in-noten' else str(value) + '</span> <span class="grade-label">' + NP_MAP[value]
+                rows.append(f'<tr><td><div class="grade-cell"><span class="grade-name">{display}</span></div></td><td><span class="grade-points">{points_text} Punkte</span> <span class="grade-percent">({threshold["minPct"]} %)</span></td></tr>')
+            source = replace_element(source, '#tableBody', '<tbody id="tableBody" class="stufen16">\n' + '\n'.join(rows) + '\n</tbody>')
         if 'data-preset-validation' not in source:
             # Load the tiny local number parser before any inline calculator.
             source = source.replace('<script src="/assets/calculations.js"></script>', '')
@@ -163,7 +163,7 @@ def normalize_html(source, path):
         source = re.sub(r'(<button\b[^>]*class="[^"]*nav-toggle[^>]*>)', '<a class="nav-app-mobile" href="/#app-download" aria-label="App laden für iPhone, iPad und Android">App laden</a>\n        '+r'\1', source, count=1)
     source = apply_frame(source)
     if '/assets/site-enhancements.css' not in source:
-        source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261223">\n</head>')
+        source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">\n</head>')
 
     # One factual, platform-specific price line accompanies each download area.
     soup = BeautifulSoup(source, 'html.parser')

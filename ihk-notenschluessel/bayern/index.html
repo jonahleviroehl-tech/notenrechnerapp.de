@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="rechner">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>IHK-Notenschlüssel Bayern — Punkte in Note umrechnen | Der Notenrechner</title>
   <meta name="description" content="IHK-Notenschlüssel für Bayern: Punkte sofort in Note (1,0–6,0) umrechnen. Bestanden ab 50 %. Übersicht aller IHK-Kammern in Bayern.">
   <meta property="og:title" content="IHK-Notenschlüssel Bayern — Punkte in Note umrechnen | Der Notenrechner">
@@ -124,139 +125,6 @@
   ]
 }
   </script>
-  <style>
-:root {
-  --primary: #2F60C0; --primary-light: #6B94E0; --primary-dark: #1F4A9C;
-  --primary-50: #EEF3FB; --primary-100: #DCE5F5;
-  --bg: #F7F6F3; --card: #FFFFFF; --surface-subtle: #F1EFEA;
-  --text: #0F0F10; --text-secondary: #3B3B3F; --text-muted: #6E6E73;
-  --border: #E8E6E1; --border-light: #F1EFEA;
-  --grade-1: #15803D; --grade-1-bg: #E6F2EA;
-  --grade-2: #4D7C0F; --grade-2-bg: #EFF1E2;
-  --grade-3: #A16207; --grade-3-bg: #F8EFE0;
-  --grade-4: #C2410C; --grade-4-bg: #FAEADD;
-  --grade-5: #B91C1C; --grade-5-bg: #F7E6E6;
-  --shadow-card: 0 1px 2px rgba(15,15,16,0.04), 0 0 0 1px rgba(15,15,16,0.04);
-  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 999px;
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --nav-height: 72px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; }
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
-
-.nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 1000; isolation: isolate; }
-.nav::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.92); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); box-shadow: 0 1px 0 var(--border); z-index: -1; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav::before { background: #ffffff; } }
-.nav-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
-.nav-brand { font-size: 18px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 10px; z-index: 1001; }
-.nav-brand-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); overflow: hidden; flex-shrink: 0; }
-.nav-brand-icon img { width: 100%; height: 100%; object-fit: cover; }
-.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-.nav-links a { font-size: 15px; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
-.nav-links a:hover { color: var(--primary); }
-.nav-links a.active { color: var(--primary); font-weight: 600; }
-.nav-links a.nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px 0 18px; height: 36px; min-height: 0; line-height: 1; white-space: nowrap; background: var(--primary); color: white !important; border-radius: var(--radius-pill); font-size: 15px; font-weight: 700; transition: background 0.15s, transform 0.15s; }
-.nav-links a.nav-cta svg { width: 13px; height: 15px; flex-shrink: 0; display: block; }
-.nav-links a.nav-cta:hover { background: var(--primary-dark); color: white !important; transform: translateY(-1px); }
-.nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 10px; min-width: 44px; min-height: 44px; justify-content: center; align-items: center; z-index: 1001; }
-.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
-.nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-toggle.active span:nth-child(2) { opacity: 0; }
-.nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-@media (max-width: 768px) {
-  .nav-toggle { display: flex; }
-  .nav-links { position: fixed; top: var(--nav-height); left: 0; right: 0; bottom: 0; z-index: 1100; background: #ffffff; flex-direction: column; justify-content: center; gap: 24px; padding: 0 24px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease-out; }
-  .nav-links.open { opacity: 1; pointer-events: all; }
-  .nav-links a { font-size: 20px; font-weight: 600; }
-  .nav-links a.nav-cta { height: 46px; padding: 0 30px 0 26px; font-size: 17px; gap: 10px; }
-  .nav-links a.nav-cta svg { width: 15px; height: 17px; }
-}
-
-.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-.tool-hero { padding-top: calc(var(--nav-height) + 40px); padding-bottom: 32px; background: linear-gradient(180deg, var(--bg) 0%, #FBFAF6 100%); border-bottom: 1px solid var(--border); }
-.breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.breadcrumbs a { color: var(--text-secondary); transition: color 0.15s; }
-.breadcrumbs a:hover { color: var(--primary); }
-.breadcrumbs span[aria-current] { color: var(--text); font-weight: 500; }
-.tool-hero-header { text-align: center; margin-bottom: 32px; }
-.tool-hero-header h1 { font-size: clamp(28px, 4.5vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 12px; }
-.tool-hero-header h1 span { color: var(--primary); }
-.tool-hero-sub { font-size: 17px; color: var(--text-secondary); max-width: 580px; margin: 0 auto; }
-
-/* Calculator (small variant) */
-.calc { max-width: 720px; margin: 0 auto; }
-.calc-card { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 26px 26px 22px; }
-.calc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-@media (max-width: 480px) { .calc-controls { grid-template-columns: 1fr; } }
-.calc-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 6px; }
-.calc-input { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-family: var(--font); font-size: 17px; font-weight: 600; color: var(--text); background: var(--bg); font-variant-numeric: tabular-nums; transition: border-color 0.15s, box-shadow 0.15s; -moz-appearance: textfield; }
-.calc-input::-webkit-outer-spin-button, .calc-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.calc-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(47,96,192,0.1); }
-
-.calc-result { text-align: center; padding: 18px 22px 16px; border-radius: var(--radius-md); transition: background 0.25s ease-out, color 0.25s ease-out; }
-.calc-result-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 6px; }
-.calc-result-grade { font-size: 48px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.calc-result-desc { font-size: 15px; font-weight: 600; margin-top: 6px; }
-.calc-result-pct { font-size: 12px; opacity: 0.7; margin-top: 4px; font-variant-numeric: tabular-nums; }
-
-/* Simplified table */
-.ihk-table-wrap { max-width: 720px; margin: 24px auto 0; background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
-.ihk-table-head { padding: 16px 22px 12px; border-bottom: 1px solid var(--border-light); font-size: 14px; font-weight: 700; }
-.ihk-table { width: 100%; border-collapse: collapse; }
-.ihk-table thead th { padding: 10px 22px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); text-align: left; background: var(--border-light); border-bottom: 1px solid var(--border); }
-.ihk-table tbody td { padding: 10px 22px; font-size: 15px; border-bottom: 1px solid var(--border-light); }
-.ihk-table tbody tr:last-child td { border-bottom: none; }
-.ihk-table .grade-cell { display: flex; align-items: center; gap: 10px; }
-.ihk-table .grade-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.ihk-table .grade-name { font-weight: 700; font-variant-numeric: tabular-nums; }
-
-/* Content */
-.content-section { padding: 56px 0 64px; }
-.content-prose { max-width: 720px; margin: 0 auto; }
-.content-prose h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
-.content-prose h3 { font-size: 19px; font-weight: 700; margin-top: 36px; margin-bottom: 10px; }
-.content-prose p { font-size: 16px; line-height: 1.75; color: var(--text-secondary); margin-bottom: 14px; }
-.content-prose a { color: var(--primary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-.content-prose strong { color: var(--text); }
-
-.chamber-list { list-style: none; padding: 0; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 16px; }
-@media (max-width: 600px) { .chamber-list { grid-template-columns: 1fr; } }
-.chamber-list li { padding: 12px 16px; background: var(--card); border: 1px solid var(--border-light); border-radius: var(--radius-md); font-size: 14px; line-height: 1.4; }
-.chamber-list li strong { font-weight: 600; color: var(--text); }
-.chamber-list li span { color: var(--text-muted); font-size: 12px; }
-
-.internal-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 36px; }
-.internal-link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none !important; transition: border-color 0.2s, transform 0.15s; }
-.internal-link:hover { border-color: var(--primary); transform: translateY(-1px); color: var(--primary); }
-
-/* CTA */
-.cta-banner { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); color: white; text-align: center; padding: 64px 24px; position: relative; overflow: hidden; }
-.cta-banner::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 24px 24px; }
-.cta-banner-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-.cta-banner h2 { font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
-.cta-banner-sub { font-size: 15px; color: rgba(255,255,255,0.9); margin-bottom: 28px; }
-.app-store-badge { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px 10px 18px; border-radius: 12px; min-height: 52px; background: #000; color: white; transition: transform 0.2s, box-shadow 0.2s; }
-.app-store-badge:hover { transform: translateY(-2px); background: #1a1a1a; box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
-.app-store-badge-icon { width: 28px; height: 28px; flex-shrink: 0; }
-.app-store-badge-icon svg { width: 100%; height: 100%; fill: currentColor; }
-.app-store-badge-text { display: flex; flex-direction: column; line-height: 1; }
-.app-store-badge-small { font-size: 11px; opacity: 0.9; margin-bottom: 4px; }
-.app-store-badge-large { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-
-.footer { background: var(--surface-subtle); padding: 36px 24px; border-top: 1px solid var(--border); }
-.footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; justify-content: center; }
-.footer-links a { font-size: 14px; color: var(--text-secondary); transition: color 0.2s; }
-.footer-links a:hover { color: var(--primary); }
-.footer-tagline { font-size: 13px; color: var(--text-muted); font-style: italic; }
-.footer-copy { font-size: 13px; color: var(--text-muted); }
-</style>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261223">
 </head>
 <body>
   <nav class="nav" role="navigation" aria-label="Hauptnavigation">
@@ -298,19 +166,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
                 <input type="text" id="maxPts" class="calc-input" inputmode="decimal" value="100" autocomplete="off">
               </div>
             </div>
-            <div class="calc-result" id="calcResult" aria-live="polite" style="background: var(--border-light); color: var(--text-muted);">
+            <div class="calc-result leer" id="calcResult" aria-live="polite" style="background: var(--border-light); color: var(--text-muted);">
               <div class="calc-result-label">IHK-Note</div>
               <div class="calc-result-grade" id="resultGrade">—</div>
               <div class="calc-result-desc" id="resultDesc">Punkte eingeben</div>
               <div class="calc-result-pct" id="resultPct"></div>
+              <div class="skala" aria-hidden="true"><i style="--f:var(--grade-5);flex-grow:30"></i><i style="--f:var(--grade-5);flex-grow:20"></i><i style="--f:var(--grade-4);flex-grow:17"></i><i style="--f:var(--grade-3);flex-grow:14"></i><i style="--f:var(--grade-2);flex-grow:11"></i><i style="--f:var(--grade-1);flex-grow:8"></i><b></b></div>
             </div>
           </div><aside class="app-bridge"><strong>Sie bewerten regelmäßig eine ganze Klasse?</strong><p>In der App speichern Sie Ihre Notenschlüssel, erfassen Klausurpunkte pro Klasse und sehen Durchschnitt und Notenverteilung gemeinsam. Ihre Daten bleiben auf dem Gerät, ohne Konto und ohne Cloud.</p><p><a href="/#klassenablauf">Klassenverwaltung ansehen</a> · <a href="/#app-download">App für iPhone, iPad und Android</a> · <a href="/notenverwaltungs-apps-vergleich/">Apps für Lehrkräfte vergleichen</a></p></aside>
 
-          <div class="ihk-table-wrap">
+          <div class="ihk-table-wrap tabelle">
             <div class="ihk-table-head">IHK-Notenstufen</div>
             <table class="ihk-table" role="table">
               <thead><tr><th>Note</th><th>Bezeichnung</th><th>ab %</th><th>ab Punkte</th></tr></thead>
-              <tbody id="tableBody"></tbody>
+              <tbody id="tableBody" class="stufen6"></tbody>
             </table>
           </div>
         </div>
@@ -334,7 +203,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             <li><strong>IHK Aschaffenburg</strong><br><span>aschaffenburg.ihk.de</span></li>
           </ul>
 
-          <h2 style="margin-top: 48px;">Notenschlüssel und Bestehensgrenze</h2>
+          <h2>Notenschlüssel und Bestehensgrenze</h2>
           <p>Bayern stellt nach NRW die meisten IHK-Prüflinge in Deutschland. Besonders viele Auszubildende kommen aus den Großstädten München, Nürnberg und Augsburg. Wer in Bayern eine Zwischen- oder Abschlussprüfung schreibt, wird nach demselben Schlüssel benotet wie Prüflinge in jedem anderen Bundesland.</p>
           <p>Wichtig: Eine IHK-Prüfung gilt regulär ab <strong>50 %</strong> der erreichbaren Punkte als bestanden — entsprechend der Note 4,4 (ausreichend). Bei knappem Nichtbestehen kann eine mündliche Ergänzungsprüfung beantragt werden, die mit dem schriftlichen Ergebnis im Verhältnis 1:2 verrechnet wird.</p>
           <p>Für die exakte Dezimalnote (z. B. 2,3 statt nur „gut") nutzt der <a href="/ihk-notenschluessel/">vollständige IHK-Notenschlüssel-Rechner</a> die offizielle DIHK-Tabelle mit 51 Stufen.</p>
@@ -428,9 +297,9 @@ const IHK_DETAIL = [
   { grade: 58, minPct: 12 }, { grade: 59, minPct: 6 }, { grade: 60, minPct: 0 }
 ];
 function gradeColor(n) {
-  if (n <= 1.5) return { bg: 'var(--grade-1-bg)', text: 'var(--grade-1)', dot: 'var(--grade-1)' };
-  if (n <= 2.5) return { bg: 'var(--grade-2-bg)', text: 'var(--grade-2)', dot: 'var(--grade-2)' };
-  if (n <= 3.5) return { bg: 'var(--grade-3-bg)', text: 'var(--grade-3)', dot: 'var(--grade-3)' };
+  if (n < 1.5) return { bg: 'var(--grade-1-bg)', text: 'var(--grade-1)', dot: 'var(--grade-1)' };
+  if (n < 2.5) return { bg: 'var(--grade-2-bg)', text: 'var(--grade-2)', dot: 'var(--grade-2)' };
+  if (n < 3.5) return { bg: 'var(--grade-3-bg)', text: 'var(--grade-3)', dot: 'var(--grade-3)' };
   if (n <= 4.4) return { bg: 'var(--grade-4-bg)', text: 'var(--grade-4)', dot: 'var(--grade-4)' };
   return { bg: 'var(--grade-5-bg)', text: 'var(--grade-5)', dot: 'var(--grade-5)' };
 }
@@ -458,7 +327,7 @@ function calculate() {
     const c = gradeColor(parseFloat(g.note));
     const minPts = (g.minPct / 100) * maxPts;
     const minPtsStr = minPts === Math.floor(minPts) ? String(minPts) : minPts.toFixed(1).replace('.', ',');
-    const cls = (activePctMin === g.minPct) ? ' style="background: rgba(47,96,192,0.05);"' : '';
+    const cls = (activePctMin === g.minPct) ? ' class="active-row"' : '';
     html += '<tr' + cls + '>'
       + '<td><div class="grade-cell"><span class="grade-dot" style="background:' + c.dot + '"></span><span class="grade-name">' + g.note + '</span></div></td>'
       + '<td>' + g.label + '</td>'
@@ -471,6 +340,7 @@ function calculate() {
   if (!hasAchieved) {
     calcResult.style.background = 'var(--border-light)';
     calcResult.style.color = 'var(--text-muted)';
+    calcResult.classList.add('leer');
     resultGrade.textContent = '—';
     resultDesc.textContent = 'Punkte eingeben';
     resultPct.textContent = '';
@@ -486,6 +356,7 @@ function calculate() {
   const c = gradeColor(decGrade / 10);
   calcResult.style.background = c.bg;
   calcResult.style.color = c.text;
+  calcResult.classList.remove('leer');
   resultGrade.textContent = decimal;
   resultDesc.textContent = label;
   resultPct.textContent = pct.toFixed(1).replace('.', ',') + ' % erreicht';
@@ -495,5 +366,6 @@ maxPtsInput.addEventListener('input', calculate);
 calculate();
 
   </script>
+<script src="/assets/rechner.js?v=20261224" defer></script>
 </body>
 </html>
