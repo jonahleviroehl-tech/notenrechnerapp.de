@@ -57,7 +57,7 @@ def apply_frame(source):
     source = re.sub(r'(<a [^>]*class="nav-cta"[^>]*?)aria-label="[^"]*">[^<]*</a>', r'\1' + label, source)
     source = re.sub(r'(class="nav-brand-icon"><img src=")[^"]*("[^>]*?)(?: width="\d+" height="\d+")?>', r'\1/assets/logo-96.webp\2 width="32" height="32">', source)
     source = re.sub(r'(<nav class="footer-nav" aria-label="Seitenübersicht") style="[^"]*"', r'\1', source)
-    return re.sub(r'/assets/site-enhancements\.css\?v=\d+', '/assets/site-enhancements.css?v=20261223', source)
+    return re.sub(r'/assets/site-enhancements\.css\?v=\d+', '/assets/site-enhancements.css?v=20261224', source)
 
 def normalize_html(source, path):
     replacements = {
@@ -163,7 +163,7 @@ def normalize_html(source, path):
         source = re.sub(r'(<button\b[^>]*class="[^"]*nav-toggle[^>]*>)', '<a class="nav-app-mobile" href="/#app-download" aria-label="App laden für iPhone, iPad und Android">App laden</a>\n        '+r'\1', source, count=1)
     source = apply_frame(source)
     if '/assets/site-enhancements.css' not in source:
-        source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261223">\n</head>')
+        source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">\n</head>')
 
     # One factual, platform-specific price line accompanies each download area.
     soup = BeautifulSoup(source, 'html.parser')
