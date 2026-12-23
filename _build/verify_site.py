@@ -58,7 +58,7 @@ for url in urls:
                         offers = node.get('offers',[])
                         check(isinstance(offers,list), f'{relative}: missing platform-specific offers')
                         if isinstance(offers,list):
-                            check({str(o.get('price')) for o in offers} == {'0','5.99'}, f'{relative}: incorrect platform prices')
+                            check(len(offers) == 2 and {str(o.get('price')) for o in offers} == {'0'}, f'{relative}: incorrect platform prices')
                     for value in node.values(): walk(value)
             walk(data)
         else:
@@ -77,6 +77,13 @@ for url in urls:
         check(len(soup.select('#tableBody tr')) == 16, f'{relative}: no initial preset table')
     if url.endswith('/notenpunkte-tabelle/'):
         check(len(soup.select('#mainTable tr')) == 16, 'Missing static 15–0 table')
+
+# Both stores are free to download; the release date must replace its placeholder before publishing.
+for file in [ROOT / 'llms.txt', *(ROOT / urlparse(url).path.lstrip('/') / 'index.html' for url in urls)]:
+    if not file.exists(): continue
+    source = file.read_text()
+    check('5,99' not in source and '5.99' not in source, f'{file.relative_to(ROOT)}: outdated price')
+    check('[Release-Tag]' not in source, f'{file.relative_to(ROOT)}: release date missing')
 
 if errors:
     for error in errors: print(error)

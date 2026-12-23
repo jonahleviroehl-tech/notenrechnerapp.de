@@ -21,7 +21,7 @@ Für die Python-Prüfung wird `beautifulsoup4` benötigt. Die virtuelle Umgebung
 
 Die gemeinsamen Store-Links enthalten nur drei feste Seitengruppen, keine Nutzerkennung oder Formulareingabe. Apple-Provider-Token und Kampagnen-URLs wurden am 20.10.2026 in App Store Connect erzeugt. Android verwendet einen kodierten UTM-Referrer. Kampagnenwerte sind erst nach ausreichend Store-Daten sichtbar; Installationsklicks in Google Play sind von abgeschlossenen Akquisitionen zu unterscheiden.
 
-Preisstand Deutschland am 20.10.2026: iOS/iPadOS 5,99 EUR, Android kostenlos. Vor Preisänderungen sichtbare Aussagen, strukturierte Daten und `llms.txt` zusammen aktualisieren.
+Preisstand Deutschland ab Version 3.2: iOS/iPadOS kostenlos mit einer Klasse, Pro für beliebig viele Klassen als In-App-Kauf, Android kostenlos. Die Website nennt keine Preise für Pro. Vor Preisänderungen sichtbare Aussagen, strukturierte Daten und `llms.txt` zusammen aktualisieren.
 
 ## Startseite: Vorführung „Vom Stapel zur Zeugnisnote“
 
