@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://notenrechnerapp.de/'
 GROUPS = {'regional_calculators', 'general_calculators', 'app_pages'}
 errors = []
+parsed_pages = {}
+
+def page(path):
+    """Parse each target once; every page links to the same handful of anchors."""
+    if path not in parsed_pages: parsed_pages[path] = BeautifulSoup(path.read_text(), 'html.parser')
+    return parsed_pages[path]
 
 def check(condition, message):
     if not condition: errors.append(message)
@@ -39,8 +45,7 @@ for url in urls:
         if local.is_dir(): local /= 'index.html'
         check(local.exists(), f'{relative}: broken internal target {href}')
         if parsed.fragment and local.exists() and local.suffix == '.html':
-            fragment_soup = BeautifulSoup(local.read_text(), 'html.parser')
-            check(fragment_soup.find(id=unquote(parsed.fragment)) is not None, f'{relative}: missing anchor {href}')
+            check(page(local).find(id=unquote(parsed.fragment)) is not None, f'{relative}: missing anchor {href}')
     for script in soup.select('script:not([src])'):
         text = script.string or script.get_text()
         if script.get('type') == 'application/ld+json':

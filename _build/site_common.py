@@ -50,6 +50,15 @@ def store_links(campaign):
         PLAY + '&' + urlencode({'referrer':urlencode({'utm_source':'notenrechnerapp.de','utm_medium':'website','utm_campaign':campaign})})
     )
 
+def apply_frame(source):
+    """Same header and footer on every page; the look lives in site-enhancements.css."""
+    label = 'aria-label="App laden für iPhone, iPad und Android">App laden</a>'
+    source = re.sub(r'(<a class="nav-app-mobile"[^>]*?)aria-label="[^"]*">[^<]*</a>', r'\1' + label, source)
+    source = re.sub(r'(<a [^>]*class="nav-cta"[^>]*?)aria-label="[^"]*">[^<]*</a>', r'\1' + label, source)
+    source = re.sub(r'(class="nav-brand-icon"><img src=")[^"]*("[^>]*?)(?: width="\d+" height="\d+")?>', r'\1/assets/logo-96.webp\2 width="32" height="32">', source)
+    source = re.sub(r'(<nav class="footer-nav" aria-label="Seitenübersicht") style="[^"]*"', r'\1', source)
+    return re.sub(r'/assets/site-enhancements\.css\?v=\d+', '/assets/site-enhancements.css?v=20261223', source)
+
 def normalize_html(source, path):
     replacements = {
         'Der Notenrechner — kostenlos im App Store.': 'Der Notenrechner für iPhone, iPad und Android.',
@@ -149,11 +158,12 @@ def normalize_html(source, path):
     # The navigation is deliberately platform-neutral, including on mobile.
     soup = BeautifulSoup(source, 'html.parser')
     if soup.select_one('a.nav-cta'):
-        source = replace_element(source, 'a.nav-cta', '<a href="/#app-download" class="nav-cta" onclick="closeMenu()" aria-label="App für iPhone, iPad und Android">App</a>')
+        source = replace_element(source, 'a.nav-cta', '<a href="/#app-download" class="nav-cta" onclick="closeMenu()" aria-label="App laden für iPhone, iPad und Android">App laden</a>')
     if 'nav-app-mobile' not in source and soup.select_one('.nav-toggle'):
-        source = re.sub(r'(<button\b[^>]*class="[^"]*nav-toggle[^>]*>)', '<a class="nav-app-mobile" href="/#app-download" aria-label="App für iPhone, iPad und Android">App</a>\n        '+r'\1', source, count=1)
+        source = re.sub(r'(<button\b[^>]*class="[^"]*nav-toggle[^>]*>)', '<a class="nav-app-mobile" href="/#app-download" aria-label="App laden für iPhone, iPad und Android">App laden</a>\n        '+r'\1', source, count=1)
+    source = apply_frame(source)
     if '/assets/site-enhancements.css' not in source:
-        source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261020">\n</head>')
+        source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261223">\n</head>')
 
     # One factual, platform-specific price line accompanies each download area.
     soup = BeautifulSoup(source, 'html.parser')

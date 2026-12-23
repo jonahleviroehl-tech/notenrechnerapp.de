@@ -1,6 +1,6 @@
 # Der Notenrechner
 
-> Kostenlose App für deutsche Lehrkräfte auf iPhone, iPad — Android-Version in Kürze. Notenschlüssel berechnen, Klassen verwalten, Zeugnisnoten generieren — offline, ohne Cloud, ohne Tracking. Entwickelt von Jonah Röhl, Lehrer in Hamburg.
+> App für deutsche Lehrkräfte auf iPhone, iPad und Android. iPhone und iPad: 5,99 EUR im deutschen App Store, Android: kostenlos bei Google Play. Notenschlüssel berechnen, Klassen verwalten, Zeugnisnoten generieren — offline, ohne Cloud, ohne Tracking. Entwickelt von Jonah Röhl, Lehrer in Hamburg.
 
 ## Der Autor
 

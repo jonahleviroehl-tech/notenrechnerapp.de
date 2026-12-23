@@ -24,7 +24,7 @@
 .simple-tool label { display: grid; gap: 6px; font-weight: 600; margin: 12px 0; }
 .simple-tool input, .simple-tool select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; background: var(--bg); color: var(--text); }
 .simple-tool output { display: block; font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; margin: 16px 0; }
-@media (max-width: 768px) {
+@media (max-width: 980px) {
   .nav-links:not(.open) { visibility: hidden; }
   .nav-links.open { visibility: visible; }
   .nav-app-mobile { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--primary); color: white; font-size: 14px; font-weight: 700; }
@@ -52,4 +52,72 @@
   td, th { padding: 4px 10px !important; color: black !important; }
   .print-table-page .content-section { display: none; }
   .print-table-page main::after { content: 'Notenpunkte-Tabelle · notenrechnerapp.de/notenpunkte-tabelle/ · Stand: 20.10.2026 · Dezimalwerte sind Orientierung, keine Abitur-Gesamtnote.'; display: block; margin-top: 18px; font-size: 10pt; }
+}
+
+/* ==========================================================================
+   Gemeinsamer Rahmen: Kopf, Download-Bereich und Fuß auf allen Seiten.
+   Steht nach den Seitenstilen und ersetzt deren ältere Fassung.
+   ========================================================================== */
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 12px 20px; background: var(--primary); color: #fff; border-radius: 10px; font-weight: 600; z-index: 9999; }
+.skip-link:focus { top: 16px; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; isolation: isolate; height: 64px; box-shadow: none !important; }
+.nav::before { content: ""; position: absolute; z-index: -1; opacity: 1 !important; inset: 0 0 -16px !important; background: linear-gradient(var(--bg) 66%, rgba(247, 246, 243, 0)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; pointer-events: none; }
+.nav-inner { max-width: 1200px; height: 100%; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { display: flex; align-items: center; white-space: nowrap; gap: 10px; z-index: 1001; color: var(--text); font-size: 17px; font-weight: 650; letter-spacing: -.015em; min-height: 44px; }
+.nav-brand-icon { flex-shrink: 0; overflow: hidden; width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(15, 15, 16, .07); }
+.nav-brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+.nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+.nav-links a { display: flex; align-items: center; white-space: nowrap; min-height: 44px; font-size: 15px; font-weight: 450; color: var(--text-secondary); transition: color .18s; }
+.nav-links a:hover { color: var(--primary); }
+.nav-toggle { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 10px; z-index: 1001; }
+.nav-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .3s, opacity .3s; }
+.nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-links a.active { color: var(--text); font-weight: 600; }
+.nav-links a.nav-cta, .nav-links a.nav-cta:hover { height: auto; min-height: 44px; padding: 0; background: none; color: var(--primary) !important; font-weight: 650; border-radius: 4px; transform: none; }
+.nav-links a.nav-cta:hover { color: var(--primary-dark) !important; }
+.cta-banner { background: var(--surface-subtle) !important; color: var(--text) !important; border-top: 1px solid var(--border); padding-top: 72px !important; padding-bottom: 72px !important; }
+.cta-banner::before, .cta-banner::after { display: none !important; }
+.cta-banner h2 { color: var(--text) !important; font-weight: 700 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; text-wrap: balance; }
+.cta-banner p, .cta-banner .cta-banner-sub, .cta-banner .cta-fine, .cta-banner .cta-social, .cta-banner .cta-social a { color: var(--text-secondary) !important; opacity: 1 !important; }
+.cta-banner .cta-feature, .cta-banner .cta-note, .cta-banner .cta-android-note { color: var(--text-secondary) !important; opacity: 1 !important; }
+.cta-banner .cta-feature svg { color: var(--primary) !important; stroke: var(--primary); opacity: 1 !important; }
+.cta-banner .play-store-new, .cta-banner .store-badge-new { display: none; }
+.cta-banner .app-store-badge { margin: 4px; background: #0F0F10 !important; color: #fff !important; box-shadow: none !important; }
+.footer { background: var(--bg); color: var(--text-secondary); border-top: 1px solid var(--border); padding: 40px 22px 48px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 22px; justify-items: start; text-align: left; }
+.footer-nav, .footer-links { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; justify-content: flex-start; margin: 0; padding: 0; font-size: 15px; }
+.footer-nav a, .footer-links a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--text-secondary); opacity: 1; }
+.footer-nav a:hover, .footer-links a:hover { color: var(--primary); }
+.footer-tagline, .footer-copy { font-size: 14px; font-style: normal; color: var(--text-muted); opacity: 1; width: auto; margin: 0; padding: 0; border: 0; }
+@media (min-width: 900px) {
+  .footer { padding: 48px 40px 60px; }
+  .footer-inner { grid-template-columns: 7fr 5fr; gap: 26px 72px; }
+  .footer-tagline, .footer-copy { align-self: end; }
+}
+@media (max-width: 980px) {
+  .nav-inner { padding: 0 14px 0 22px !important; gap: 4px; }
+  .nav-brand { font-size: 16px !important; gap: 9px !important; margin-right: auto; }
+  .nav-brand-icon { width: 30px !important; height: 30px !important; }
+  .nav-app-mobile { background: none; white-space: nowrap; color: var(--primary); font-size: 15px; font-weight: 650; padding: 0 8px; }
+  .nav-toggle { display: flex; }
+  .nav-links { position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 1100; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .2s ease-out; background: var(--bg); justify-content: flex-start; align-items: stretch; gap: 0; padding: 22px 22px 40px; overflow-y: auto; }
+  .nav-links.open { opacity: 1; pointer-events: auto; }
+  .nav-links li { border-bottom: 1px solid var(--border); }
+  .nav-links a, .nav-links a.nav-cta { font-size: 24px; font-weight: 650; letter-spacing: -.025em; min-height: 62px; justify-content: flex-start; }
+}
+@media (max-width: 350px) {
+  .nav-inner { padding: 0 8px 0 16px !important; }
+  .nav-brand { font-size: 15px !important; gap: 7px !important; }
+  .nav-app-mobile { font-size: 14px; padding: 0 4px; }
+}
+/* Android-Seite: Das Band liegt wie bisher vollständig hinter dem festen Kopf */
+.launch-ribbon { height: 44px; }
+/* Notenpunkte-Seiten: Am Handy stehen die drei Prozentfelder untereinander statt über den Rand hinaus */
+@media (max-width: 480px) {
+  .np-pct-strip { grid-template-columns: 1fr; }
+  .np-pct-cell { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; border-right: 0; border-bottom: 1px solid var(--border-light); }
+  .np-pct-cell:last-child { border-bottom: 0; }
+  .np-pct-label { margin: 0; }
 }

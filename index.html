@@ -208,2108 +208,363 @@
 }
 </script>
 
+  <script>
+    // Bühne nur mit JavaScript, gewünschter Bewegung und genug Höhe. Sonst: Text und Standbilder.
+    // Meldet sich assets/stapel.js nicht, wird ebenfalls auf die Standbilder umgeschaltet.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(orientation: landscape) and (max-height: 599px)').matches) {
+      const wurzel = document.documentElement;
+      wurzel.classList.add('buehne-an');
+      const pruefen = () => { if (!wurzel.classList.contains('buehne-bereit')) { wurzel.classList.remove('buehne-an'); wurzel.dataset.buehne = 'aus'; } };
+      addEventListener('load', pruefen);
+      setTimeout(pruefen, 6000);
+    }
+  </script>
   <style>
-    /* ============================================
-       DESIGN TOKENS
-       ============================================ */
     :root {
-      /* v3 Neutral Workbench — mirrors src/components/design/theme.ts */
-      --primary: #2F60C0;
-      --primary-light: #6B94E0;
-      --primary-dark: #1F4A9C;
-      --primary-50: #EEF3FB;
-      --primary-100: #DCE5F5;
-      --primary-900: #15336B;
-      --bg: #F7F6F3;
-      --card: #FFFFFF;
-      --surface-subtle: #F1EFEA;
-      --text: #0F0F10;
-      --text-secondary: #3B3B3F;
-      --text-muted: #6E6E73;
-      --border: #E8E6E1;
-      --border-light: #F1EFEA;
-      --success: #15803D;
-      --warning: #A16207;
-      --error: #B91C1C;
-      /* Earth-tone grade scale */
-      --grade-excellent: #15803D;
-      --grade-good: #4D7C0F;
-      --grade-satisfactory: #A16207;
-      --grade-sufficient: #C2410C;
-      --grade-failing: #B91C1C;
-      --shadow-card: 0 1px 2px rgba(15, 15, 16, 0.04), 0 0 0 1px rgba(15, 15, 16, 0.04);
-      --shadow-card-hover: 0 6px 18px rgba(15, 15, 16, 0.08), 0 0 0 1px rgba(15, 15, 16, 0.06);
-      --shadow-elevated: 0 2px 8px rgba(15, 15, 16, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 24px;
-      --radius-pill: 999px;
-      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      --nav-height: 72px;
+      --primary: #2F60C0; --primary-dark: #1F4A9C; --bg: #F7F6F3; --card: #FFFFFF; --surface-subtle: #F1EFEA;
+      --text: #0F0F10; --text-secondary: #3B3B3F; --text-muted: #66666B; --border: #E3E0DA;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 999px;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+      --nav-height: 64px;
     }
-
-    /* ============================================
-       RESET & BASE
-       ============================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: var(--font);
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    img { max-width: 100%; display: block; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.5; font-variant-numeric: tabular-nums; overflow-x: hidden; overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+    h1, h2 { font-weight: 700; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+    h1 { font-size: clamp(40px, 12.2vw, 60px); }
+    h1 small { display: block; font-size: clamp(17px, 4.7vw, 24px); font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-top: 12px; text-wrap: wrap; }
+    h1 small span { white-space: nowrap; }
+    h2 { font-size: clamp(32px, 8.6vw, 44px); }
+    h3 { font-size: 20px; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
 
-    /* Focus styles for keyboard navigation */
-    :focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 3px;
-      border-radius: 4px;
+    /* Vorführung */
+    .szene { position: relative; }
+    .copy p { font-size: 17px; line-height: 1.47; color: var(--text-secondary); margin-top: 14px; max-width: 34em; text-wrap: pretty; }
+    .copy .hero-sub { font-size: 16px; margin-top: 10px; }
+    .copy { padding: 0 22px; }
+    .laden { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .laden a { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 17px 0 14px; border-radius: 13px; background: #0F0F10; color: #fff; transition: transform .18s ease-out, background .18s; }
+    .laden a:hover { transform: translateY(-1px); background: #2A2A2D; }
+    .laden a:active { transform: scale(.98); }
+    .laden svg { width: 22px; height: 25px; flex: none; }
+    .laden span span { display: block; font-size: 11px; line-height: 1.1; opacity: .85; }
+    .laden b { display: block; font-size: 18px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+    .copy p.preis, .preis { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-top: 12px; }
+    .preis a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    .tipp { display: none; }
+    /* Ohne Bühne: Text und Standbild, vollständig lesbar */
+    .schritt { max-width: 1200px; margin: 0 auto; padding: 56px 0 8px; }
+    #hero { padding-top: calc(var(--nav-height) + 18px); }
+    .standbild { margin: 22px auto 0; width: auto; max-width: min(100%, 440px); max-height: 560px; padding: 0 12px; }
+    .szene #app-download { scroll-margin-top: 0; }
+    @media (max-width: 350px) { .laden { gap: 8px; } .laden a { gap: 8px; padding: 0 12px 0 10px; } .laden svg { width: 18px; } .laden b { font-size: 16px; } .copy { padding: 0 16px; } }
+    @media (min-width: 900px) {
+      h1 { font-size: clamp(56px, 5.7vw, 86px); } h1 small { font-size: clamp(22px, 1.9vw, 28px); margin-top: 22px; }
+      h2 { font-size: clamp(42px, 4.1vw, 60px); }
+      .copy p { font-size: 19px; margin-top: 20px; } .copy .hero-sub { font-size: 18px; margin-top: 16px; } .laden { margin-top: 28px; }
+      .schritt { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 40px 18px; }
     }
-    a:focus:not(:focus-visible),
-    button:focus:not(:focus-visible) {
-      outline: none;
+    /* Mit Bühne */
+    .buehne-an .standbild { display: none; }
+    .buehne-an .schritt { display: block; position: relative; max-width: none; margin: 0; padding: 0; height: 160vh; height: 160svh; }
+    .buehne-an #hero { padding-top: 0; }
+    .buehne-an #app-download { height: 100vh; height: 100lvh; }
+    .buehne-an .copy { position: sticky; top: 78px; z-index: 2; }
+    .buehne-an .schritt:not(#hero) .copy { opacity: 0; }
+    .buehne-an #app-download .copy { position: absolute; top: auto; left: 0; right: 0; bottom: 0; bottom: calc(100lvh - 100svh); padding-bottom: 30px; }
+    .buehne-an .tipp { display: block; position: absolute; top: calc(100svh - 44px); left: 0; right: 0; text-align: center; font-size: 14px; color: var(--text-secondary); z-index: 2; transition: opacity .4s; pointer-events: none; }
+    html:not(.buehne-an) .huelle { display: none; }
+    .huelle { position: absolute; inset: 0; pointer-events: none; }
+    .buehne { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; perspective: 1500px; perspective-origin: 50% 40%; --k: 1; }
+    @media (min-width: 900px) {
+      .buehne { --k: 1.4; }
+      .buehne-an .copy, .buehne-an #app-download .copy { position: sticky; top: 0; bottom: auto; right: auto; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 max(40px, calc(50vw - 600px)); width: min(47vw, calc(50vw - 20px)); }
+      .buehne-an .tipp { left: 50%; }
     }
+    .tisch { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; font-variant-numeric: tabular-nums; }
+    .tisch > * { position: absolute; transform-style: preserve-3d; }
+    .blatt { width: calc(210px*var(--k)); height: calc(297px*var(--k)); left: calc(-105px*var(--k)); top: calc(-148.5px*var(--k)); background: #FFFEFC; border-radius: 2px; box-shadow: 0 0 0 .6px rgba(40,34,24,.17); }
+    .bogen { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .leer svg { display: none; }
+    .punkte { position: absolute; right: calc(12px*var(--k)); top: calc(9px*var(--k)); width: calc(74px*var(--k)); height: calc(32px*var(--k)); overflow: visible; }
+    .punkte path { fill: none; stroke: #C3272E; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .punkte path:last-child { stroke-width: 1.8; }
+    .schatten { width: 270px; height: 340px; left: -135px; top: -170px; background: radial-gradient(closest-side, rgba(40,33,24,.3), rgba(40,33,24,.14) 55%, transparent); }
+    .tel { width: calc(300px*var(--k)); height: calc(634px*var(--k)); left: calc(-150px*var(--k)); top: calc(-317px*var(--k)); border-radius: calc(52px*var(--k)); background: #0C0C0E; box-shadow: 0 0 0 calc(3px*var(--k)) #CFCBC4, 0 0 0 calc(4.5px*var(--k)) #8F8B84; }
+    .tel::before { content: ""; position: absolute; inset: calc(-4px*var(--k)); border-radius: calc(56px*var(--k)); background: #A5A19A; transform: translateZ(calc(-9px*var(--k))); }
+    .schirm { position: absolute; inset: calc(8px*var(--k)); border-radius: calc(45px*var(--k)); overflow: hidden; background: #EEECE7; transform: translateZ(.1px); }
+    .schirm > * { position: absolute; inset: 0; transition: opacity .45s; }
+    .schirm img { width: 100%; height: 100%; opacity: 0; z-index: 1; }
+    .liste { z-index: 0; font-size: calc(13px*var(--k)); line-height: 1.4; }
+    .oben { position: absolute; inset: 0 0 auto; height: calc(80px*var(--k)); background: #F7F6F3; z-index: 2; text-align: center; padding-top: calc(50px*var(--k)); font-weight: 650; }
+    .oben::before { content: ""; position: absolute; top: calc(11px*var(--k)); left: 50%; width: calc(84px*var(--k)); height: calc(24px*var(--k)); margin-left: calc(-42px*var(--k)); border-radius: calc(14px*var(--k)); background: #000; }
+    .oben i { position: absolute; left: calc(13px*var(--k)); font-style: normal; font-weight: 400; color: var(--primary); }
+    .stand { position: absolute; top: calc(90px*var(--k)); left: calc(12px*var(--k)); right: calc(12px*var(--k)); height: calc(54px*var(--k)); background: #fff; border-radius: calc(12px*var(--k)); display: flex; z-index: 2; box-shadow: 0 0 0 .5px rgba(15,15,16,.08); }
+    .stand div { flex: 1; text-align: center; font-size: calc(9.5px*var(--k)); color: #3B3B3F; padding-top: calc(9px*var(--k)); }
+    .stand b { display: block; font-size: calc(16px*var(--k)); color: #0F0F10; line-height: 1.25; }
+    .deck { position: absolute; top: calc(80px*var(--k)); left: 0; right: 0; height: calc(90px*var(--k)); padding: calc(71px*var(--k)) calc(12px*var(--k)) 0 calc(22px*var(--k)); background: #EEECE7; z-index: 1; display: flex; font-size: calc(8.5px*var(--k)); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6E6E73; }
+    .deck span { width: calc(42px*var(--k)); text-align: center; } .deck span:first-child { flex: 1; text-align: left; }
+    .zeilen { position: absolute; top: calc(172px*var(--k)); left: calc(12px*var(--k)); right: calc(12px*var(--k)); transition: transform .35s cubic-bezier(.2,.8,.3,1); }
+    .zeile { height: calc(42px*var(--k)); margin-bottom: calc(5px*var(--k)); border-radius: calc(10px*var(--k)); background: #fff; display: flex; align-items: center; padding: 0 calc(9px*var(--k)) 0 calc(12px*var(--k)); box-shadow: 0 0 0 .5px rgba(15,15,16,.07); }
+    .zeile span { flex: 1; }
+    .zeile u, .zeile s { text-decoration: none; width: calc(42px*var(--k)); height: calc(24px*var(--k)); line-height: calc(24px*var(--k)); border-radius: calc(5px*var(--k)); background: #F4F3F0; text-align: center; font-weight: 600; }
+    .zeile s { background: none; font-weight: 400; font-size: calc(11px*var(--k)); color: #6E6E73; }
+    .zeile b { width: calc(40px*var(--k)); text-align: center; font-size: calc(15px*var(--k)); }
+    .zeile i { width: calc(24px*var(--k)); height: calc(24px*var(--k)); line-height: calc(22px*var(--k)); border: calc(1px*var(--k)) solid #DDDAD3; border-radius: 50%; text-align: center; font-style: normal; font-size: calc(10px*var(--k)); font-weight: 600; color: #6E6E73; }
+    .zeile .ruhig { color: #6E6E73; font-weight: 400; }
+    .offen u { color: transparent; transition: color .15s; } .offen b { transform: scale(0); transition: transform .32s cubic-bezier(.3,1.5,.5,1); }
+    .da u { color: #0F0F10; } .da b { transform: none; }
+    .karte { width: calc(300px*var(--k)); left: calc(-150px*var(--k)); top: calc(-66px*var(--k)); height: calc(132px*var(--k)); background: #fff; border-radius: calc(16px*var(--k)); border-left: calc(4px*var(--k)) solid #A16207; box-shadow: 0 0 0 .5px rgba(15,15,16,.1), 0 calc(26px*var(--k)) calc(50px*var(--k)) calc(-16px*var(--k)) rgba(40,33,24,.42); padding: calc(15px*var(--k)) calc(17px*var(--k)); line-height: 1.5; visibility: hidden; }
+    .karte h3 { font-size: calc(15px*var(--k)); line-height: 1.25; } .karte small { font-size: calc(11px*var(--k)); color: #66666B; }
+    .karte em { position: absolute; right: calc(16px*var(--k)); top: calc(17px*var(--k)); font-style: normal; font-weight: 700; font-size: calc(27px*var(--k)); letter-spacing: -.03em; color: #A16207; line-height: 1; }
+    .balken { display: flex; height: calc(26px*var(--k)); margin-top: calc(15px*var(--k)); border-radius: calc(5px*var(--k)); overflow: hidden; }
+    .balken i { font-style: normal; color: #fff; font-weight: 700; font-size: calc(12px*var(--k)); line-height: calc(26px*var(--k)); text-align: center; flex: 0 0 0; overflow: hidden; transition: flex-grow .5s cubic-bezier(.2,.9,.3,1); }
+    .achse { display: flex; justify-content: space-between; font-size: calc(10px*var(--k)); color: #66666B; margin-top: calc(5px*var(--k)); padding: 0 calc(2px*var(--k)); }
+    .arbeit, .zettel { visibility: hidden; border-radius: 2px; line-height: 1.35; color: #66666B; }
+    .arbeit { width: calc(128px*var(--k)); height: calc(166px*var(--k)); left: calc(-64px*var(--k)); top: calc(-83px*var(--k)); background: #fff; box-shadow: 0 0 0 .6px rgba(40,34,24,.2), 0 calc(12px*var(--k)) calc(22px*var(--k)) calc(-10px*var(--k)) rgba(40,33,24,.4); font-size: calc(12px*var(--k)); padding: calc(12px*var(--k)) calc(14px*var(--k)); }
+    .zettel { width: calc(82px*var(--k)); height: calc(88px*var(--k)); left: calc(-41px*var(--k)); top: calc(-44px*var(--k)); background: #FFFDF7; box-shadow: 0 0 0 .6px rgba(40,34,24,.18), 0 calc(7px*var(--k)) calc(14px*var(--k)) calc(-7px*var(--k)) rgba(40,33,24,.35); font-size: calc(11px*var(--k)); padding: calc(8px*var(--k)) calc(10px*var(--k)); }
+    .arbeit b, .zettel b { display: block; letter-spacing: -.03em; line-height: 1.1; font-size: calc(52px*var(--k)); } .zettel b { font-size: calc(34px*var(--k)); }
+    .pdf { width: calc(236px*var(--k)); height: calc(334px*var(--k)); left: calc(-118px*var(--k)); top: calc(-167px*var(--k)); background: #fff; border-radius: 2px; box-shadow: 0 0 0 .6px rgba(40,34,24,.2), 0 calc(20px*var(--k)) calc(40px*var(--k)) calc(-18px*var(--k)) rgba(40,33,24,.45); padding: calc(17px*var(--k)) calc(18px*var(--k)); font-size: calc(9px*var(--k)); line-height: 1.35; visibility: hidden; }
+    .pdf small { color: var(--primary); font-weight: 600; font-size: calc(7.5px*var(--k)); letter-spacing: .06em; text-transform: uppercase; }
+    .pdf h3 { font-size: calc(16px*var(--k)); line-height: 1.2; border-bottom: 1px solid #E3E0DA; padding-bottom: calc(7px*var(--k)); margin-bottom: calc(9px*var(--k)); }
+    .pdf table { width: 100%; border-collapse: collapse; margin-bottom: calc(9px*var(--k)); } .pdf td { padding: calc(3.2px*var(--k)) 0; border-bottom: .5px solid #E3E0DA; }
+    .pdf td:nth-child(2) { text-align: center; font-weight: 700; } .pdf td:nth-child(3) { text-align: right; color: #66666B; }
+    .pdf p { display: flex; justify-content: space-between; align-items: baseline; font-size: calc(11px*var(--k)); font-weight: 700; } .pdf p b { font-size: calc(25px*var(--k)); color: #4D7C0F; }
 
-    /* ============================================
-       SCROLL ANIMATIONS
-       ============================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.35s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .phone-float { animation: none !important; }
-      .geo-shape { animation: none !important; }
-    }
-
-    /* ============================================
-       LAYOUT
-       ============================================ */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .section {
-      padding: 96px 0;
-    }
-
-    /* ============================================
-       NAVIGATION
-       ============================================ */
-    .nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-height);
-      z-index: 1000;
-      transition: box-shadow 0.2s ease-out;
-      isolation: isolate;
-    }
-    /* Background lives on ::before so backdrop-filter never creates a containing
-       block for the fixed mobile menu. Pseudo-element sits behind nav children
-       via z-index: -1 within the nav's own stacking context. */
-    .nav::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.92);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-              backdrop-filter: saturate(180%) blur(18px);
-      opacity: 0;
-      transition: opacity 0.2s ease-out;
-      pointer-events: none;
-      z-index: -1;
-    }
-    .nav.scrolled::before { opacity: 1; }
-    .nav.scrolled { box-shadow: 0 1px 0 var(--border); }
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .nav.scrolled::before { background: #ffffff; }
-    }
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-brand {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 1001;
-    }
-    .nav-brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .nav-brand-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 0.2s;
-      padding: 8px 0;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-    }
-    .nav-links a:hover { color: var(--primary); }
-    .nav-links a.nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 22px 0 18px;
-      height: 36px;
-      min-height: 0;
-      line-height: 1;
-      white-space: nowrap;
-      background: var(--primary);
-      color: white !important;
-      border-radius: var(--radius-pill);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.005em;
-      transition: background 0.15s, transform 0.15s;
-    }
-    .nav-links a.nav-cta svg { width: 13px; height: 15px; flex-shrink: 0; display: block; }
-    .nav-links a.nav-cta:hover {
-      background: var(--primary-dark);
-      color: white !important;
-      transform: translateY(-1px);
-    }
-    @media (max-width: 768px) {
-      .nav-links a.nav-cta { height: 46px; padding: 0 30px 0 26px; font-size: 17px; gap: 10px; }
-      .nav-links a.nav-cta svg { width: 15px; height: 17px; }
-    }
-
-    /* Mobile menu */
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      padding: 10px;
-      min-width: 44px;
-      min-height: 44px;
-      justify-content: center;
-      align-items: center;
-      z-index: 1001;
-    }
-    .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
-    .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-toggle.active span:nth-child(2) { opacity: 0; }
-    .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    @media (max-width: 768px) {
-      .nav-toggle { display: flex; }
-      .nav-links {
-        position: fixed;
-        top: var(--nav-height);
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 1100;
-        background: #ffffff;
-        flex-direction: column;
-        justify-content: center;
-        gap: 24px;
-        padding: 0 24px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease-out;
-      }
-      .nav-links.open {
-        opacity: 1;
-        pointer-events: all;
-      }
-      .nav-links a {
-        font-size: 20px;
-        font-weight: 600;
-      }
-    }
-
-    /* ============================================
-       HERO
-       ============================================ */
-    .hero {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding-top: var(--nav-height);
-      background: linear-gradient(170deg, var(--bg) 0%, #FBFAF6 60%, #F1EFEA 100%);
-    }
-
-    /* Geometric decoration */
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .geo-shape {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.5;
-    }
-    .geo-1 {
-      width: 500px;
-      height: 500px;
-      top: -120px;
-      right: -100px;
-      background: radial-gradient(circle, rgba(47, 96, 192, 0.08) 0%, transparent 70%);
-      animation: geo-float 20s ease-in-out infinite;
-    }
-    .geo-2 {
-      width: 300px;
-      height: 300px;
-      bottom: -50px;
-      left: -80px;
-      background: radial-gradient(circle, rgba(47, 96, 192, 0.06) 0%, transparent 70%);
-      animation: geo-float 16s ease-in-out infinite reverse;
-    }
-    .geo-3 {
-      width: 150px;
-      height: 150px;
-      top: 30%;
-      right: 15%;
-      background: radial-gradient(circle, rgba(47, 96, 192, 0.05) 0%, transparent 70%);
-      animation: geo-float 12s ease-in-out infinite 2s;
-    }
-    /* Animated 3D dotted-surface background (replaces the former static dot grid).
-       Paints between the gradient and the floating geo-shapes; devices/content sit above via .hero-inner z-index. */
-    .hero-dotted-surface {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .hero-dotted-surface canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-dotted-surface { display: none; }
-    }
-
-    @keyframes geo-float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(20px, -15px) scale(1.03); }
-      66% { transform: translate(-10px, 10px) scale(0.98); }
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-      padding: 40px 0;
-    }
-
-    .hero-content {
-      max-width: 520px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: var(--primary-50);
-      border: 1px solid var(--primary-100);
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 24px;
-    }
-    .hero-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--success);
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 20px;
-    }
-    .hero h1 span {
-      color: var(--primary);
-    }
-
-    .hero-sub {
-      font-size: 18px;
-      line-height: 1.7;
-      color: var(--text-secondary);
-      margin-bottom: 36px;
-      max-width: 460px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* App Store Badge */
-    .app-store-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 22px 10px 18px;
-      background: #000;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255,255,255,0.2);
-      color: white;
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      min-height: 52px;
-    }
-    .app-store-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      background: #1a1a1a;
-    }
-    .app-store-badge:active {
-      transform: translateY(0);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-    .app-store-badge-icon {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .app-store-badge-icon svg {
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
-    }
-    .app-store-badge-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
-    .app-store-badge-small {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      margin-bottom: 4px;
-      opacity: 0.9;
-    }
-    .app-store-badge-large {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    /* Play Store badge variant — uses .app-store-badge base, adds "Neu" launch tag */
-    .play-store-badge {
-      position: relative;
-    }
-    .play-store-new {
-      position: absolute;
-      top: -8px;
-      right: -10px;
-      background: linear-gradient(135deg, #3DDC84 0%, #1E8B4E 100%);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(30,139,78,0.4), 0 0 0 2px rgba(255,255,255,0.95);
-      animation: play-tag-bob 2.4s ease-in-out infinite;
-    }
-    @keyframes play-tag-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-
-    .hero-trust {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-top: 32px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .hero-trust-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .hero-trust-icon {
-      font-size: 14px;
-    }
-
-    /* Phone mockup */
-    .hero-phone-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .phone-float {
-      animation: phone-bob 6s ease-in-out infinite;
-    }
-    @keyframes phone-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    /* Titanium iPhone 17 Pro frame — same look as App Store marketing slides.
-       Three nested layers: titanium chassis (outer), matte black bezel (mid),
-       screen content (inner). Dynamic Island is baked into the screenshot, so
-       we don't redraw it. */
-    .phone-mockup {
-      width: 280px;
-      height: 570px;
-      background:
-        linear-gradient(180deg,
-          #3d3d40 0%, #2a2a2d 6%, #1c1c1f 18%,
-          #161619 50%,
-          #1c1c1f 82%, #2a2a2d 94%, #3d3d40 100%);
-      border-radius: 44px;
-      padding: 3px;
-      position: relative;
-      box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.20),
-        0 40px 80px rgba(47, 96, 192, 0.08);
-    }
-    .phone-mockup::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 44px;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      pointer-events: none;
-    }
-    .phone-screen {
-      width: 100%;
-      height: 100%;
-      background: #050506;
-      border-radius: 41px;
-      padding: 4px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
-    }
-    /* Dynamic Island is baked into the source screenshot — drawing our own
-       overlays would create a misaligned double-stamp. */
-    .phone-island { display: none; }
-    .phone-screen-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 37px;
-    }
-
-    /* Universal pill — sits next to "Kostenlos im App Store" badge */
-    .hero-badge-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    .hero-badge-secondary-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-    .hero-badge-secondary-link {
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
-    }
-    .hero-badge-secondary-link:hover {
-      background: var(--primary-50);
-      border-color: var(--primary-100);
-      color: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-    .hero-badge-secondary-arrow {
-      margin-left: 4px;
-      font-size: 13px;
-      opacity: 0.6;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .hero-badge-secondary-link:hover .hero-badge-secondary-arrow {
-      opacity: 1;
-      transform: translateX(2px);
-    }
-
-    /* Dual-device composition: iPad in landscape behind, iPhone overlapping bottom-right.
-       The iPhone styles above (.phone-mockup, .phone-screen) are reused untouched.
-       Only the wrapper (.hero-devices) and the new .ipad-mockup rules below are added. */
-    .hero-devices {
-      position: relative;
-      width: 560px;
-      height: 460px;
-      margin: 0 auto;
-    }
-    .ipad-mockup {
-      position: absolute;
-      top: 50px;
-      left: 0;
-      width: 500px;
-      height: 354px;
-      background:
-        linear-gradient(180deg,
-          #3d3d40 0%, #2a2a2d 6%, #1c1c1f 18%,
-          #161619 50%,
-          #1c1c1f 82%, #2a2a2d 94%, #3d3d40 100%);
-      border-radius: 26px;
-      padding: 10px;
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.18),
-        0 0 0 1px rgba(15, 15, 16, 0.06);
-    }
-    .ipad-mockup::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 26px;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      pointer-events: none;
-    }
-    .ipad-screen {
-      width: 100%;
-      height: 100%;
-      background: #050506;
-      border-radius: 16px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
-    }
-    .ipad-screen-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 14px;
-    }
-    /* Landscape home indicator on the right edge */
-    .ipad-mockup::after {
-      content: "";
-      position: absolute;
-      right: 4px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 3px;
-      height: 64px;
-      background: rgba(255,255,255,0.22);
-      border-radius: 2px;
-      pointer-events: none;
-    }
-    /* iPhone repositioned to overlap iPad bottom-right corner */
-    .hero-devices .phone-mockup {
-      position: absolute;
-      bottom: 0;
-      right: -10px;
-      width: 220px;
-      height: 448px;
-      border-radius: 36px;
-      padding: 3px;
-      filter: drop-shadow(0 18px 36px rgba(15,15,16,0.22));
-      box-shadow: none;
-      z-index: 2;
-    }
-    .hero-devices .phone-mockup::before {
-      border-radius: 36px;
-    }
-    .hero-devices .phone-screen {
-      border-radius: 33px;
-      padding: 3px;
-    }
-    .hero-devices .phone-screen-img {
-      border-radius: 30px;
-    }
-
-    /* Tablet 768–1023px: scale the whole composition to fit narrower hero column */
-    @media (min-width: 768px) and (max-width: 1023px) {
-      .hero-devices {
-        transform: scale(0.78);
-        transform-origin: center;
-      }
-    }
-
-    @media (max-width: 767px) {
-      .section { padding: 64px 0; }
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-        padding: 20px 0 40px;
-      }
-      .hero-content { max-width: 100%; }
-      .hero-sub { max-width: 100%; font-size: 16px; }
-      .hero-actions { justify-content: center; }
-      .hero-trust { justify-content: center; flex-wrap: wrap; }
-      /* Mobile: hide iPad, return iPhone to its standalone size */
-      .hero-devices {
-        width: auto;
-        height: auto;
-        position: static;
-      }
-      .ipad-mockup { display: none; }
-      .hero-devices .phone-mockup {
-        position: static;
-        width: 240px;
-        height: 490px;
-        padding: 3px;
-        border-radius: 38px;
-        margin: 0 auto;
-      }
-      .hero-devices .phone-mockup::before { border-radius: 38px; }
-      .hero-devices .phone-screen { border-radius: 35px; padding: 3px; }
-      .hero-devices .phone-screen-img { border-radius: 32px; }
-      .cta-banner { padding: 56px 24px; }
-      .legal-section:target { padding: 56px 0; }
-      .section-header { margin-bottom: 40px; }
-      .deep-row { margin-bottom: 56px; }
-    }
-    @media (max-width: 480px) {
-      .section { padding: 48px 0; }
-      .container { padding: 0 16px; }
-      .hero-sub { font-size: 15px; }
-      .cta-banner { padding: 44px 16px; }
-      .legal-section:target { padding: 44px 0; }
-      .deep-row { gap: 24px; margin-bottom: 44px; }
-      .deep-text h3 { font-size: 22px; }
-      .hero-trust { gap: 10px; font-size: 12px; }
-    }
-
-    /* ============================================
-       FEATURES GRID
-       ============================================ */
-    .features {
-      background: white;
-    }
-    .section-eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: clamp(26px, 3.5vw, 36px);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-    .section-subtitle {
-      font-size: 17px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      max-width: 560px;
-    }
-    .section-header {
-      text-align: center;
-      margin-bottom: 56px;
-    }
-    .section-header .section-subtitle {
-      margin: 0 auto;
-    }
-    .section-definition {
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 620px;
-      margin: 12px auto 0;
-      text-align: center;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .feature-card {
-      background: var(--bg);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
-      border: 1px solid transparent;
-    }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card-hover);
-      border-color: var(--primary-100);
-    }
-    .feature-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      margin-bottom: 20px;
-    }
-    .feature-icon-1 { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); }
-    .feature-icon-2 { background: linear-gradient(135deg, var(--grade-1-bg), #D8E8DD); }
-    .feature-icon-3 { background: linear-gradient(135deg, var(--grade-3-bg), #EEDDC2); }
-
-    .feature-card h3 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.01em;
-    }
-    .feature-card p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    @media (max-width: 767px) {
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-    }
-    @media (min-width: 768px) and (max-width: 1024px) {
-      .features-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    /* ============================================
-       DEEP FEATURES (Alternating rows)
-       ============================================ */
-    .deep-features {
-      background: var(--bg);
-    }
-    .deep-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-      margin-bottom: 80px;
-    }
-    .deep-row:last-child { margin-bottom: 0; }
-    .deep-row.reverse .deep-visual { order: 2; }
-    .deep-row.reverse .deep-text { order: 1; }
-
-    .deep-visual {
-      border-radius: var(--radius-xl);
-      aspect-ratio: 4/3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .deep-visual-1 {
-      background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
-    }
-    .deep-visual-2 {
-      background: linear-gradient(135deg, var(--grade-1-bg), #C9DDD0);
-    }
-    .deep-visual-3 {
-      background: linear-gradient(135deg, var(--grade-3-bg), #E5D2B3);
-    }
-
-    .deep-visual-content {
-      text-align: center;
-      padding: 32px;
-    }
-    .deep-visual-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-    /* Mini phone — same titanium frame, scaled down. */
-    .deep-phone {
-      width: 180px;
-      height: 370px;
-      background:
-        linear-gradient(180deg,
-          #3d3d40 0%, #2a2a2d 6%, #1c1c1f 18%,
-          #161619 50%,
-          #1c1c1f 82%, #2a2a2d 94%, #3d3d40 100%);
-      border-radius: 28px;
-      padding: 2px;
-      position: relative;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-      margin: 0 auto;
-    }
-    .deep-phone::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      pointer-events: none;
-    }
-    .deep-phone-screen {
-      width: 100%;
-      height: 100%;
-      background: #050506;
-      border-radius: 26px;
-      padding: 3px;
-      overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
-    }
-    .deep-phone-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 23px;
-    }
-    /* Backup mockup */
-    .mini-backup {
-      background: white;
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      width: 80%;
-      max-width: 260px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .mini-backup-icon {
-      font-size: 36px;
-      margin-bottom: 10px;
-    }
-    .mini-backup-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .mini-backup-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-    .mini-backup-btn {
-      display: inline-block;
-      padding: 6px 16px;
-      background: var(--primary);
-      color: white;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .deep-text h3 {
-      font-size: clamp(22px, 3vw, 28px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-    .deep-text p {
-      font-size: 16px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-    .deep-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .deep-tag {
-      padding: 6px 14px;
-      background: var(--primary-50);
-      color: var(--primary);
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    @media (max-width: 767px) {
-      .deep-row {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .deep-row.reverse .deep-visual { order: 0; }
-      .deep-row.reverse .deep-text { order: 0; }
-      /* Card stops squeezing the phone: drop the 4:3 ratio, size to content. */
-      .deep-visual {
-        aspect-ratio: auto;
-        padding: 32px 0;
-      }
-      .deep-visual-content { padding: 0; }
-    }
-
-    /* ============================================
-       TRUST BAR
-       ============================================ */
-    /* Social proof strip — sits between hero and features.
-       Shows App Store rating (live: 4,5 / 6) and download count. Honest framing only. */
-    .social-proof {
-      padding: 36px 0;
-      background: white;
-      border-top: 1px solid var(--border-light);
-    }
-    .social-proof-row {
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      gap: 0;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .social-proof-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 4px 28px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease;
-    }
-    .social-proof-item:hover { transform: translateY(-1px); }
-    .social-proof-item + .social-proof-item {
-      border-left: 1px solid var(--border-light);
-    }
-    .social-proof-value {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .social-proof-stars {
-      color: #F59E0B;
-      font-size: 22px;
-      line-height: 1;
-    }
-    .social-proof-label {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 8px;
-      line-height: 1.5;
-      font-weight: 500;
-    }
-    .social-proof-label strong { font-weight: 700; color: var(--text); }
-    @media (max-width: 540px) {
-      .social-proof { padding: 32px 0; }
-      .social-proof-row {
-        flex-direction: column;
-        gap: 22px;
-      }
-      .social-proof-item { padding: 0; }
-      .social-proof-item + .social-proof-item {
-        border-left: none;
-        border-top: 1px solid var(--border-light);
-        padding-top: 22px;
-      }
-    }
-
-    .trust {
-      background: white;
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-      padding: 56px 0;
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px;
-    }
-    .trust-item {
-      text-align: center;
-    }
-    .trust-icon {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-    .trust-label {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .trust-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    @media (max-width: 768px) {
-      .trust-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-      }
-    }
-    @media (max-width: 480px) {
-      .trust-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-    }
-
-    /* ============================================
-       HOW IT WORKS
-       ============================================ */
-    .how {
-      background: var(--bg);
-    }
-    .how-steps {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 0;
-      position: relative;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .how-step {
-      flex: 1;
-      text-align: center;
-      position: relative;
-      padding: 0 20px;
-    }
-    .how-step-number {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      font-size: 22px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-      position: relative;
-      z-index: 2;
-      box-shadow: 0 4px 16px rgba(47, 96, 192, 0.3);
-    }
-    .how-step-icon {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-    .how-step h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .how-step p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-    /* Connecting line */
-    .how-connector {
-      position: absolute;
-      top: 28px;
-      left: 25%;
-      right: 25%;
-      height: 2px;
-      background: var(--primary-100);
-      z-index: 1;
-    }
-
-    @media (max-width: 640px) {
-      .how-steps {
-        flex-direction: column;
-        gap: 32px;
-        align-items: center;
-      }
-      .how-connector { display: none; }
-      .how-step { max-width: 280px; }
-    }
-
-    /* ============================================
-       CTA BANNER
-       ============================================ */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: white;
-      text-align: center;
-      padding: 80px 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-banner::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .cta-banner-content {
-      position: relative;
-      z-index: 1;
-    }
-    .cta-banner h2 {
-      font-size: clamp(26px, 4vw, 40px);
-      font-weight: 800;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-    .cta-banner-sub {
-      font-size: 17px;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 36px;
-    }
-    .cta-banner .app-store-badge {
-      background: #000;
-      color: white;
-      border-color: transparent;
-    }
-    .cta-banner .app-store-badge:hover {
-      background: #1a1a1a;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    .cta-social {
-      margin-top: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .cta-social a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.2s;
-    }
-    .cta-social a:hover { color: white; }
-    .cta-fine {
-      margin-top: 16px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* ============================================
-       ONLINE TOOLS SECTION
-       ============================================ */
-    .tools-section { background: white; }
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .tool-card {
-      display: block;
-      background: var(--bg);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      border: 1px solid var(--border);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, border-color 0.3s;
-      text-decoration: none;
-    }
-    .tool-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card-hover);
-      border-color: var(--primary-light);
-    }
-    .tool-card-icon {
-      width: 44px; height: 44px;
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
-      margin-bottom: 16px;
-    }
-    .tool-card-icon-1 { background: #E8F5E9; }
-    .tool-card-icon-2 { background: var(--primary-50); }
-    .tool-card-icon-3 { background: #FFF3E0; }
-    .tool-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-    .tool-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
-    .tool-card-arrow {
-      display: inline-flex; align-items: center; gap: 4px;
-      margin-top: 12px; font-size: 14px; font-weight: 600;
-      color: var(--primary);
-    }
-    @media (max-width: 768px) {
-      .tools-grid { grid-template-columns: 1fr; gap: 12px; }
-      .tool-card { padding: 20px; }
-    }
-
-    /* ============================================
-       AUTHOR SECTION (E-E-A-T)
-       ============================================ */
-    .author-section {
-      background: var(--card);
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-      padding: 64px 0;
-    }
-    .author-card {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .author-eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 16px;
-    }
-    .author-bio {
-      font-size: 17px;
-      line-height: 1.7;
-      color: var(--text-secondary);
-      margin-bottom: 24px;
-    }
-    .author-bio strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-    .author-meta {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .author-meta-item a {
-      color: var(--primary);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-    .author-meta-item a:hover {
-      border-bottom-color: var(--primary);
-    }
-    @media (max-width: 640px) {
-      .author-section { padding: 48px 0; }
-      .author-bio { font-size: 16px; }
-      .author-meta { gap: 12px; font-size: 13px; }
-    }
-
-    /* ============================================
-       FOOTER
-       ============================================ */
-    .footer {
-      background: var(--text);
-      color: rgba(255, 255, 255, 0.7);
-      padding: 48px 24px;
-    }
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-    .footer-links a {
-      font-size: 14px;
-      transition: color 0.2s;
-      padding: 8px 0;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
-    .footer-links a:hover { color: white; }
-    .footer-tagline {
-      font-size: 14px;
-      font-style: italic;
-      opacity: 0.6;
-    }
-    .footer-copy {
-      font-size: 13px;
-      opacity: 0.5;
-      width: 100%;
-      text-align: center;
-      margin-top: 24px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-
-    @media (max-width: 640px) {
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-      .footer-links { flex-wrap: wrap; justify-content: center; }
-    }
-
-    /* ============================================
-       LEGAL PAGES (Datenschutz & Impressum)
-       ============================================ */
-    .legal-section {
-      display: none;
-      background: white;
-      padding: 80px 0;
-      border-top: 1px solid var(--border-light);
-    }
-    .legal-section:target {
-      display: block;
-    }
-    .legal-section + .legal-section:target {
-      border-top: 1px solid var(--border);
-    }
-    .legal-close {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 32px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-      cursor: pointer;
-      padding: 8px 0;
-      min-height: 44px;
-      transition: opacity 0.2s;
-    }
+    /* Inhalt unter der Vorführung */
+    .inhalt { position: relative; z-index: 3; background: var(--bg); }
+    .teil { max-width: 1200px; margin: 0 auto; padding: 64px 22px; scroll-margin-top: 64px; }
+    .teil + .teil { padding-top: 24px; }
+    .kopfteil { max-width: 40em; }
+    .kopfteil p { font-size: 17px; line-height: 1.55; color: var(--text-secondary); margin-top: 14px; }
+    .liste-t { list-style: none; margin-top: 28px; border-top: 1px solid var(--border); }
+    .liste-t > li { border-bottom: 1px solid var(--border); }
+    .merkmal { padding: 20px 0; }
+    .merkmal p, .weg p { font-size: 16px; line-height: 1.55; color: var(--text-secondary); margin-top: 6px; }
+    .merkmal .kurz { font-size: 14px; color: var(--text-muted); }
+    .weg { display: block; padding: 18px 2px; }
+    .weg > span { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--primary); }
+    .weg h3 { transition: color .18s; } .weg:hover h3 { color: var(--primary); }
+    .ansichten { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 34px -22px 0; padding: 4px 22px 18px; scrollbar-width: none; }
+    .ansichten::-webkit-scrollbar { display: none; }
+    .ansichten figure { flex: 0 0 min(68vw, 270px); scroll-snap-align: center; }
+    .ansichten img { width: 100%; border-radius: 36px; border: 7px solid #17171A; background: #17171A; }
+    .ansichten figcaption { font-size: 15px; line-height: 1.4; color: var(--text-secondary); margin-top: 12px; }
+    .ablauf ol { margin: 22px 0 0; padding-left: 22px; } .ablauf li { font-size: 17px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 10px; padding-left: 4px; } .ablauf li strong { color: var(--text); }
+    .ablauf .mehr { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 22px; } .ablauf .mehr a { color: var(--primary); font-weight: 600; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center; }
+    .ablauf img { border-radius: 18px; box-shadow: 0 0 0 1px rgba(15,15,16,.1), 0 22px 44px -26px rgba(40,33,24,.5); margin-top: 26px; }
+    .ablauf figcaption { font-size: 15px; line-height: 1.4; color: var(--text-muted); margin-top: 14px; } .vorspann { font-size: 17px; color: var(--text-secondary); margin-top: 14px; }
+    .schritte { list-style: none; display: grid; gap: 22px; margin-top: 26px; counter-reset: s; }
+    .schritte li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; } .schritte li::before { content: counter(s); grid-row: 1 / span 2; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--primary); }
+    .schritte p { font-size: 16px; color: var(--text-secondary); margin-top: 4px; }
+    .fragen { margin-top: 26px; border-top: 1px solid var(--border); }
+    .fragen details { border-bottom: 1px solid var(--border); }
+    .fragen summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 18px; align-items: center; min-height: 58px; padding: 14px 2px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+    .fragen summary::-webkit-details-marker { display: none; }
+    .fragen summary::after { content: ""; width: 10px; height: 10px; flex: none; margin-right: 4px; border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+    .fragen details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .fragen details div { padding: 0 34px 20px 2px; font-size: 16px; line-height: 1.6; color: var(--text-secondary); max-width: 44em; }
+    .schluss { border-top: 1px solid var(--border); } .schluss .teil { padding-top: 64px; } .schluss p { font-size: 17px; color: var(--text-secondary); margin-top: 14px; max-width: 36em; } .schluss .preis { font-size: 14px; color: var(--text-muted); }
+    .schluss .insta { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 600; margin-top: 8px; }
+    @media (min-width: 900px) {
+      .teil { padding: 110px 40px; } .teil + .teil { padding-top: 40px; }
+      .zwei { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; } .zwei > .kopfteil { position: sticky; top: 96px; } .zwei .liste-t, .zwei .fragen { margin-top: 0; }
+      .inhalt h2 { font-size: clamp(36px, 3.3vw, 48px); }
+      .weg { display: grid; grid-template-columns: 1fr auto; gap: 0 28px; align-items: center; padding: 24px 2px; } .weg p { grid-column: 1; } .weg > span { grid-row: 1 / span 2; grid-column: 2; margin: 0; text-align: right; }
+      .merkmal { padding: 26px 0; } .merkmal p, .weg p { font-size: 17px; }
+      .ansichten { margin: 56px 0 0; padding: 4px 0 0; gap: 44px; overflow: visible; justify-content: center; } .ansichten figure { flex: 0 1 270px; }
+      .ablauf { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; } .ablauf img { margin-top: 0; }
+      .schritte { grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 40px; } .schluss .teil { padding-top: 100px; }
+    }
+    /* Rechtliches */
+    .legal-section { display: none; background: #fff; padding: 88px 0 56px; border-top: 1px solid var(--border); }
+    .legal-section:target { display: block; }
+    .legal-section .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    @media print {
+      .huelle, .tipp { display: none !important; }
+      .buehne-an .schritt, .buehne-an #app-download { height: auto !important; padding: 12px 0; break-inside: avoid; }
+      .buehne-an .copy, .buehne-an #app-download .copy { position: static !important; height: auto !important; width: auto !important; opacity: 1 !important; transform: none !important; padding: 0 22px !important; }
+    }
+   
+    .legal-close { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; font-size: 14px; font-weight: 600; color: var(--primary); cursor: pointer; padding: 8px 0; min-height: 44px; transition: opacity 0.2s; }
     .legal-close:hover { opacity: 0.7; }
     .legal-close svg { width: 18px; height: 18px; }
-    .legal-content {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .legal-content h2 {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 32px;
-      letter-spacing: -0.02em;
-    }
-    .legal-content h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-top: 28px;
-      margin-bottom: 10px;
-    }
-    .legal-content p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 16px;
-    }
-    .legal-content ul {
-      padding-left: 20px;
-      margin-bottom: 16px;
-    }
-    .legal-content li {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 4px;
-    }
-    .legal-placeholder {
-      display: inline-block;
-      background: var(--primary-50);
-      color: var(--primary);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    /* ============================================
-       FAQ
-       ============================================ */
-    .faq {
-      background: white;
-    }
-    .faq-grid {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .faq-item {
-      background: var(--bg);
-      border-radius: var(--radius-lg);
-      border: 1px solid transparent;
-      overflow: hidden;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .faq-item:hover {
-      border-color: var(--primary-100);
-    }
-    .faq-question {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 28px;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-      text-align: left;
-      gap: 16px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: var(--font);
-      min-height: 44px;
-      line-height: 1.4;
-    }
-    .faq-question:hover {
-      color: var(--primary);
-    }
-    .faq-icon {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--primary-50);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 600;
-      transition: transform 0.3s, background 0.3s;
-    }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      background: var(--primary);
-      color: white;
-    }
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s;
-    }
-    .faq-item.open .faq-answer {
-      max-height: 300px;
-    }
-    .faq-answer-inner {
-      padding: 0 28px 24px;
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-    @media (max-width: 480px) {
-      .faq-question {
-        padding: 20px 20px;
-        font-size: 16px;
-      }
-      .faq-answer-inner {
-        padding: 0 20px 20px;
-        font-size: 14px;
-      }
-    }
-
-    /* ============================================
-       BACK TO TOP
-       ============================================ */
-    .back-to-top {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 4px 16px rgba(47, 96, 192, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s, transform 0.3s;
-      z-index: 100;
-      cursor: pointer;
-    }
-    .back-to-top.visible {
-      opacity: 1;
-      pointer-events: all;
-    }
-    .back-to-top:hover {
-      transform: translateY(-2px);
-    }
+    .legal-content { max-width: 720px; margin: 0 auto; }
+    .legal-content h2 { font-size: 28px; font-weight: 800; margin-bottom: 32px; letter-spacing: -0.02em; }
+    .legal-content h3 { font-size: 18px; font-weight: 700; margin-top: 28px; margin-bottom: 10px; }
+    .legal-content p { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; }
+    .legal-content ul { padding-left: 20px; margin-bottom: 16px; }
+    .legal-content li { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 4px; }
   </style>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261020">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261223">
+  <script src="/assets/stapel.js?v=20261223" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></symbol><symbol id="i-play" viewBox="0 0 512 512"><defs><linearGradient id="gp-a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00C2FF"/><stop offset="100%" stop-color="#1B72FF"/></linearGradient><linearGradient id="gp-b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD600"/><stop offset="100%" stop-color="#FF8A00"/></linearGradient><linearGradient id="gp-c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF3A44"/><stop offset="100%" stop-color="#C31162"/></linearGradient><linearGradient id="gp-d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00DE5C"/><stop offset="100%" stop-color="#00B649"/></linearGradient></defs><path fill="url(#gp-d)" d="M52 0c-12 6.3-20 17.7-20 32.4v447.2c0 14.7 8 26.1 20 32.4l232.4-232L52 0z"/><path fill="url(#gp-a)" d="M284.4 280 52 512c4.4 2.3 9.2 3.5 14.2 3.5 5.4 0 11.1-1.5 16.7-4.7l267.5-152-65.9-78.8z"/><path fill="url(#gp-c)" d="M480.3 219.2 350.4 144.3 282 211l65.9 78.8 132.4-75.3c10-5.7 16.3-15.7 16.3-26.5 0-10.7-6.3-20.8-16.3-26.5z" transform="translate(0 48)"/><path fill="url(#gp-b)" d="M82.9 1.2c-5.5-3.3-11.3-4.7-16.7-4.7-5 0-9.7 1.2-14.1 3.5L284.4 232l65.9-78.8L82.9 1.2z"/></symbol></svg>
+  <a href="#funktionen" class="skip-link">Zum Inhalt springen</a>
 
-  <!-- Skip to content for keyboard users -->
-  <a href="#funktionen" class="skip-link" style="position:absolute;top:-100px;left:16px;padding:12px 24px;background:var(--primary);color:white;border-radius:var(--radius-sm);font-weight:600;z-index:9999;transition:top 0.2s;">Zum Inhalt springen</a>
-  <style>.skip-link:focus{top:16px;}</style>
-
-  <!-- ========== NAVIGATION ========== -->
+  <!-- ========== KOPF ========== -->
   <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <div class="nav-inner">
-      <a href="#" class="nav-brand">
-        <div class="nav-brand-icon"><img src="assets/logo.png" alt="Der Notenrechner Logo" width="32" height="32"></div>
-        Der Notenrechner
-      </a>
+      <a href="/" class="nav-brand"><span class="nav-brand-icon"><img src="/assets/logo-96.webp" alt="Der Notenrechner Logo" width="32" height="32"></span>Der Notenrechner</a>
+      <a class="nav-app-mobile" href="#app-download" aria-label="App laden für iPhone, iPad und Android">App laden</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="./" class="active" onclick="closeMenu()">Startseite</a></li>
-        <li><a href="notenschluessel-rechner/" onclick="closeMenu()">Notenschlüssel-Rechner</a></li>
-        <li><a href="notenpunkte-tabelle/" onclick="closeMenu()">Notenpunkte-Tabelle</a></li>
-        <li><a href="ihk-notenschluessel/" onclick="closeMenu()">IHK-Rechner</a></li>
-        <li><a href="tablet/" onclick="closeMenu()">Für Tablet</a></li>
-        <li>
-          <a href="/#app-download" class="nav-cta" onclick="closeMenu()" aria-label="App für iPhone, iPad und Android">App</a>
-        </li>
+        <li><a href="./" class="active" aria-current="page">Startseite</a></li>
+        <li><a href="notenschluessel-rechner/">Notenschlüssel-Rechner</a></li>
+        <li><a href="notenpunkte-tabelle/">Notenpunkte-Tabelle</a></li>
+        <li><a href="ihk-notenschluessel/">IHK-Rechner</a></li>
+        <li><a href="tablet/">Für Tablet</a></li>
+        <li><a href="#app-download" class="nav-cta" aria-label="App laden für iPhone, iPad und Android">App laden</a></li>
       </ul>
-      <a class="nav-app-mobile" href="/#app-download" aria-label="App für iPhone, iPad und Android">App</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </nav>
 
-  <!-- ========== HERO ========== -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <div class="hero-dotted-surface" aria-hidden="true"></div>
-      <div class="geo-shape geo-1"></div>
-      <div class="geo-shape geo-2"></div>
-      <div class="geo-shape geo-3"></div>
-    </div>
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="reveal">
-            <span class="hero-badge">
-              <span class="hero-badge-dot"></span>
-              Für Lehrkräfte · iOS &amp; Android
-            </span>
-            <a href="android/" class="hero-badge-secondary hero-badge-secondary-link" aria-label="Neu im Google Play Store — Notenrechner für Android">
-              <span class="hero-badge-secondary-dot"></span>
-              Neu · jetzt auch für Android
-              <span class="hero-badge-secondary-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <h1 class="reveal reveal-delay-1">
-            Noten berechnen.<br>
-            Klassen verwalten.<br>
-            <span>Zeit sparen.</span>
-          </h1>
-          <p class="hero-sub reveal reveal-delay-2">
-            Auf iPhone, iPad und Android. Die App für Lehrkräfte — vom schnellen Notenrechner mit allen Notenschlüsseln bis zur vollständigen Klassenverwaltung mit Zeugnisnoten. Eine App, alle Geräte, offline.
-          </p>
-          <div id="app-download" class="hero-actions reveal reveal-delay-3">
-            <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=app_pages&amp;mt=8" target="_blank" rel="noopener" class="app-store-badge">
-              <span class="app-store-badge-icon"><svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span>
-              <span class="app-store-badge-text">
-                <span class="app-store-badge-small">Laden im</span>
-                <span class="app-store-badge-large">App Store</span>
-              </span>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dapp_pages" target="_blank" rel="noopener" class="app-store-badge play-store-badge" aria-label="Bei Google Play laden">
-              <span class="play-store-new" aria-hidden="true">Neu</span>
-              <span class="app-store-badge-icon">
-                <svg viewBox="0 0 512 512" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="gplay-home-a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00C2FF"/><stop offset="100%" stop-color="#1B72FF"/></linearGradient>
-                    <linearGradient id="gplay-home-b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD600"/><stop offset="100%" stop-color="#FF8A00"/></linearGradient>
-                    <linearGradient id="gplay-home-c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF3A44"/><stop offset="100%" stop-color="#C31162"/></linearGradient>
-                    <linearGradient id="gplay-home-d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00DE5C"/><stop offset="100%" stop-color="#00B649"/></linearGradient>
-                  </defs>
-                  <path fill="url(#gplay-home-d)" d="M52 0c-12 6.3-20 17.7-20 32.4v447.2c0 14.7 8 26.1 20 32.4l232.4-232L52 0z"/>
-                  <path fill="url(#gplay-home-a)" d="M284.4 280 52 512c4.4 2.3 9.2 3.5 14.2 3.5 5.4 0 11.1-1.5 16.7-4.7l267.5-152-65.9-78.8z"/>
-                  <path fill="url(#gplay-home-c)" d="M480.3 219.2 350.4 144.3 282 211l65.9 78.8 132.4-75.3c10-5.7 16.3-15.7 16.3-26.5 0-10.7-6.3-20.8-16.3-26.5z" transform="translate(0 48)"/>
-                  <path fill="url(#gplay-home-b)" d="M82.9 1.2c-5.5-3.3-11.3-4.7-16.7-4.7-5 0-9.7 1.2-14.1 3.5L284.4 232l65.9-78.8L82.9 1.2z"/>
-                </svg>
-              </span>
-              <span class="app-store-badge-text">
-                <span class="app-store-badge-small">Jetzt bei</span>
-                <span class="app-store-badge-large">Google Play</span>
-              </span>
-            </a>
-          <p class="store-prices">iPhone &amp; iPad: 5,99 € im deutschen App Store · Android: kostenlos bei Google Play. Stand: 20.10.2026.</p>
-</div>
-          <div class="hero-trust reveal reveal-delay-4">
-            <span class="hero-trust-item"><span class="hero-trust-icon">&#x1F512;</span> Kein Tracking</span>
-            <span class="hero-trust-item"><span class="hero-trust-icon">&#x1F4F1;</span> 100% Offline</span>
-            <span class="hero-trust-item"><span class="hero-trust-icon">&#x2705;</span> Alles lokal gespeichert</span>
-          </div>
-        </div>
+  <main>
+  <!-- ========== VORFÜHRUNG: vom Stapel zur Zeugnisnote (assets/stapel.js) ========== -->
+  <div class="szene" id="szene">
+    <section class="schritt" id="hero"><div class="copy">
+      <h1>Vom Stapel zur Zeugnisnote <small><span>Noten berechnen.</span> <span>Klassen verwalten.</span> <span>Zeit sparen.</span></small></h1>
+      <p class="hero-sub">Die App für Lehrkräfte — vom schnellen Notenrechner mit allen Notenschlüsseln bis zur vollständigen Klassenverwaltung mit Zeugnisnoten. Auf iPhone, iPad und Android, offline.</p>
+      <div class="laden">
+        <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=app_pages&amp;mt=8" target="_blank" rel="noopener"><svg fill="#fff" aria-hidden="true"><use href="#i-apple"/></svg><span><span>Laden im</span> <b>App Store</b></span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dapp_pages" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><span>Jetzt bei</span> <b>Google Play</b></span></a>
+      </div>
+      <p class="preis">Nur schnell eine Note? <a href="notenschluessel-rechner/">Notenrechner im Browser</a></p>
+    </div><img class="standbild" src="/assets/stapel-1.webp" alt="Klausurenstapel mit Rotstiftkorrektur neben einem Telefon, das die Punkte und Noten der Klasse zeigt" width="855" height="806" loading="lazy" decoding="async"><p class="tipp" id="tipp" aria-hidden="true">Tippen Sie auf den Stapel</p></section>
+    <section class="schritt"><div class="copy">
+      <h2>Blatt für Blatt wird er kleiner</h2>
+      <p>Punkte eintippen, die Note steht sofort daneben. Noch <strong id="noch">10</strong> von 20 Klausuren.</p>
+    </div><img class="standbild" src="/assets/stapel-2.webp" alt="Eine korrigierte Klausur wird in die Klassenliste der App eingetragen, die Note steht neben den Punkten" width="880" height="919" loading="lazy" decoding="async"></section>
+    <section class="schritt"><div class="copy">
+      <h2>Stapel weg, Klassenspiegel da</h2>
+      <p>Durchschnitt und Notenverteilung sind fertig, sobald das letzte Blatt eingetragen ist.</p>
+    </div><img class="standbild" src="/assets/stapel-3.webp" alt="Klausurübersicht in der App: Durchschnitt 8,5 und Notenverteilung von 1 bis 6" width="880" height="1023" loading="lazy" decoding="async"></section>
+    <section class="schritt"><div class="copy">
+      <h2>Ein Halbjahr, eine Zeugnisnote</h2>
+      <p>Drei Klausuren zählen hier 40&nbsp;%, fünf Teilnoten 60&nbsp;%. Die Gewichte legen Sie fest.</p>
+    </div><img class="standbild" src="/assets/stapel-4.webp" alt="Drei Klausuren und fünf Teilnoten ergeben in der App eine Zeugnisnote" width="880" height="1029" loading="lazy" decoding="async"></section>
+    <section class="schritt"><div class="copy">
+      <h2>Zurück aufs Papier, wenn Sie es brauchen</h2>
+      <p>Als PDF zum Drucken. Sonst bleibt alles auf Ihrem Gerät, ohne Konto und ohne Cloud.</p>
+    </div><img class="standbild" src="/assets/stapel-5.webp" alt="Zeugnisnote als PDF mit Klausuren, Teilnoten und Gewichten" width="726" height="1100" loading="lazy" decoding="async"></section>
+    <section class="schritt" id="app-download"><div class="copy">
+      <h2>Der nächste Stapel kommt bestimmt</h2>
+      <p>Eine App, alle Geräte, offline.</p>
+      <div class="laden">
+        <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=app_pages&amp;mt=8" target="_blank" rel="noopener"><svg fill="#fff" aria-hidden="true"><use href="#i-apple"/></svg><span><span>Laden im</span> <b>App Store</b></span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dapp_pages" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><span>Jetzt bei</span> <b>Google Play</b></span></a>
+      </div>
+      <p class="preis">iPhone &amp; iPad: 5,99 € im deutschen App Store · <a href="android/">Android</a>: kostenlos bei Google Play. Stand: 20.10.2026.</p>
+    </div></section>
+  </div>
 
-        <div class="hero-phone-wrapper reveal reveal-delay-2">
-          <div class="hero-devices phone-float">
-            <div class="ipad-mockup">
-              <div class="ipad-screen">
-                <img src="assets/screen-ipad-klassen.png" alt="Der Notenrechner auf dem iPad — Klassenverwaltung im Splitscreen mit Klassenliste links und Klausur-Detail rechts" class="ipad-screen-img" loading="eager" width="2420" height="1668">
-              </div>
-            </div>
-            <div class="phone-mockup">
-              <div class="phone-screen">
-                <div class="phone-island"></div>
-                <img src="assets/screen-rechner.png" alt="Der Notenrechner auf dem iPhone — Notenrechner mit Note 14 (1) und vollständigem Notenschlüssel" class="phone-screen-img" loading="eager" fetchpriority="high" width="1206" height="2622">
-              </div>
-            </div>
-          </div>
+  <div class="inhalt">
+    <!-- ========== FUNKTIONEN ========== -->
+    <section class="teil" id="funktionen">
+      <div class="zwei">
+        <div class="kopfteil">
+          <h2>Notenrechner für Lehrkräfte — was die App kann</h2>
+          <p>Der Notenrechner ist eine App für Lehrkräfte, mit der Sie Notenschlüssel berechnen, Klassen verwalten und Zeugnisnoten generieren — offline, ohne Tracking und ohne Werbung.</p>
+          <p>Drei Bereiche, ein Ziel: die Notenverwaltung für Ihren Schulalltag erleichtern.</p>
         </div>
+        <ul class="liste-t">
+          <li class="merkmal"><h3>Notenrechner</h3><p>Geben Sie Punkte ein und erhalten Sie sofort die Note — mit IHK, Notenpunkten oder einem per Generator erstellten Notenschlüssel.</p></li>
+          <li class="merkmal"><h3>Klassenverwaltung</h3><p>Erstellen Sie Klassen, fügen Sie Schüler hinzu, verwalten Sie Klausuren, Teilnoten, mündliche Noten und generieren Sie Zeugnisnoten — alles automatisch berechnet.</p></li>
+          <li class="merkmal"><h3>Notenübersicht</h3><p>Sehen Sie alle Notenschlüssel, Grenzen und Notentabellen auf einen Blick. Perfekt für die schnelle Einsicht vor der Klausur.</p></li>
+          <li class="merkmal"><h3>Flexible Notenschlüssel</h3><p>Wählen Sie zwischen IHK-Notenschlüssel, Notenpunkten (15–0) und linearen Schlüsseln. Oder erstellen Sie mit dem Generator Ihren eigenen: Bestehensgrenze per Schieberegler einstellen, optional einen Sockel setzen — die App berechnet alle 16 Notenstufen automatisch. Drei Rundungsmodi sorgen für maximale Flexibilität.</p><p class="kurz">IHK, Notenpunkte, Generator mit Knick, 3 Rundungsmodi</p></li>
+          <li class="merkmal"><h3>Zeugnisnoten auf Knopfdruck</h3><p>Gewichtete Berechnung aus Klausuren, Teilnoten und mündlicher Mitarbeit. Stellen Sie individuelle Gewichtungen pro Klausur ein und überschreiben Sie bei Bedarf einzelne Noten manuell. Export als PDF inklusive.</p><p class="kurz">Gewichtung, Teilnoten, mündl. Noten, PDF-Export</p></li>
+          <li class="merkmal"><h3>Datensicherung &amp; Privatsphäre</h3><p>Alle Daten werden ausschließlich lokal auf Ihrem Gerät gespeichert — keine Cloud, kein Account, kein Tracking. Mit einem Klick erstellen Sie ein vollständiges Backup als JSON-Datei und stellen es bei Bedarf wieder her.</p><p class="kurz">100&nbsp;% offline: keine Internetverbindung nötig, keine Werbung, keine Datenübertragung. Daten jederzeit sichern &amp; wiederherstellen</p></li>
+        </ul>
       </div>
-    </div>
-  </section>
+      <div class="ansichten" tabindex="0" role="group" aria-label="Ansichten der App">
+        <figure><picture><source srcset="/assets/screen-rechner.webp" type="image/webp"><img src="/assets/screen-rechner.png" alt="Der Notenrechner auf dem iPhone — Notenrechner mit Note 14 (1) und vollständigem Notenschlüssel" loading="lazy" decoding="async" width="1206" height="2622"></picture><figcaption>Der Rechner zeigt die Note und alle Grenzen auf einmal.</figcaption></figure>
+        <figure><picture><source srcset="/assets/screen-notenliste.webp" type="image/webp"><img src="/assets/screen-notenliste.png" alt="Notenschlüssel-Liste — eigene Schlüssel und Standardschlüssel (40/45/50 % und IHK)" loading="lazy" decoding="async" width="1206" height="2622"></picture><figcaption>Standardschlüssel sind dabei, eigene kommen dazu.</figcaption></figure>
+        <figure><picture><source srcset="/assets/screen-zeugnis.webp" type="image/webp"><img src="/assets/screen-zeugnis.png" alt="Zeugnisnoten für die ganze Klasse — Teilnoten, Klausuren und Endnote pro Schüler" loading="lazy" decoding="async" width="1206" height="2622"></picture><figcaption>Zeugnisnoten für die ganze Klasse, auf Wunsch als PDF.</figcaption></figure>
+      </div>
+    </section>
 
-  <!-- ========== SOCIAL PROOF (App Store rating + downloads) ========== -->
-  <section class="social-proof"><p>Für Lehrkräfte entwickelt. Ohne Werbung, ohne Konto und ohne Cloud.</p></section>
+    <!-- ========== ABLAUF ========== -->
+    <section class="teil" id="klassenablauf"><div class="ablauf">
+      <div>
+        <h2>Von der Klausur zur Notenübersicht Ihrer Klasse</h2>
+        <ol><li><strong>Klasse anlegen:</strong> Erfassen Sie Ihre Lerngruppe auf Ihrem Gerät.</li><li><strong>Klausurpunkte eintragen:</strong> Wählen Sie den Notenschlüssel und tragen Sie die Ergebnisse ein.</li><li><strong>Verteilung prüfen:</strong> Sehen Sie Klassendurchschnitt und Notenverteilung gemeinsam.</li><li><strong>Ergebnisse weiterverwenden:</strong> Führen Sie die Leistungen bis zur Zeugnisnote zusammen oder exportieren Sie eine Übersicht als PDF.</li></ol>
+        <p class="mehr"><a href="/tablet/">Ansicht auf dem Tablet</a> <a href="/android/">Android-Version</a> <a href="#app-download">App und Plattformpreise</a></p>
+      </div>
+      <figure><picture><source srcset="/assets/screen-ipad-klassen.webp" type="image/webp"><img src="/assets/screen-ipad-klassen.png" alt="Der Notenrechner auf dem iPad — Klassenverwaltung im Splitscreen mit Klassenliste links und Klausur-Detail rechts" loading="lazy" decoding="async" width="2420" height="1668"></picture><figcaption>Echte App-Ansicht: Klassenliste und geöffnete Klausur nebeneinander auf dem iPad</figcaption></figure>
+    </div></section>
 
-  <!-- ========== FEATURES GRID ========== -->
-  <section class="features section" id="funktionen">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow reveal">Funktionen</div>
-        <h2 class="section-title reveal reveal-delay-1">Notenrechner für Lehrkräfte — was die App kann</h2>
-        <p class="section-subtitle reveal reveal-delay-2">Drei Bereiche, ein Ziel: die Notenverwaltung für Ihren Schulalltag erleichtern.</p>
-        <p class="section-definition reveal reveal-delay-3">Der Notenrechner ist eine App für Lehrkräfte, mit der Sie Notenschlüssel berechnen, Klassen verwalten und Zeugnisnoten generieren — offline, ohne Tracking und ohne Werbung.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon feature-icon-1">&#x1F5A9;</div>
-          <h3>Notenrechner</h3>
-          <p>Geben Sie Punkte ein und erhalten Sie sofort die Note — mit IHK, Notenpunkten oder einem per Generator erstellten Notenschlüssel.</p>
-        </div>
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon feature-icon-2">&#x1F3EB;</div>
-          <h3>Klassenverwaltung</h3>
-          <p>Erstellen Sie Klassen, fügen Sie Schüler hinzu, verwalten Sie Klausuren, Teilnoten, mündliche Noten und generieren Sie Zeugnisnoten — alles automatisch berechnet.</p>
-        </div>
-        <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon feature-icon-3">&#x1F4CA;</div>
-          <h3>Notenübersicht</h3>
-          <p>Sehen Sie alle Notenschlüssel, Grenzen und Notentabellen auf einen Blick. Perfekt für die schnelle Einsicht vor der Klausur.</p>
-        </div>
-      </div>
-    </div>
-  </section><section class="section" id="klassenablauf"><div class="container"><div class="workflow"><div><h2>Von der Klausur zur Notenübersicht Ihrer Klasse</h2><ol><li><strong>Klasse anlegen:</strong> Erfassen Sie Ihre Lerngruppe auf Ihrem Gerät.</li><li><strong>Klausurpunkte eintragen:</strong> Wählen Sie den Notenschlüssel und tragen Sie die Ergebnisse ein.</li><li><strong>Verteilung prüfen:</strong> Sehen Sie Klassendurchschnitt und Notenverteilung gemeinsam.</li><li><strong>Ergebnisse weiterverwenden:</strong> Führen Sie die Leistungen bis zur Zeugnisnote zusammen oder exportieren Sie eine Übersicht als PDF.</li></ol><p><a href="/tablet/">Ansicht auf dem Tablet</a> · <a href="/android/">Android-Version</a> · <a href="#app-download">App und Plattformpreise</a></p></div><img src="/assets/screen-ipad-klassen.png" alt="Echte App-Ansicht: Klassenliste und geöffnete Klausur nebeneinander auf dem iPad" loading="lazy" width="2420" height="1668"></div></div></section>
+    <section class="teil" id="so-funktionierts">
+      <h2>In drei Schritten zur Note</h2>
+      <p class="vorspann">So einfach geht’s, mit jedem Notenschlüssel.</p>
+      <ol class="schritte">
+        <li><h3>Notenschlüssel wählen</h3><p>IHK, Notenpunkte oder eigenen Schlüssel auswählen</p></li>
+        <li><h3>Punkte eingeben</h3><p>Maximale Punktzahl und erreichte Punkte eintragen</p></li>
+        <li><h3>Note ablesen</h3><p>Die Note wird sofort berechnet und farblich angezeigt</p></li>
+      </ol>
+    </section>
 
-  <!-- ========== DEEP FEATURES ========== -->
-  <section class="deep-features section">
-    <div class="container">
-      <!-- Row 1: Flexible grading tables -->
-      <div class="deep-row reveal">
-        <div class="deep-visual deep-visual-1">
-          <div class="deep-visual-content">
-            <div class="deep-phone">
-              <div class="deep-phone-screen">
-                <img src="assets/screen-notenliste.png" alt="Notenschlüssel-Liste — eigene Schlüssel und Standardschlüssel (40/45/50 % und IHK)" loading="lazy" width="1206" height="2622">
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="deep-text">
-          <h3>Flexible Notenschlüssel</h3>
-          <p>Wählen Sie zwischen IHK-Notenschlüssel, Notenpunkten (15–0) und linearen Schlüsseln. Oder erstellen Sie mit dem Generator Ihren eigenen: Bestehensgrenze per Schieberegler einstellen, optional einen Sockel setzen — die App berechnet alle 16 Notenstufen automatisch. Drei Rundungsmodi sorgen für maximale Flexibilität.</p>
-          <div class="deep-tags">
-            <span class="deep-tag">IHK</span>
-            <span class="deep-tag">Notenpunkte</span>
-            <span class="deep-tag">Generator mit Knick</span>
-            <span class="deep-tag">3 Rundungsmodi</span>
-          </div>
-        </div>
-      </div>
+    <!-- ========== ONLINE-RECHNER ========== -->
+    <section class="teil" id="online-tools"><div class="zwei">
+      <div class="kopfteil"><h2>Noten direkt im Browser berechnen</h2><p>Kostenlose Online-Tools: Schnell eine Notentabelle brauchen? Nutzen Sie unsere kostenlosen Rechner — ohne Anmeldung, ohne Installation.</p></div>
+      <ul class="liste-t">
+        <li><a class="weg" href="notenschluessel-rechner/"><h3>Notenschlüssel-Rechner</h3><p>Maximalpunktzahl eingeben, Schlüssel wählen, Notentabelle sofort erhalten. Linear oder mit Knick.</p><span>Zum Rechner</span></a></li>
+        <li><a class="weg" href="notenpunkte-tabelle/"><h3>Notenpunkte-Tabelle</h3><p>Die vollständige Umrechnungstabelle: 15 Notenpunkte zu Schulnoten mit Prozentgrenzen.</p><span>Zur Tabelle</span></a></li>
+        <li><a class="weg" href="ihk-notenschluessel/"><h3>IHK-Notenschlüssel</h3><p>Punkte in IHK-Noten umrechnen. Der offizielle Schlüssel für Berufsschulen und IHK-Prüfungen.</p><span>Zum IHK-Rechner</span></a></li>
+        <li><a class="weg" href="notendurchschnitt/"><h3>Notendurchschnitt-Rechner</h3><p>Mehrere Noten gewichtet zusammenrechnen — für Halbjahres-, Zeugnis- und Gesamtnoten.</p><span>Zum Durchschnitt</span></a></li>
+        <li><a class="weg" href="punkte-in-noten/"><h3>Punkte in Noten umrechnen</h3><p>Erreichte Punkte und Maximalpunktzahl eingeben — Note und Mindestpunktzahl je Note sofort.</p><span>Punkte umrechnen</span></a></li>
+      </ul>
+    </div></section>
 
-      <!-- Row 2: Zeugnisnoten -->
-      <div class="deep-row reverse reveal">
-        <div class="deep-visual deep-visual-2">
-          <div class="deep-visual-content">
-            <div class="deep-phone">
-              <div class="deep-phone-screen">
-                <img src="assets/screen-zeugnis.png" alt="Zeugnisnoten für die ganze Klasse — Teilnoten, Klausuren und Endnote pro Schüler" loading="lazy" width="1206" height="2622">
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="deep-text">
-          <h3>Zeugnisnoten auf Knopfdruck</h3>
-          <p>Gewichtete Berechnung aus Klausuren, Teilnoten und mündlicher Mitarbeit. Stellen Sie individuelle Gewichtungen pro Klausur ein und überschreiben Sie bei Bedarf einzelne Noten manuell. Export als PDF inklusive.</p>
-          <div class="deep-tags">
-            <span class="deep-tag">Gewichtung</span>
-            <span class="deep-tag">Teilnoten</span>
-            <span class="deep-tag">Mündl. Noten</span>
-            <span class="deep-tag">PDF-Export</span>
-          </div>
-        </div>
-      </div>
+    <!-- ========== WISSEN ========== -->
+    <section class="teil" id="wissen-regionales"><div class="zwei">
+      <div class="kopfteil"><h2>Nachschlagen, vertiefen, vergleichen</h2><p>Wissen, Regionales &amp; Ratgeber: Begriffe im Lexikon klären, Praxis-Artikel im Blog lesen oder den Notenschlüssel für Ihr Bundesland öffnen.</p></div>
+      <ul class="liste-t">
+        <li><a class="weg" href="lexikon/"><h3>Lexikon</h3><p>Notenschlüssel, Knick, Bestehensgrenze, Notenpunkte und mehr — kurz und korrekt erklärt.</p><span>Zum Lexikon</span></a></li>
+        <li><a class="weg" href="blog/"><h3>Blog &amp; Ratgeber</h3><p>Praxis-Artikel rund um Noten: Punkte umrechnen, Abiturnote, IHK-Notenschlüssel je Bundesland.</p><span>Zu den Artikeln</span></a></li>
+        <li><a class="weg" href="notenschluessel-rechner/bayern/"><h3>Notenschlüssel nach Bundesland</h3><p>Regionale Rechner für Bayern und NRW — je Schulform mit den passenden Hinweisen.</p><span>Bayern &amp; NRW</span></a></li>
+        <li><a class="weg" href="notenverwaltungs-apps-vergleich/"><h3>App-Vergleich</h3><p>Notenverwaltungs-Apps für Lehrkräfte im ehrlichen Vergleich — Funktionen, Datenschutz, Preis.</p><span>Zum Vergleich</span></a></li>
+      </ul>
+    </div></section>
 
-      <!-- Row 3: Backup -->
-      <div class="deep-row reveal">
-        <div class="deep-visual deep-visual-3">
-          <div class="deep-visual-content">
-            <div class="mini-backup">
-              <div class="mini-backup-icon">&#x1F512;</div>
-              <div class="mini-backup-title">Ihre Daten. Ihr Gerät.</div>
-              <div class="mini-backup-sub">Letztes Backup: 14. März 2026</div>
-              <div class="mini-backup-btn">Backup erstellen</div>
-            </div>
-          </div>
-        </div>
-        <div class="deep-text">
-          <h3>Datensicherung & Privatsphäre</h3>
-          <p>Alle Daten werden ausschließlich lokal auf Ihrem Gerät gespeichert — keine Cloud, kein Account, kein Tracking. Mit einem Klick erstellen Sie ein vollständiges Backup als JSON-Datei und stellen es bei Bedarf wieder her.</p>
-          <div class="deep-tags">
-            <span class="deep-tag">Lokal gespeichert</span>
-            <span class="deep-tag">Ein-Klick-Backup</span>
-            <span class="deep-tag">Kein Tracking</span>
-          </div>
-        </div>
+    <!-- ========== FRAGEN ========== -->
+    <section class="teil" id="faq"><div class="zwei">
+      <div class="kopfteil"><h2>Alles rund um Notenschlüssel &amp; Notenverwaltung</h2><p>Häufige Fragen: Antworten auf die häufigsten Fragen von Lehrkräften an Gymnasium, Realschule, Hauptschule und Berufsschule.</p></div>
+      <div class="fragen">
+        <details name="fragen"><summary class="faq-question">Was ist ein Notenschlüssel?</summary><div class="faq-answer-inner">Ein Notenschlüssel definiert, wie viele Punkte für welche Note nötig sind. Er legt die Prozentgrenzen fest, ab denen eine bestimmte Note vergeben wird — z.&nbsp;B. ab 50&nbsp;% eine 4, ab 81&nbsp;% eine 2. Lehrkräfte an Gymnasien, Realschulen, Hauptschulen und Berufsschulen verwenden unterschiedliche Schlüssel je nach Schulform und Bundesland.</div></details>
+        <details name="fragen"><summary class="faq-question">Wie berechne ich Noten mit dem IHK-Notenschlüssel?</summary><div class="faq-answer-inner">Beim IHK-Notenschlüssel teilen Sie die erreichten Punkte durch die Maximalpunktzahl und lesen die Note an festen Prozentgrenzen ab. Ab 92&nbsp;% gibt es eine 1, ab 81&nbsp;% eine 2, ab 67&nbsp;% eine 3, ab 50&nbsp;% eine 4, ab 30&nbsp;% eine 5, darunter eine 6. Der Notenrechner berechnet das automatisch — einfach Punkte eingeben und die Note ablesen.</div></details>
+        <details name="fragen"><summary class="faq-question">Welche Notenschlüssel gibt es in der App?</summary><div class="faq-answer-inner">Der Notenrechner bietet den IHK-Notenschlüssel (Dezimalnoten 1,0–6,0), Notenpunkte (15–0, für die Oberstufe an Gymnasien) mit optionaler Anzeige traditioneller Noten, sowie lineare Schlüssel mit 50&nbsp;%, 45&nbsp;% und 40&nbsp;% Bestehensgrenze. Zusätzlich können Sie eigene Notenschlüssel mit individuellen Prozentgrenzen erstellen.</div></details>
+        <details name="fragen"><summary class="faq-question">Wie werden meine Daten gespeichert?</summary><div class="faq-answer-inner">Alle Daten bleiben lokal auf Ihrem Gerät. Es gibt keine Cloud-Anbindung, kein Tracking, keine Werbung und keine Datenübertragung an Dritte. Die App funktioniert zu 100&nbsp;% offline.</div></details>
+        <details name="fragen"><summary class="faq-question">Kann ich eigene Notenschlüssel erstellen?</summary><div class="faq-answer-inner">Ja, mit individuellen Prozentgrenzen und drei Rundungsmodi. Legen Sie für jede Note die Mindestprozentzahl fest und passen Sie den Schlüssel genau an Ihre Schule und Ihre Anforderungen an — egal ob Gymnasium, Realschule, Hauptschule oder Berufsschule.</div></details>
+        <details name="fragen"><summary class="faq-question">Funktioniert die App auf dem iPad?</summary><div class="faq-answer-inner">Ja, Der Notenrechner ist eine Universal-App: ein Download im App Store, optimiert für iPhone und iPad. Auf dem iPad läuft die App im Splitscreen-Layout — Klassenliste links, geöffnete Klausur rechts — so sehen Sie mehr auf einen Blick und arbeiten effizienter. Hoch- und Querformat werden beide unterstützt.</div></details>
+        <details name="fragen"><summary class="faq-question">Welche iPad-Modelle werden unterstützt?</summary><div class="faq-answer-inner">Alle iPads ab iPadOS 15 — also iPad (6. Generation und neuer), iPad mini 5, iPad Air 3 sowie alle iPad Pro Modelle. Die App läuft im Hoch- und Querformat in beiden Richtungen und passt sich automatisch an die Bildschirmgröße an.</div></details>
+        <details name="fragen"><summary class="faq-question">Synchronisiert sich die App zwischen iPhone und iPad?</summary><div class="faq-answer-inner">Nein, deine Daten bleiben bewusst lokal — keine Cloud, kein Tracking. Über die Backup-Funktion in der App kannst du deine Daten als Datei exportieren und auf einem anderen Gerät importieren, wenn du zwischen iPhone und iPad wechseln möchtest.</div></details>
+        <details name="fragen"><summary class="faq-question">Gibt es eine extra iPad-Version?</summary><div class="faq-answer-inner">Nein, Der Notenrechner ist eine Universal-App. Sie installieren sie einmal und sie passt sich automatisch an iPhone oder iPad an. Auf dem iPad nutzt sie automatisch das größere Display für ein Splitscreen-Layout mit Master/Detail-Ansicht.</div></details>
       </div>
-    </div>
-  </section>
+    </div></section>
 
-  <!-- ========== TRUST BAR ========== -->
-  <section class="trust">
-    <div class="container">
-      <div class="trust-grid">
-        <div class="trust-item reveal">
-          <div class="trust-icon">&#x1F4F1;</div>
-          <div class="trust-label">100% Offline</div>
-          <div class="trust-desc">Keine Internetverbindung nötig</div>
-        </div>
-        <div class="trust-item reveal reveal-delay-1">
-          <div class="trust-icon">&#x1F512;</div>
-          <div class="trust-label">Kein Tracking</div>
-          <div class="trust-desc">Keine Daten, keine Werbung</div>
-        </div>
-        <div class="trust-item reveal reveal-delay-2">
-          <div class="trust-icon">&#x2705;</div>
-          <div class="trust-label">Alle Daten lokal</div>
-          <div class="trust-desc">Keine Cloud, keine Datenübertragung</div>
-        </div>
-        <div class="trust-item reveal reveal-delay-3">
-          <div class="trust-icon">&#x1F4BE;</div>
-          <div class="trust-label">Backup</div>
-          <div class="trust-desc">Daten jederzeit sichern & wiederherstellen</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== ONLINE TOOLS ========== -->
-  <section class="tools-section section" id="online-tools">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow reveal">Kostenlose Online-Tools</div>
-        <h2 class="section-title reveal reveal-delay-1">Noten direkt im Browser berechnen</h2>
-        <p class="section-subtitle reveal reveal-delay-2">Schnell eine Notentabelle brauchen? Nutzen Sie unsere kostenlosen Rechner — ohne Anmeldung, ohne Installation.</p>
-      </div>
-      <div class="tools-grid">
-        <a href="notenschluessel-rechner/" class="tool-card reveal">
-          <div class="tool-card-icon tool-card-icon-1">&#x1F5A9;</div>
-          <h3>Notenschlüssel-Rechner</h3>
-          <p>Maximalpunktzahl eingeben, Schlüssel wählen, Notentabelle sofort erhalten. Linear oder mit Knick.</p>
-          <span class="tool-card-arrow">Zum Rechner &rarr;</span>
-        </a>
-        <a href="notenpunkte-tabelle/" class="tool-card reveal reveal-delay-1">
-          <div class="tool-card-icon tool-card-icon-2">&#x1F4CA;</div>
-          <h3>Notenpunkte-Tabelle</h3>
-          <p>Die vollständige Umrechnungstabelle: 15 Notenpunkte zu Schulnoten mit Prozentgrenzen.</p>
-          <span class="tool-card-arrow">Zur Tabelle &rarr;</span>
-        </a>
-        <a href="ihk-notenschluessel/" class="tool-card reveal reveal-delay-2">
-          <div class="tool-card-icon tool-card-icon-3">&#x1F3EB;</div>
-          <h3>IHK-Notenschlüssel</h3>
-          <p>Punkte in IHK-Noten umrechnen. Der offizielle Schlüssel für Berufsschulen und IHK-Prüfungen.</p>
-          <span class="tool-card-arrow">Zum IHK-Rechner &rarr;</span>
-        </a>
-        <a href="notendurchschnitt/" class="tool-card reveal reveal-delay-3">
-          <div class="tool-card-icon tool-card-icon-1">&#x1F4C8;</div>
-          <h3>Notendurchschnitt-Rechner</h3>
-          <p>Mehrere Noten gewichtet zusammenrechnen — für Halbjahres-, Zeugnis- und Gesamtnoten.</p>
-          <span class="tool-card-arrow">Zum Durchschnitt &rarr;</span>
-        </a>
-        <a href="punkte-in-noten/" class="tool-card reveal">
-          <div class="tool-card-icon tool-card-icon-2">&#x1F9EE;</div>
-          <h3>Punkte in Noten umrechnen</h3>
-          <p>Erreichte Punkte und Maximalpunktzahl eingeben — Note und Mindestpunktzahl je Note sofort.</p>
-          <span class="tool-card-arrow">Punkte umrechnen &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== WISSEN & REGIONALES ========== -->
-  <section class="tools-section section" id="wissen-regionales">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow reveal">Wissen, Regionales & Ratgeber</div>
-        <h2 class="section-title reveal reveal-delay-1">Nachschlagen, vertiefen, vergleichen</h2>
-        <p class="section-subtitle reveal reveal-delay-2">Begriffe im Lexikon klären, Praxis-Artikel im Blog lesen oder den Notenschlüssel für Ihr Bundesland öffnen.</p>
-      </div>
-      <div class="tools-grid">
-        <a href="lexikon/" class="tool-card reveal">
-          <div class="tool-card-icon tool-card-icon-2">&#x1F4D6;</div>
-          <h3>Lexikon</h3>
-          <p>Notenschlüssel, Knick, Bestehensgrenze, Notenpunkte und mehr — kurz und korrekt erklärt.</p>
-          <span class="tool-card-arrow">Zum Lexikon &rarr;</span>
-        </a>
-        <a href="blog/" class="tool-card reveal reveal-delay-1">
-          <div class="tool-card-icon tool-card-icon-3">&#x270D;&#xFE0F;</div>
-          <h3>Blog &amp; Ratgeber</h3>
-          <p>Praxis-Artikel rund um Noten: Punkte umrechnen, Abiturnote, IHK-Notenschlüssel je Bundesland.</p>
-          <span class="tool-card-arrow">Zu den Artikeln &rarr;</span>
-        </a>
-        <a href="notenschluessel-rechner/bayern/" class="tool-card reveal reveal-delay-2">
-          <div class="tool-card-icon tool-card-icon-1">&#x1F4CD;</div>
-          <h3>Notenschlüssel nach Bundesland</h3>
-          <p>Regionale Rechner für Bayern und NRW — je Schulform mit den passenden Hinweisen.</p>
-          <span class="tool-card-arrow">Bayern &amp; NRW &rarr;</span>
-        </a>
-        <a href="notenverwaltungs-apps-vergleich/" class="tool-card reveal reveal-delay-3">
-          <div class="tool-card-icon tool-card-icon-2">&#x2696;&#xFE0F;</div>
-          <h3>App-Vergleich</h3>
-          <p>Notenverwaltungs-Apps für Lehrkräfte im ehrlichen Vergleich — Funktionen, Datenschutz, Preis.</p>
-          <span class="tool-card-arrow">Zum Vergleich &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== HOW IT WORKS ========== -->
-  <section class="how section" id="so-funktionierts">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow reveal">So einfach geht's</div>
-        <h2 class="section-title reveal reveal-delay-1">In drei Schritten zur Note</h2>
-      </div>
-      <div class="how-steps reveal">
-        <div class="how-connector"></div>
-        <div class="how-step">
-          <div class="how-step-number">1</div>
-          <div class="how-step-icon">&#x1F4CB;</div>
-          <h3>Notenschlüssel wählen</h3>
-          <p>IHK, Notenpunkte oder eigenen Schlüssel auswählen</p>
-        </div>
-        <div class="how-step">
-          <div class="how-step-number">2</div>
-          <div class="how-step-icon">&#x270F;&#xFE0F;</div>
-          <h3>Punkte eingeben</h3>
-          <p>Maximale Punktzahl und erreichte Punkte eintragen</p>
-        </div>
-        <div class="how-step">
-          <div class="how-step-number">3</div>
-          <div class="how-step-icon">&#x2705;</div>
-          <h3>Note ablesen</h3>
-          <p>Die Note wird sofort berechnet und farblich angezeigt</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FAQ ========== -->
-  <section class="faq section" id="faq">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow reveal">Häufige Fragen</div>
-        <h2 class="section-title reveal reveal-delay-1">Alles rund um Notenschlüssel & Notenverwaltung</h2>
-        <p class="section-subtitle reveal reveal-delay-2">Antworten auf die häufigsten Fragen von Lehrkräften an Gymnasium, Realschule, Hauptschule und Berufsschule.</p>
-      </div>
-      <div class="faq-grid">
-        <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">
-            Was ist ein Notenschlüssel?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Ein Notenschlüssel definiert, wie viele Punkte für welche Note nötig sind. Er legt die Prozentgrenzen fest, ab denen eine bestimmte Note vergeben wird — z.&nbsp;B. ab 50&nbsp;% eine 4, ab 81&nbsp;% eine 2. Lehrkräfte an Gymnasien, Realschulen, Hauptschulen und Berufsschulen verwenden unterschiedliche Schlüssel je nach Schulform und Bundesland.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-1">
-          <button class="faq-question" aria-expanded="false">
-            Wie berechne ich Noten mit dem IHK-Notenschlüssel?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Beim IHK-Notenschlüssel teilen Sie die erreichten Punkte durch die Maximalpunktzahl und lesen die Note an festen Prozentgrenzen ab. Ab 92&nbsp;% gibt es eine 1, ab 81&nbsp;% eine 2, ab 67&nbsp;% eine 3, ab 50&nbsp;% eine 4, ab 30&nbsp;% eine 5, darunter eine 6. Der Notenrechner berechnet das automatisch — einfach Punkte eingeben und die Note ablesen.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-2">
-          <button class="faq-question" aria-expanded="false">
-            Welche Notenschlüssel gibt es in der App?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Der Notenrechner bietet den IHK-Notenschlüssel (Dezimalnoten 1,0–6,0), Notenpunkte (15–0, für die Oberstufe an Gymnasien) mit optionaler Anzeige traditioneller Noten, sowie lineare Schlüssel mit 50&nbsp;%, 45&nbsp;% und 40&nbsp;% Bestehensgrenze. Zusätzlich können Sie eigene Notenschlüssel mit individuellen Prozentgrenzen erstellen.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-3">
-          <button class="faq-question" aria-expanded="false">
-            Wie werden meine Daten gespeichert?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Alle Daten bleiben lokal auf Ihrem Gerät. Es gibt keine Cloud-Anbindung, kein Tracking, keine Werbung und keine Datenübertragung an Dritte. Die App funktioniert zu 100&nbsp;% offline.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-4">
-          <button class="faq-question" aria-expanded="false">
-            Kann ich eigene Notenschlüssel erstellen?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Ja, mit individuellen Prozentgrenzen und drei Rundungsmodi. Legen Sie für jede Note die Mindestprozentzahl fest und passen Sie den Schlüssel genau an Ihre Schule und Ihre Anforderungen an — egal ob Gymnasium, Realschule, Hauptschule oder Berufsschule.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">
-            Funktioniert die App auf dem iPad?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Ja, Der Notenrechner ist eine Universal-App: ein Download im App Store, optimiert für iPhone und iPad. Auf dem iPad läuft die App im Splitscreen-Layout — Klassenliste links, geöffnete Klausur rechts — so sehen Sie mehr auf einen Blick und arbeiten effizienter. Hoch- und Querformat werden beide unterstützt.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-1">
-          <button class="faq-question" aria-expanded="false">
-            Welche iPad-Modelle werden unterstützt?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Alle iPads ab iPadOS 15 — also iPad (6. Generation und neuer), iPad mini 5, iPad Air 3 sowie alle iPad Pro Modelle. Die App läuft im Hoch- und Querformat in beiden Richtungen und passt sich automatisch an die Bildschirmgröße an.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-2">
-          <button class="faq-question" aria-expanded="false">
-            Synchronisiert sich die App zwischen iPhone und iPad?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Nein, deine Daten bleiben bewusst lokal — keine Cloud, kein Tracking. Über die Backup-Funktion in der App kannst du deine Daten als Datei exportieren und auf einem anderen Gerät importieren, wenn du zwischen iPhone und iPad wechseln möchtest.
-            </div>
-          </div>
-        </div>
-        <div class="faq-item reveal reveal-delay-3">
-          <button class="faq-question" aria-expanded="false">
-            Gibt es eine extra iPad-Version?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer" role="region">
-            <div class="faq-answer-inner">
-              Nein, Der Notenrechner ist eine Universal-App. Sie installieren sie einmal und sie passt sich automatisch an iPhone oder iPad an. Auf dem iPad nutzt sie automatisch das größere Display für ein Splitscreen-Layout mit Master/Detail-Ansicht.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== CTA BANNER ========== -->
-  <section class="cta-banner">
-    <div class="cta-banner-content reveal">
+    <!-- ========== ABSCHLUSS ========== -->
+    <section class="schluss"><div class="teil">
       <h2>Eine Note berechnet. Die ganze Klasse im Blick.</h2>
-      <p class="cta-banner-sub">Klausurpunkte pro Klasse erfassen, Durchschnitt und Verteilung gemeinsam auswerten. Lokal auf Ihrem Gerät, ohne Konto und ohne Cloud.</p>
-      <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=app_pages&amp;mt=8" target="_blank" rel="noopener" class="app-store-badge">
-        <span class="app-store-badge-icon"><svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span>
-        <span class="app-store-badge-text">
-          <span class="app-store-badge-small">Laden im</span>
-          <span class="app-store-badge-large">App Store</span>
-        </span>
-      </a> <a class="app-store-badge" href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dapp_pages" aria-label="Bei Google Play laden"><span class="app-store-badge-text"><span class="app-store-badge-small">Jetzt bei</span><span class="app-store-badge-large">Google Play</span></span></a>
-      <div class="cta-social">
-        &#x1F4F8;&nbsp;
-        <a href="https://instagram.com/notenrechnerapp" target="_blank" rel="noopener">Folgen Sie uns auf Instagram</a>
+      <p>Klausurpunkte pro Klasse erfassen, Durchschnitt und Verteilung gemeinsam auswerten. Lokal auf Ihrem Gerät, ohne Konto und ohne Cloud.</p>
+      <div class="laden">
+        <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=app_pages&amp;mt=8" target="_blank" rel="noopener"><svg fill="#fff" aria-hidden="true"><use href="#i-apple"/></svg><span><span>Laden im</span> <b>App Store</b></span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dapp_pages" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><span>Jetzt bei</span> <b>Google Play</b></span></a>
       </div>
-      <div class="cta-fine">Keine Werbung. Kein Konto. Keine Cloud.</div>
-    <p class="store-prices">iPhone &amp; iPad: 5,99 € im deutschen App Store · Android: kostenlos bei Google Play. Stand: 20.10.2026.</p>
-</div>
-  </section>
+      <p class="preis">iPhone &amp; iPad: 5,99 € im deutschen App Store · <a href="android/">Android</a>: kostenlos bei Google Play. Stand: 20.10.2026.</p>
+      <a class="insta" href="https://instagram.com/notenrechnerapp" target="_blank" rel="noopener">Folgen Sie uns auf Instagram</a>
+    </div></section>
+  </div>
+  </main>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- ========== FUSS ========== -->
   <footer class="footer">
     <div class="footer-inner">
-      <nav class="footer-nav" aria-label="Seitenübersicht" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:16px;font-size:14px;">
+      <nav class="footer-nav" aria-label="Seitenübersicht">
         <a href="/punkte-in-noten/">Punkte in Noten</a>
         <a href="/fehlerquotient-berechnen/">Fehlerquotient</a>
         <a href="/android/">Android-App</a>
@@ -2323,7 +578,6 @@
       </nav>
       <ul class="footer-links">
         <li><a href="tablet/">Für Tablet</a></li>
-        <li><a href="lexikon/">Lexikon</a></li>
         <li><a href="#datenschutz">Datenschutz</a></li>
         <li><a href="#impressum">Impressum</a></li>
         <li><a href="https://instagram.com/notenrechnerapp" target="_blank" rel="noopener">Instagram</a></li>
@@ -2479,207 +733,19 @@
     </div>
   </section>
 
-  <!-- Back to top -->
-  <button class="back-to-top" id="backToTop" aria-label="Nach oben scrollen">&#x2191;</button>
-
-  <!-- ========== JAVASCRIPT ========== -->
   <script>
-    // --- Navigation scroll effect ---
-    const nav = document.getElementById('nav');
-    const backToTop = document.getElementById('backToTop');
-
-    function onScroll() {
-      const scrolled = window.scrollY > 8;
-      nav.classList.toggle('scrolled', scrolled);
-      backToTop.classList.toggle('visible', window.scrollY > 600);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // --- Mobile menu ---
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
-
-    navToggle.addEventListener('click', () => {
-      navToggle.classList.toggle('active');
-      navLinks.classList.toggle('open');
-      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-    });
-
-    function closeMenu() {
-      navToggle.classList.remove('active');
-      navLinks.classList.remove('open');
-      document.body.style.overflow = '';
+    function setMenu(open) {
+      navToggle.classList.toggle('active', open);
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     }
-
-    // --- Scroll reveal animations ---
-    const revealElements = document.querySelectorAll('.reveal');
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
-      });
-
-      revealElements.forEach(el => observer.observe(el));
-    } else {
-      // Fallback: show everything
-      revealElements.forEach(el => el.classList.add('visible'));
-    }
-
-    // --- FAQ accordion ---
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item.open').forEach(other => {
-          if (other !== item) {
-            other.classList.remove('open');
-            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-          }
-        });
-        item.classList.toggle('open', !isOpen);
-        btn.setAttribute('aria-expanded', !isOpen);
-      });
-    });
-
-    // --- Smooth scroll for anchor links ---
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const id = this.getAttribute('href');
-        if (id === '#') return;
-        const target = document.querySelector(id);
-        if (target) {
-          e.preventDefault();
-          // Set hash first so :target CSS activates (shows legal sections)
-          location.hash = id;
-          const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
-          const top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      });
-    });
+    function closeMenu() { setMenu(false); }
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); navToggle.focus(); } });
   </script>
-
-  <!-- Hero dotted-surface: animated 3D grid of dots (Three.js via ESM CDN) -->
-  <script type="module">
-    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
-
-    (() => {
-      const mount = document.querySelector('.hero-dotted-surface');
-      if (!mount) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const isMobile = window.matchMedia('(max-width: 768px)').matches;
-      const SEPARATION = 150;
-      const AMOUNTX = isMobile ? 28 : 40;
-      const AMOUNTY = isMobile ? 40 : 60;
-
-      // Dark slate at low opacity — sits on warm cream bg without competing with blue device UI
-      const PARTICLE_R = 30, PARTICLE_G = 38, PARTICLE_B = 64;
-      const PARTICLE_SIZE = 6;
-      const PARTICLE_OPACITY = 0.45;
-      const WAVE_SPEED = 0.06;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(
-        60,
-        mount.clientWidth / mount.clientHeight,
-        1,
-        10000,
-      );
-      camera.position.set(0, 355, 1220);
-
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-      renderer.setClearColor(0x000000, 0);
-      mount.appendChild(renderer.domElement);
-
-      const geometry = new THREE.BufferGeometry();
-      const positions = [];
-      const colors = [];
-      for (let ix = 0; ix < AMOUNTX; ix++) {
-        for (let iy = 0; iy < AMOUNTY; iy++) {
-          const x = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
-          const z = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
-          positions.push(x, 0, z);
-          colors.push(PARTICLE_R, PARTICLE_G, PARTICLE_B);
-        }
-      }
-      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      geometry.setAttribute('color',    new THREE.Float32BufferAttribute(colors,    3));
-
-      const material = new THREE.PointsMaterial({
-        size: PARTICLE_SIZE,
-        vertexColors: true,
-        transparent: true,
-        opacity: PARTICLE_OPACITY,
-        sizeAttenuation: true,
-      });
-      const points = new THREE.Points(geometry, material);
-      scene.add(points);
-
-      let count = 0;
-      let rafId = 0;
-
-      const animate = () => {
-        rafId = requestAnimationFrame(animate);
-        const arr = geometry.attributes.position.array;
-        let i = 0;
-        for (let ix = 0; ix < AMOUNTX; ix++) {
-          for (let iy = 0; iy < AMOUNTY; iy++) {
-            arr[i * 3 + 1] =
-              Math.sin((ix + count) * 0.3) * 50 +
-              Math.sin((iy + count) * 0.5) * 50;
-            i++;
-          }
-        }
-        geometry.attributes.position.needsUpdate = true;
-        renderer.render(scene, camera);
-        count += WAVE_SPEED;
-      };
-
-      // Pause RAF when hero scrolls off-screen
-      const heroSection = mount.closest('.hero');
-      if (heroSection && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-          const visible = entries[0].isIntersecting;
-          if (visible && !rafId) animate();
-          else if (!visible && rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = 0;
-          }
-        }, { threshold: 0 });
-        io.observe(heroSection);
-      } else {
-        animate();
-      }
-
-      // Resize observer keyed to the hero mount, not the window
-      if ('ResizeObserver' in window) {
-        const ro = new ResizeObserver(() => {
-          const w = mount.clientWidth, h = mount.clientHeight;
-          if (w === 0 || h === 0) return;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        });
-        ro.observe(mount);
-      }
-    })();
-  </script>
-
 </body>
 </html>
