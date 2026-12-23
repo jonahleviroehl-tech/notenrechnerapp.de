@@ -258,7 +258,7 @@
     .tipp { display: none; }
     /* Ohne Bühne: Text und Standbild, vollständig lesbar */
     .schritt { max-width: 1200px; margin: 0 auto; padding: 56px 0 8px; }
-    .schritt:first-child { padding-top: calc(var(--nav-height) + 18px); }
+    #hero { padding-top: calc(var(--nav-height) + 18px); }
     .standbild { margin: 22px auto 0; width: auto; max-width: min(100%, 440px); max-height: 560px; padding: 0 12px; }
     .szene #app-download { scroll-margin-top: 0; }
     @media (max-width: 350px) { .laden { gap: 8px; } .laden a { gap: 8px; padding: 0 12px 0 10px; } .laden svg { width: 18px; } .laden b { font-size: 16px; } .copy { padding: 0 16px; } }
@@ -271,13 +271,15 @@
     /* Mit Bühne */
     .buehne-an .standbild { display: none; }
     .buehne-an .schritt { display: block; position: relative; max-width: none; margin: 0; padding: 0; height: 160vh; height: 160svh; }
-    .buehne-an .schritt:last-child { height: 100vh; height: 100svh; }
+    .buehne-an #hero { padding-top: 0; }
+    .buehne-an #app-download { height: 100vh; height: 100lvh; }
     .buehne-an .copy { position: sticky; top: 78px; z-index: 2; }
-    .buehne-an .schritt:not(:first-child) .copy { opacity: 0; }
-    .buehne-an #app-download .copy { position: absolute; top: auto; left: 0; right: 0; bottom: 0; padding-bottom: 30px; }
+    .buehne-an .schritt:not(#hero) .copy { opacity: 0; }
+    .buehne-an #app-download .copy { position: absolute; top: auto; left: 0; right: 0; bottom: 0; bottom: calc(100lvh - 100svh); padding-bottom: 30px; }
     .buehne-an .tipp { display: block; position: absolute; top: calc(100svh - 44px); left: 0; right: 0; text-align: center; font-size: 14px; color: var(--text-secondary); z-index: 2; transition: opacity .4s; pointer-events: none; }
-    html:not(.buehne-an) .buehne { display: none; }
-    .buehne { position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; perspective: 1500px; perspective-origin: 50% 40%; --k: 1; }
+    html:not(.buehne-an) .huelle { display: none; }
+    .huelle { position: absolute; inset: 0; pointer-events: none; }
+    .buehne { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; perspective: 1500px; perspective-origin: 50% 40%; --k: 1; }
     @media (min-width: 900px) {
       .buehne { --k: 1.4; }
       .buehne-an .copy, .buehne-an #app-download .copy { position: sticky; top: 0; bottom: auto; right: auto; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 max(40px, calc(50vw - 600px)); width: min(47vw, calc(50vw - 20px)); }
@@ -383,8 +385,8 @@
     .legal-section:target { display: block; }
     .legal-section .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
     @media print {
-      .buehne, .tipp { display: none !important; }
-      .buehne-an .schritt, .buehne-an .schritt:last-child { height: auto !important; padding: 12px 0; break-inside: avoid; }
+      .huelle, .tipp { display: none !important; }
+      .buehne-an .schritt, .buehne-an #app-download { height: auto !important; padding: 12px 0; break-inside: avoid; }
       .buehne-an .copy, .buehne-an #app-download .copy { position: static !important; height: auto !important; width: auto !important; opacity: 1 !important; transform: none !important; padding: 0 22px !important; }
     }
    

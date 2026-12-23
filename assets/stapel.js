@@ -67,13 +67,17 @@
   };
 
   /* ---------- Aufbau ---------- */
+  // Die Hülle ist so lang wie die Vorführung. Darin klebt die Bühne und scrollt am Ende mit weg.
+  const shell = document.createElement('div');
+  shell.className = 'huelle';
+  shell.setAttribute('aria-hidden', 'true');
   const stage = document.createElement('div');
   stage.className = 'buehne';
-  stage.setAttribute('aria-hidden', 'true');
+  shell.appendChild(stage);
   const desk = document.createElement('div');
   desk.className = 'tisch';
   stage.appendChild(desk);
-  scene.prepend(stage);
+  scene.prepend(shell);
   const add = (cls, html = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; desk.appendChild(d); return d; };
 
   const pileShadow = add('schatten');
@@ -309,7 +313,7 @@
     if (outLeft) outLeft.textContent = '10';
   };
   const resume = () => { active = true; P = null; seenW = 0; relayout(); };
-  return { pause, resume, remove: () => { pause(); stage.remove(); } };
+  return { pause, resume, remove: () => { pause(); shell.remove(); } };
   }
 
   /* ---------- An, Pause, Aufgeben ---------- */
@@ -317,7 +321,7 @@
   const giveUp = error => {
     dead = true;
     root.classList.remove('buehne-an');
-    if (stageApi) stageApi.remove(); else scene.querySelectorAll('.buehne').forEach(b => b.remove());
+    if (stageApi) stageApi.remove(); else scene.querySelectorAll('.huelle').forEach(b => b.remove());
     if (error) console.error(error);
   };
   const sync = () => {
