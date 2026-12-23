@@ -30,7 +30,7 @@ def facts(path):
     }
     for level in range(1, 7): out[f'H{level}'] = [clean(h.get_text(' ')) for h in soup.select(f'h{level}')]
     out['Skripttexte'] = [t for s in soup.select('script') if s.get('type') != 'application/ld+json' and s.string
-                          for t in re.findall(r"""'([^'\n]*)'|"([^"\n]*)\"""", s.string) for t in t if re.search(r'[A-Za-zÄÖÜäöüß]{3,} [A-Za-zÄÖÜäöüß]', t)]
+                          for t in re.findall(r"""'([^'\n]*)'|"([^"\n]*)\"""", s.string) for t in [re.sub(r'<[^>]*>?', '', t) for t in t] if re.search(r'[A-Za-zÄÖÜäöüß]{3,} [A-Za-zÄÖÜäöüß]', t)]
     for tag in soup(['script', 'style']): tag.decompose()
     for c in soup.find_all(string=lambda t: isinstance(t, Comment)): c.extract()
     # Ohne Trennzeichen: Auch ein verlorenes oder neues Leerzeichen zwischen zwei Elementen fällt auf.

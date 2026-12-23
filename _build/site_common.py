@@ -110,9 +110,9 @@ def normalize_html(source, path):
                 points = threshold['minPct'] / 100 * float(maximum.get('value', '100'))
                 points_text = f'{points:.4f}'.rstrip('0').rstrip('.').replace('.', ',')
                 value = threshold['grade']
-                display = NP_MAP[value] if primary or path.parent.name == 'punkte-in-noten' else str(value) + ' <span class="grade-label">' + NP_MAP[value] + '</span>'
-                rows.append(f'<tr><td><div class="grade-cell"><span class="grade-name">{display}</span></div></td><td>{points_text} Punkte <span class="grade-label">({threshold["minPct"]} %)</span></td></tr>')
-            source = replace_element(source, '#tableBody', '<tbody id="tableBody">\n' + '\n'.join(rows) + '\n</tbody>')
+                display = NP_MAP[value] if primary or path.parent.name == 'punkte-in-noten' else str(value) + '</span> <span class="grade-label">' + NP_MAP[value]
+                rows.append(f'<tr><td><div class="grade-cell"><span class="grade-name">{display}</span></div></td><td><span class="grade-points">{points_text} Punkte</span> <span class="grade-percent">({threshold["minPct"]} %)</span></td></tr>')
+            source = replace_element(source, '#tableBody', '<tbody id="tableBody" class="stufen16">\n' + '\n'.join(rows) + '\n</tbody>')
         if 'data-preset-validation' not in source:
             # Load the tiny local number parser before any inline calculator.
             source = source.replace('<script src="/assets/calculations.js"></script>', '')

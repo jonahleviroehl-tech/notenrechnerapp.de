@@ -31,6 +31,15 @@ Preisstand Deutschland am 20.10.2026: iOS/iPadOS 5,99 EUR, Android kostenlos. Vo
 - Beispielklasse, Punkte und Noten entsprechen den App-Aufnahmen `app-klasse.webp` und `app-zeugnis.webp`. Ändern sich App-Ansicht oder Zahlen, beides zusammen erneuern und danach die Standbilder neu erzeugen: `PUPPETEER=<Pfad> node _build/standbilder.cjs http://127.0.0.1:8765/ /tmp`.
 - Nach Änderungen an `stapel.js` oder `site-enhancements.css` die Versionsangabe `?v=` in der Startseite und in `site_common.py` erhöhen.
 
+## Rechner-Seiten: Ergebnis auf dem Blatt
+
+Alle 38 Seiten mit Eingabefeldern tragen `<html class="rechner">`. Ihr Aussehen steht gesammelt in `assets/site-enhancements.css` (Abschnitt „Rechner-Seiten“), nicht mehr in den Seiten selbst.
+
+- Gerechnet wird weiterhin im Skript der jeweiligen Seite. `assets/rechner.js` liest nur Felder und Ergebnis ab und zeichnet Rotstift, Notenskala und Zeilenmarke. Fehlt das Skript, bleiben Ergebnis und Tabelle vollständig.
+- Am Handy zeigt die Seite Überschrift, Ergebnis und Felder vor dem Einleitungstext. Das regelt nur die Gestaltung; die Reihenfolge im HTML ist unverändert.
+- Nach Änderungen an einer der beiden Dateien `?v=` in allen Rechner-Seiten und in `site_common.py` erhöhen.
+- Die `gen_*.py`-Skripte erzeugen noch das alte Gerüst. Neue Rechner-Seiten besser aus einer vorhandenen ableiten.
+
 Kopf, Download-Bereich und Fuß aller Seiten stehen in `assets/site-enhancements.css`, das passende Markup setzt `apply_frame` in `site_common.py`.
 
 ## Vor jeder größeren Änderung: Suche absichern
@@ -41,3 +50,11 @@ python3 _build/seo_vergleich.py /tmp/alt
 ```
 
 Meldet je Seite, was für die Suche verloren ginge: Titel, Beschreibung, strukturierte Daten, Überschriften, Wörter, interne Links, Bilder und Sprungziele.
+
+Soll sich der Text gar nicht ändern, etwa bei reiner Gestaltung:
+
+```sh
+python3 _build/textvergleich.py /tmp/alt
+```
+
+Verlangt Wortgleichheit in derselben Reihenfolge und meldet jede Abweichung bei Text, Überschriften, Links, Feldern, Metadaten und Skripttexten.

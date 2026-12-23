@@ -3,8 +3,8 @@
 (() => {
   'use strict';
   const $ = (...ids) => ids.map(id => document.getElementById(id)).find(Boolean);
-  const result = $('calcResult'), grade = $('resultGrade');
-  const achieved = $('achievedPts', 'achieved'), maximum = $('maxPoints', 'maxPts'), key = $('gradeType', 'preset');
+  const text = node => node ? node.textContent.trim() : '';
+  const zahl = t => parseFloat(String(t).replace(',', '.'));
 
   // Handschrift wie in stapel.js
   const DIGIT = {
@@ -14,88 +14,126 @@
     7: 'M4 5L17 5C13 12 10 20 9 29M6 16L15 15', 8: 'M13 5C6 3 4 10 9 14C15 18 17 24 11 27C5 29 3 22 8 17C12 13 17 8 13 5',
     9: 'M15 11C13 17 5 16 5 10C6 3 15 3 15 10C16 18 13 25 9 29', '/': 'M15 2L4 31', ',': 'M5 26L3 32'
   };
+  const feld = input => input.value.trim().replace('.', ',').replace(/^\+/, '');
+  const bruch = (a, b) => [a, b].every(f => /^\d{1,4}(,\d{1,2})?$/.test(feld(f))) ? feld(a) + '/' + feld(b) : '';
+  const NOTEN = ['ungenügend', 'mangelhaft', 'ausreichend', 'befriedigend', 'gut', 'sehr gut'];
+  const PUNKTE = [.5, 3.5, 6.5, 9.5, 12.5].map(p => p / .15);
 
-  if (result && achieved && maximum) {
-    const skala = result.querySelector('.skala'), teile = skala ? [...skala.children] : [];
+  // Was steht auf dieser Seite? Jeder Eintrag liest den Stand ab, ohne zu rechnen:
+  // stift = was der Rotstift schreibt, anteil = Ort auf der Skala in %, grenzen = Beginn der Noten 5 bis 1 in %.
+  const punkte = $('achievedPts', 'achieved'), maximum = $('maxPoints', 'maxPts');
+  const seiten = [
+    ['calcResult', 'resultGrade', () => {
+      const stufen = typeof PRESETS !== 'undefined' ? [1, 4, 7, 10, 13].map(g => PRESETS[$('gradeType', 'preset').value].find(t => t.grade === g))
+        : (typeof ZP10 !== 'undefined' ? ZP10 : IHK_GRADES).slice(0, 5).reverse();
+      return { stift: bruch(punkte, maximum), anteil: zahl(text($('resultPct'))), grenzen: stufen.map(s => s.minPct),
+        note: NOTEN.indexOf(text($('resultDesc')).split('· ').pop()) };
+    }],
+    ['convertResult', 'convertGrade', () => {
+      const wert = zahl($('convertInput').value), stift = feld($('convertInput'));
+      document.querySelectorAll('#mainTable tr').forEach((row, i) => row.classList.toggle('active-row', 15 - i === Math.round(wert)));
+      return { stift: /^\d{1,2}(,\d{1,2})?$/.test(stift) ? stift : '', anteil: wert / .15, grenzen: PUNKTE, note: NOTEN.indexOf(text($('convertDesc'))) };
+    }],
+    ['avgResult', 'avgGrade', () => {
+      const wert = zahl(text($('avgGrade'))), np = $('modeNP').classList.contains('active');
+      const anteil = np ? wert / .15 : (6 - wert) * 20, grenzen = np ? PUNKTE : [10, 30, 50, 70, 90];
+      const note = grenzen.filter(g => anteil >= g).length;
+      $('avgGrade').style.color = `var(--grade-${Math.min(5, 6 - note)})`;
+      return { stift: '', anteil, grenzen, note };
+    }]
+  ];
+  const [blattId, noteId, lesen] = seiten.find(([id]) => $(id)) || [];
+  const blatt = $(blattId), note = $(noteId);
+
+  const stift = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  stift.setAttribute('class', 'rotstift');
+  stift.setAttribute('aria-hidden', 'true');
+  let zuletzt = '';
+  // Schreibt nur neu, was sich geändert hat: Wer eine Ziffer ergänzt, sieht eine Ziffer entstehen.
+  const schreiben = t => {
+    if (t === zuletzt) return;
+    let vorn = 0, hinten = 0, x = 0, zug = 0, html = '';
+    while (vorn < t.length && t[vorn] === zuletzt[vorn]) vorn++;
+    while (hinten < Math.min(t.length, zuletzt.length) - vorn && t.at(-1 - hinten) === zuletzt.at(-1 - hinten)) hinten++;
+    const strich = (d, neu, extra = '') => `<path pathLength="1" d="${d}"${extra}${neu ? ` class="zug" style="animation-delay:${zug++ * 75}ms"` : ''}/>`;
+    [...t].forEach((c, i) => {
+      html += strich(DIGIT[c], i >= vorn && i < t.length - hinten, ` transform="translate(${x} ${(i % 2) * 1.4})"`);
+      x += c === ',' ? 8 : 18;
+    });
+    if (t) html += strich(`M2 37C${x * .3} 33 ${x * .65} 35 ${x - 2} 32`, !zuletzt);
+    stift.setAttribute('viewBox', `0 0 ${x || 1} 40`);
+    stift.innerHTML = html;
+    zuletzt = t;
+  };
+
+  if (blatt) {
+    const skala = blatt.querySelector('.skala'), teile = [...skala.children];
     const tabelle = document.querySelector('.tabelle'), marke = document.createElement('div');
-    let lastGrade = grade.textContent, lastA = '', lastM = '';
+    let letzteNote = text(note);
     marke.className = 'zeilenmarke';
     if (tabelle) tabelle.append(marke);
-
-    const pen = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    pen.setAttribute('class', 'rotstift');
-    pen.setAttribute('aria-hidden', 'true');
-    result.append(pen);
-
-    // Schreibt nur neu, was sich geändert hat: Wer eine Ziffer ergänzt, sieht eine Ziffer entstehen.
-    const write = (a, m) => {
-      if (a === lastA && m === lastM) return;
-      const text = a ? a + '/' + m : '', first = !lastA;
-      let x = 0, order = 0, html = '';
-      [...text].forEach((c, i) => {
-        const fresh = first || (i < a.length ? c !== lastA[i] : i > a.length && m !== lastM);
-        html += `<path pathLength="1" transform="translate(${x} ${(i % 2) * 1.4})" d="${DIGIT[c]}"${fresh ? ` class="zug" style="animation-delay:${order++ * 75}ms"` : ''}/>`;
-        x += c === ',' ? 8 : 18;
-      });
-      if (text) html += `<path pathLength="1" d="M2 37C${x * .3} 33 ${x * .65} 35 ${x - 2} 32"${first ? ` class="zug" style="animation-delay:${order * 75}ms"` : ''}/>`;
-      pen.setAttribute('viewBox', `0 0 ${x || 1} 40`);
-      pen.innerHTML = html;
-      lastA = a; lastM = m;
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    // Ein Tabellenfenster muss auch ohne Maus zu rollen sein
+    const messen = () => {
+      const fenster = tabelle.classList.contains('tabelle--lang') && getComputedStyle(tabelle).overflowY === 'auto';
+      const angaben = { tabindex: 0, role: 'region', 'aria-label': text(tabelle.querySelector('.ihk-table-title')) };
+      for (const [name, wert] of Object.entries(angaben)) fenster ? tabelle.setAttribute(name, wert) : tabelle.removeAttribute(name);
+      markieren();
     };
+    blatt.append(stift);
 
-    const limits = () => {
-      if (typeof PRESETS !== 'undefined' && key) return [1, 4, 7, 10, 13].map(g => PRESETS[key.value].find(t => t.grade === g).minPct);
-      return null;
-    };
-
-    const place = () => {
+    const markieren = () => {
       const row = tabelle && tabelle.querySelector('.active-row');
       marke.classList.toggle('an', !!row);
       if (!row) return;
-      const style = getComputedStyle(row);
       marke.style.height = row.offsetHeight + 'px';
-      marke.style.transform = `translateY(${row.getBoundingClientRect().top - tabelle.getBoundingClientRect().top}px)`;
-      marke.style.setProperty('--fb', style.getPropertyValue('--fb'));
+      const oben = row.getBoundingClientRect().top - tabelle.getBoundingClientRect().top + tabelle.scrollTop;
+      marke.style.transform = `translateY(${oben}px)`;
+      marke.style.setProperty('--fb', getComputedStyle(row).getPropertyValue('--fb'));
+      // Lange Tabelle im eigenen Fenster: zur erreichten Zeile gleiten
+      if (tabelle.scrollHeight > tabelle.clientHeight + 9) tabelle.scrollTo({ top: oben - tabelle.clientHeight / 2, behavior: ruhig.matches ? 'auto' : 'smooth' });
     };
-
-    const draw = () => {
-      const text = grade.textContent, empty = text === '—';
-      result.classList.toggle('leer', empty);
-      if (text !== lastGrade && !empty) {
-        grade.classList.remove('neu');
-        void grade.offsetWidth;
-        grade.classList.add('neu');
+    const zeichnen = () => {
+      const jetzt = text(note), leer = jetzt === '—', stand = lesen();
+      blatt.classList.toggle('leer', leer);
+      if (jetzt !== letzteNote && !leer) {
+        note.classList.remove('neu');
+        void note.offsetWidth;
+        note.classList.add('neu');
       }
-      lastGrade = text;
-      const de = input => input.value.trim().replace('.', ',').replace(/^\+/, '');
-      const a = de(achieved), m = de(maximum), writable = /^[\d,]{1,6}$/;
-      write(!empty && writable.test(a) && writable.test(m) ? a : '', m);
-      const grenzen = skala && limits();
-      if (grenzen) {
-        const share = empty ? 0 : NotenrechnerMath.number(achieved.value) / NotenrechnerMath.number(maximum.value) * 100;
-        const active = empty ? -1 : grenzen.filter(g => share >= g).length;
-        [0, ...grenzen].forEach((g, i) => {
-          teile[i].style.flexGrow = (grenzen[i] ?? 100) - g;
-          teile[i].classList.toggle('an', i === active);
-        });
-        if (!empty) teile[6].style.left = share + '%';
-      }
-      place();
+      letzteNote = jetzt;
+      schreiben(leer ? '' : stand.stift);
+      [0, ...stand.grenzen].forEach((g, i) => {
+        teile[i].style.flexGrow = (stand.grenzen[i] ?? 100) - g;
+        teile[i].classList.toggle('an', !leer && i === stand.note);
+      });
+      if (!leer) teile[6].style.left = Math.min(100, Math.max(0, stand.anteil)) + '%';
+      markieren();
     };
-
     // Am Dokument, damit die Rechnung der Seite zuerst läuft
-    document.addEventListener('input', draw);
-    document.addEventListener('change', draw);
+    for (const art of ['input', 'change', 'click']) document.addEventListener(art, zeichnen);
+    if (tabelle) {
+      messen();
+      if ('ResizeObserver' in window) new ResizeObserver(messen).observe(tabelle);
+    }
     // Nächste Arbeit: antippen und gleich weitertippen
-    achieved.addEventListener('focus', () => achieved.select());
-    if (tabelle && 'ResizeObserver' in window) new ResizeObserver(place).observe(tabelle);
-    draw();
+    if (punkte) punkte.addEventListener('focus', () => punkte.select());
+    zeichnen();
+  }
+
+  // Fehlerquotient: Der Rotstift notiert Fehler und Wortzahl
+  const fehler = $('errorCount');
+  if (fehler) {
+    const notieren = () => schreiben(/^Bitte/.test(text($('errorResult'))) ? '' : bruch(fehler, $('wordCount')));
+    fehler.closest('.simple-tool').append(stift);
+    document.addEventListener('input', notieren);
+    notieren();
   }
 
   // Zusatzrechner: Hinweise in Textgröße, Ergebnisse groß
   document.querySelectorAll('.simple-tool output').forEach(output => {
-    const size = () => output.classList.toggle('hinweis', output.textContent.length > 24);
-    new MutationObserver(size).observe(output, { childList: true, characterData: true, subtree: true });
-    size();
+    const groesse = () => output.classList.toggle('hinweis', /^Bitte/.test(text(output)));
+    new MutationObserver(groesse).observe(output, { childList: true });
+    groesse();
   });
 })();
