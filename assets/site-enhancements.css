@@ -114,3 +114,10 @@
 }
 /* Android-Seite: Das Band liegt wie bisher vollständig hinter dem festen Kopf */
 .launch-ribbon { height: 44px; }
+/* Notenpunkte-Seiten: Am Handy stehen die drei Prozentfelder untereinander statt über den Rand hinaus */
+@media (max-width: 480px) {
+  .np-pct-strip { grid-template-columns: 1fr; }
+  .np-pct-cell { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; border-right: 0; border-bottom: 1px solid var(--border-light); }
+  .np-pct-cell:last-child { border-bottom: 0; }
+  .np-pct-label { margin: 0; }
+}
