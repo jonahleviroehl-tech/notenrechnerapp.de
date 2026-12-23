@@ -33,7 +33,15 @@
     if (p === null || m === null || m <= 0 || p < 0 || p > m) return null;
     return 6 - 5 * p / m;
   }
-  const api = { number, weightedAverage, errorQuotient, linearGrade };
+  // Kommazahlen liegen im Speicher oft haarscharf daneben: 22,4 / 40 * 100 ergibt 55,99999999999999 statt 56.
+  const TOLERANCE = 1e-9;
+  function reaches(percent, limit) { return percent >= limit - TOLERANCE; }
+  // Punktgrenze mit höchstens einer Nachkommastelle, ganze Zahlen ohne
+  function formatPoints(value) {
+    const whole = Math.round(value);
+    return Math.abs(value - whole) < TOLERANCE ? String(whole) : value.toFixed(1).replace('.', ',');
+  }
+  const api = { number, weightedAverage, errorQuotient, linearGrade, reaches, formatPoints };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.NotenrechnerMath = api;
 })(typeof window !== 'undefined' ? window : globalThis);

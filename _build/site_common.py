@@ -115,8 +115,8 @@ def normalize_html(source, path):
             source = replace_element(source, '#tableBody', '<tbody id="tableBody" class="stufen16">\n' + '\n'.join(rows) + '\n</tbody>')
         if 'data-preset-validation' not in source:
             # Load the tiny local number parser before any inline calculator.
-            source = source.replace('<script src="/assets/calculations.js"></script>', '')
-            source = source.replace('</head>', '<script src="/assets/calculations.js" data-preset-validation></script>\n</head>')
+            source = source.replace('<script src="/assets/calculations.js?v=20261224"></script>', '')
+            source = source.replace('</head>', '<script src="/assets/calculations.js?v=20261224" data-preset-validation></script>\n</head>')
             guard = """
       const suppliedMaximum = NotenrechnerMath.number((document.getElementById('maxPts') || document.getElementById('maxPoints')).value);
       if (suppliedMaximum === null || suppliedMaximum <= 0) {

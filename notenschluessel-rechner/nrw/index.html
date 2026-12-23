@@ -162,7 +162,7 @@
   ]
 }
   </script>
-<script src="/assets/calculations.js" data-preset-validation></script>
+<script src="/assets/calculations.js?v=20261224" data-preset-validation></script>
 </head>
 <body>
   <nav class="nav" role="navigation" aria-label="Hauptnavigation">
@@ -457,7 +457,7 @@ function calculate() {
   if (hasAchieved) {
     const clamped = Math.min(achievedNum, maxPts);
     pct = (clamped / maxPts) * 100;
-    for (const t of thresholds) { if (pct >= t.minPct) { activeGrade = t.grade; break; } }
+    for (const t of thresholds) { if (NotenrechnerMath.reaches(pct, t.minPct)) { activeGrade = t.grade; break; } }
   }
 
   let html = '';
