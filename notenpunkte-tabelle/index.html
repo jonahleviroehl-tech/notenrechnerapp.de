@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Notenpunkte in Noten umrechnen: Tabelle 15–0 + Rechner</title>
   <meta name="description" content="Notenpunkte (15–0) in Schulnote, Dezimalnote und Prozent umrechnen — komplette Oberstufen-Tabelle plus Rechner für ganze Klausuren. Kostenlos, ohne Anmeldung.">
   <meta property="og:title" content="Notenpunkte-Tabelle 15 bis 0 — Schulnote & Dezimalnote | Der Notenrechner">
@@ -194,7 +195,60 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <style>
+    /* Umrechner mit Schrittknöpfen, Linkreihen. Alles Übrige steht in site-enhancements.css. */
+    .rechner .grade-trad { font-weight: 600; color: var(--f); }
+    .rechner .grade-decimal { color: var(--text-secondary); }
+    .rechner .tabelle .tool-followup { max-width: none; margin: 0; padding: 4px 20px 18px; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+    .rechner .tool-actions button { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; transition: border-color .18s, background .18s; }
+    .rechner .tool-actions button:hover { border-color: #C9C5BE; background: var(--bg); }
+    .rechner .converter-stepper { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; }
+    .rechner .converter-input { font-size: 26px; text-align: center; }
+    .rechner .stepper-btn { height: 56px; border: 1px solid var(--border); border-bottom-color: #8A867F; border-radius: 6px 6px 2px 2px; background: #fff; font-size: 24px; font-weight: 500; transition: background .15s, transform .1s; touch-action: manipulation; }
+    .rechner .stepper-btn:hover:not(:disabled) { background: var(--surface-subtle); }
+    .rechner .stepper-btn:active:not(:disabled) { transform: scale(.97); }
+    .rechner .stepper-btn:disabled { opacity: .35; cursor: default; }
+    .rechner .converter-hint { margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); min-height: 3em; }
+    .rechner .converter-hint strong { font-weight: 650; color: var(--text); }
+    .rechner .converter .calc-result-desc { grid-row: 2 / span 2; align-self: center; }
+    .rechner .converter .leer .calc-result-grade { display: block; color: var(--text-muted); }
+    .rechner .converter .leer .calc-result-desc { grid-column: 2; visibility: hidden; }
+    .rechner :is(.np-cluster, .reverse-section) { order: 3; margin-top: 52px; }
+    .rechner .np-cluster-title { margin-bottom: 14px; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
+    .rechner .np-cluster-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .rechner .np-cluster-pill { display: flex; align-items: baseline; justify-content: space-between; min-height: 58px; padding: 16px 11px 10px; background: #fff; box-shadow: inset 0 4px 0 var(--f); transition: background .18s; }
+    .rechner .np-cluster-pill:hover, .rechner .reverse-pill:hover { background: var(--fb); }
+    .rechner .np-cluster-pill-num { font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+    .rechner .np-cluster-pill-trad { font-size: 15px; font-weight: 600; color: var(--f); }
+    .rechner .reverse-section h2 { font-size: clamp(29px, 7.6vw, 40px); line-height: 1.08; }
+    .rechner .reverse-section p { margin: 14px 0 22px; font-size: 17px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+    .rechner .reverse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2px; border-top: 1px solid var(--border); }
+    .rechner .reverse-pill { display: grid; grid-template-columns: 34px 26px 1fr; align-items: baseline; padding: 13px 10px; border-bottom: 1px solid var(--border); transition: background .18s; }
+    .rechner .reverse-pill-note { font-size: 19px; font-weight: 650; color: var(--f); }
+    .rechner .reverse-pill-arrow { color: var(--text-muted); }
+    .rechner .reverse-pill-np { font-size: 15px; color: var(--text-secondary); }
+    .rechner .reverse-pill-np strong { margin-right: 4px; font-size: 19px; font-weight: 650; color: var(--text); }
+    @media (min-width: 640px) {
+      .rechner .np-cluster-grid { grid-template-columns: repeat(8, 1fr); }
+      .rechner .reverse-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .rechner .reverse-section { display: grid; grid-template-columns: 5fr 7fr; }
+      .rechner .reverse-section > * { grid-column: 2; }
+      .rechner .reverse-section h2 { grid-column: 1; grid-row: span 2; padding-right: 56px; font-size: clamp(34px, 3.1vw, 44px); line-height: 1.06; }
+      .rechner .reverse-section p { margin-top: 0; }
+    }
+    @media (min-width: 1000px) {
+      .rechner .tool-hero > .container > :is(.np-cluster, .reverse-section) { grid-column: 1 / -1; margin-top: 84px; }
+      .rechner .np-cluster-grid { grid-template-columns: repeat(16, 1fr); }
+      .rechner .np-cluster-pill { flex-direction: column; justify-content: flex-start; padding: 17px 11px 11px; }
+    }
+    @media print {
+      .rechner .tabelle .tool-followup { font-size: 9pt; }
+      .rechner .print-table-page .active-row { background: none; }
+      .rechner .print-table-page .active-row td { font-weight: 400; }
+    }
+  </style>
 </head>
 <body class="print-table-page">
   <div class="print-header"><span class="print-header-brand">Der Notenrechner</span><span class="print-header-url">notenrechnerapp.de</span></div>
@@ -238,7 +292,7 @@
                 <div class="converter-label">Notenpunkte</div>
                 <div class="converter-stepper">
               <button type="button" class="stepper-btn" id="convertDown" aria-label="Eins weniger">−</button>
-              <input type="text" id="convertInput" class="converter-input" value="10" inputmode="decimal" pattern="[0-9]+([,.][0-9]+)?" aria-label="Notenpunkte (0 bis 15, Dezimalwerte erlaubt)">
+              <input type="text" id="convertInput" class="calc-input converter-input" value="10" inputmode="decimal" pattern="[0-9]+([,.][0-9]+)?" aria-label="Notenpunkte (0 bis 15, Dezimalwerte erlaubt)">
               <button type="button" class="stepper-btn" id="convertUp" aria-label="Eins mehr">+</button>
             </div>
               </div>
@@ -303,7 +357,7 @@
         <!-- Detailseiten zu jedem Notenpunkt -->
         <nav class="np-cluster" aria-label="Notenpunkte im Detail">
           <div class="np-cluster-title">Detailseite zu jedem Notenpunkt</div>
-          <div class="np-cluster-grid">
+          <div class="np-cluster-grid stufen16">
             <a href="../notenpunkte/15/" class="np-cluster-pill"><span class="np-cluster-pill-num">15</span><span class="np-cluster-pill-trad">1+</span></a>
             <a href="../notenpunkte/14/" class="np-cluster-pill"><span class="np-cluster-pill-num">14</span><span class="np-cluster-pill-trad">1</span></a>
             <a href="../notenpunkte/13/" class="np-cluster-pill"><span class="np-cluster-pill-num">13</span><span class="np-cluster-pill-trad">1-</span></a>
@@ -327,7 +381,7 @@
         <section class="reverse-section" aria-label="Schulnote in Notenpunkte umrechnen">
           <h2>Schulnote in Notenpunkte umrechnen</h2>
           <p>Wer einen Notenwert hat — als Tendenz wie „2-" oder als Dezimalnote wie „1,3" — und die zugehörigen Notenpunkte sucht, findet hier die Umkehrung der Tabelle.</p>
-          <div class="reverse-grid">
+          <div class="reverse-grid stufen16">
             <a class="reverse-pill" href="../notenpunkte/15/"><span class="reverse-pill-note">1+</span><span class="reverse-pill-arrow">→</span><span class="reverse-pill-np"><strong>15</strong>NP</span></a>
             <a class="reverse-pill" href="../notenpunkte/14/"><span class="reverse-pill-note">1</span><span class="reverse-pill-arrow">→</span><span class="reverse-pill-np"><strong>14</strong>NP</span></a>
             <a class="reverse-pill" href="../notenpunkte/13/"><span class="reverse-pill-note">1-</span><span class="reverse-pill-arrow">→</span><span class="reverse-pill-np"><strong>13</strong>NP</span></a>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Punkte in Noten umrechnen — und Note zurück in Punkte</title>
   <meta name="description" content="Welche Note bei wie viel Punkten? Punkte eingeben, Note sofort ablesen — oder umgekehrt die nötige Punktzahl je Note zurückrechnen. Kostenlos, ohne Anmeldung.">
   <meta property="og:title" content="Punkte in Noten umrechnen — und Note zurück in Punkte">
@@ -147,7 +148,19 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <style>
+    /* Zielnote zurückrechnen. Alles Übrige steht in site-enhancements.css. */
+    .rechner #zurueckrechnen { margin: 34px 0 0; padding-top: 26px; border-top: 1px solid var(--border); }
+    .rechner #zurueckrechnen label { grid-column: 1 / -1; }
+    .rechner #targetPoints { text-wrap: balance; min-height: 0; font-size: 24px; letter-spacing: -.02em; line-height: 1.25; }
+    @media (min-width: 1000px) {
+      .rechner #zurueckrechnen { grid-row: 8; }
+      .rechner .tool-hero .average-explanation { grid-row: 9; }
+      .rechner #zurueckrechnen { grid-template-columns: 2fr 5fr; }
+      .rechner #zurueckrechnen label { grid-column: auto; }
+      .rechner #targetPoints { grid-column: 2; align-self: end; display: flex; align-items: center; min-height: 56px; padding: 6px 18px; font-size: 21px; }
+    }
+  </style>
 <script src="/assets/calculations.js" data-preset-validation></script>
 </head>
 <body>
@@ -402,6 +415,7 @@ const tableBody = document.getElementById('tableBody');
 function calculate() {
       const suppliedMaximum = NotenrechnerMath.number((document.getElementById('maxPts') || document.getElementById('maxPoints')).value);
       if (suppliedMaximum === null || suppliedMaximum <= 0) {
+        calcResult.classList.add('leer');
         resultGrade.textContent = '—';
         resultDesc.textContent = 'Bitte eine positive Maximalpunktzahl eingeben.';
         resultPct.textContent = '';
@@ -439,6 +453,7 @@ function calculate() {
   if (!hasAchieved) {
     calcResult.style.background = 'var(--border-light)';
     calcResult.style.color = 'var(--text-muted)';
+    calcResult.classList.add('leer');
     resultGrade.textContent = '—';
     resultDesc.textContent = achievedRaw ? 'Bitte Punkte zwischen 0 und dem Maximum eingeben.' : 'Punkte eingeben';
     resultPct.textContent = '';
@@ -447,6 +462,7 @@ function calculate() {
 
   calcResult.style.background = gradeBg(activeGrade);
   calcResult.style.color = gradeColor(activeGrade);
+  calcResult.classList.remove('leer');
   resultGrade.textContent = NP_MAP[activeGrade] || '';
   resultDesc.textContent = gradeDesc(activeGrade);
   resultPct.textContent = fmtPct(pct) + ' % erreicht';

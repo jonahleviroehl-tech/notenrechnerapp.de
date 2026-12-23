@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>IHK-Notenschlüssel-Rechner: Punkte in Note (1,0–6,0)</title>
   <meta name="description" content="IHK-Punkte sofort in die Note 1,0–6,0 umrechnen — mit Prozenttabelle für Zwischen-, Abschlussprüfung, Fachwirt und AEVO. Bestanden ab 50 %. Kostenlos, ohne Anmeldung.">
   <meta property="og:title" content="IHK-Notenschlüssel-Rechner: Punkte in Note (1,0–6,0)">
@@ -202,7 +203,26 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <style>
+    /* 51 Zeilen: ab 1000px eigenes Fenster, das zur erreichten Zeile gleitet. Alles Übrige steht in site-enhancements.css. */
+    .rechner .grade-pts { font-weight: 650; }
+    .rechner .grade-pct { color: var(--text-secondary); }
+    @media (max-width: 999px) {
+      .rechner .tabelle--lang { order: 2; margin-top: 34px; }
+    }
+    @media (min-width: 1000px) {
+      .rechner .tabelle--lang { height: min(900px, calc(100vh - 110px)); min-height: 560px; overflow-y: auto; scrollbar-width: thin; }
+      .rechner .tabelle--lang > :first-child { position: sticky; top: 0; z-index: 1; height: 56px; background: #fff; }
+      .rechner .tabelle--lang th { position: sticky; top: 56px; z-index: 1; background: #fff; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--border); }
+    }
+    @media print {
+      .rechner .tabelle--lang { height: auto; min-height: 0; overflow: visible; }
+      .rechner .tabelle--lang table { break-inside: auto; }
+      .rechner .tabelle--lang tr { break-inside: avoid; }
+      .rechner .tabelle.tabelle--lang td { padding: 1.5px 16px !important; font-size: 10pt; line-height: 1.35; }
+      .rechner .tabelle--lang :is(.ihk-table-header, th) { position: static; }
+    }
+  </style>
 </head>
 <body>
   <div class="print-header"><span class="print-header-brand">Der Notenrechner</span><span class="print-header-url">notenrechnerapp.de</span></div>
@@ -478,9 +498,9 @@
     ];
 
     function gradeColor(noteNum) {
-      if (noteNum <= 1.5) return { dot: 'var(--grade-1)', bg: 'var(--grade-1-bg)', text: 'var(--grade-1)' };
-      if (noteNum <= 2.5) return { dot: 'var(--grade-2)', bg: 'var(--grade-2-bg)', text: 'var(--grade-2)' };
-      if (noteNum <= 3.5) return { dot: 'var(--grade-3)', bg: 'var(--grade-3-bg)', text: 'var(--grade-3)' };
+      if (noteNum < 1.5) return { dot: 'var(--grade-1)', bg: 'var(--grade-1-bg)', text: 'var(--grade-1)' };
+      if (noteNum < 2.5) return { dot: 'var(--grade-2)', bg: 'var(--grade-2-bg)', text: 'var(--grade-2)' };
+      if (noteNum < 3.5) return { dot: 'var(--grade-3)', bg: 'var(--grade-3-bg)', text: 'var(--grade-3)' };
       if (noteNum <= 4.4) return { dot: 'var(--grade-4)', bg: 'var(--grade-4-bg)', text: 'var(--grade-4)' };
       return { dot: 'var(--grade-5)', bg: 'var(--grade-5-bg)', text: 'var(--grade-5)' };
     }
@@ -531,6 +551,7 @@
       if (isNaN(achieved) || achieved < 0 || achievedInput.value === '') {
         calcResult.style.background = 'var(--border-light)';
         calcResult.style.color = 'var(--text-muted)';
+        calcResult.classList.add('leer');
         resultGrade.textContent = '—';
         resultDesc.textContent = 'Punkte eingeben';
         resultPct.textContent = '';
@@ -556,6 +577,7 @@
       const c = gradeColor(decimalGrade / 10);
       calcResult.style.background = c.bg;
       calcResult.style.color = c.text;
+      calcResult.classList.remove('leer');
       resultGrade.textContent = displayGrade;
       resultDesc.textContent = mainLabel;
       resultPct.textContent = pct.toFixed(1).replace('.', ',') + ' %';

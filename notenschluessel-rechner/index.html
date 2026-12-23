@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Notenschlüssel-Rechner: Punkte sofort in Note umrechnen</title>
   <meta name="description" content="Notenschlüssel berechnen: Punkte eingeben, Note sofort ablesen — volle Tabelle für die ganze Klausur, 50/45/40 % linear oder mit Knick. Kostenlos, ohne Anmeldung.">
   <meta property="og:title" content="Notenschlüssel-Rechner: Punkte sofort in Note umrechnen">
@@ -279,8 +280,13 @@
       .knick-screen-frame { max-width: 290px; }
       .knick-teaser h2 { font-size: clamp(36px, 3.3vw, 48px); line-height: 1.04; }
     }
+    .rechner .grade-table-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px 18px; border-top: 1px solid var(--border); }
+    .rechner .grade-table-footer-note { flex: 1 1 240px; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+    .rechner .pdf-download-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--primary); white-space: nowrap; transition: border-color .18s, background .18s; }
+    .rechner .pdf-download-btn:hover { border-color: #C9C5BE; background: var(--bg); }
+    .rechner .pdf-download-btn:active { transform: scale(.98); }
+    .rechner .pdf-download-btn svg { width: 16px; height: 16px; }
   </style>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
 <script src="/assets/calculations.js" data-preset-validation></script>
 <script src="/assets/rechner.js?v=20261224" defer></script>
 </head>
@@ -673,6 +679,7 @@
     function calculate() {
       const suppliedMaximum = NotenrechnerMath.number((document.getElementById('maxPts') || document.getElementById('maxPoints')).value);
       if (suppliedMaximum === null || suppliedMaximum <= 0) {
+        calcResult.classList.add('leer');
         resultGrade.textContent = '—';
         resultDesc.textContent = 'Bitte eine positive Maximalpunktzahl eingeben.';
         resultPct.textContent = '';
@@ -721,6 +728,7 @@
       if (!hasAchieved) {
         calcResult.style.background = 'var(--border-light)';
         calcResult.style.color = 'var(--text-muted)';
+        calcResult.classList.add('leer');
         resultGrade.textContent = '—';
         resultDesc.textContent = achievedRaw ? 'Bitte Punkte zwischen 0 und dem Maximum eingeben.' : 'Erreichte Punkte eingeben';
         resultPct.textContent = '';
@@ -729,6 +737,7 @@
 
       calcResult.style.background = gradeBgColor(activeGrade);
       calcResult.style.color = gradeColor(activeGrade);
+      calcResult.classList.remove('leer');
       resultGrade.textContent = activeGrade;
       resultDesc.textContent = (NP_MAP[activeGrade] || '') + ' · ' + gradeDescription(activeGrade);
       resultPct.textContent = fmtPctDe(pct) + ' % erreicht';

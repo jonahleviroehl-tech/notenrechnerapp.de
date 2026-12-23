@@ -33,9 +33,9 @@ Preisstand Deutschland am 20.10.2026: iOS/iPadOS 5,99 EUR, Android kostenlos. Vo
 
 ## Rechner-Seiten: Ergebnis auf dem Blatt
 
-Alle 38 Seiten mit Eingabefeldern tragen `<html class="rechner">`. Ihr Aussehen steht gesammelt in `assets/site-enhancements.css` (Abschnitt „Rechner-Seiten“), nicht mehr in den Seiten selbst.
+Alle 38 Seiten mit Eingabefeldern tragen `<html class="rechner">`. Ihr Aussehen steht gesammelt in `assets/site-enhancements.css` (Abschnitt „Rechner-Seiten“). Nur was eine einzige Seite braucht, steht in deren `<style>`, damit die übrigen es nicht mitladen.
 
-- Gerechnet wird weiterhin im Skript der jeweiligen Seite. `assets/rechner.js` liest nur Felder und Ergebnis ab und zeichnet Rotstift, Notenskala und Zeilenmarke. Fehlt das Skript, bleiben Ergebnis und Tabelle vollständig.
+- Gerechnet wird weiterhin im Skript der jeweiligen Seite. `assets/rechner.js` liest nur Felder und Ergebnis ab und zeichnet Rotstift, Notenskala und Zeilenmarke. Fehlt das Skript, bleiben Ergebnis und Tabelle vollständig: Die Klasse `leer` am Ergebnisblatt schaltet die Rechnung der Seite selbst.
 - Am Handy zeigt die Seite Überschrift, Ergebnis und Felder vor dem Einleitungstext. Das regelt nur die Gestaltung; die Reihenfolge im HTML ist unverändert.
 - Nach Änderungen an einer der beiden Dateien `?v=` in allen Rechner-Seiten und in `site_common.py` erhöhen.
 - Die `gen_*.py`-Skripte erzeugen noch das alte Gerüst. Neue Rechner-Seiten besser aus einer vorhandenen ableiten.

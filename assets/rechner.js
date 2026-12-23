@@ -26,11 +26,13 @@
     ['calcResult', 'resultGrade', () => {
       const stufen = typeof PRESETS !== 'undefined' ? [1, 4, 7, 10, 13].map(g => PRESETS[$('gradeType', 'preset').value].find(t => t.grade === g))
         : (typeof ZP10 !== 'undefined' ? ZP10 : IHK_GRADES).slice(0, 5).reverse();
-      return { stift: bruch(punkte, maximum), anteil: zahl(text($('resultPct'))), grenzen: stufen.map(s => s.minPct),
+      const anteil = zahl(text($('resultPct'))), genau = Math.min(100, zahl(punkte.value) / zahl(maximum.value) * 100);
+      // Die IHK-Hauptseite rechnet nur mit ganzen Punkten: Weicht die Eingabe vom Ergebnis ab, schweigt der Rotstift
+      return { stift: Math.abs(genau - anteil) < .06 ? bruch(punkte, maximum) : '', anteil, grenzen: stufen.map(s => s.minPct),
         note: NOTEN.indexOf(text($('resultDesc')).split('· ').pop()) };
     }],
     ['convertResult', 'convertGrade', () => {
-      const wert = zahl($('convertInput').value), stift = feld($('convertInput'));
+      const wert = text($('convertGrade')) === '—' ? NaN : zahl($('convertInput').value), stift = feld($('convertInput'));
       document.querySelectorAll('#mainTable tr').forEach((row, i) => row.classList.toggle('active-row', 15 - i === Math.round(wert)));
       return { stift: /^\d{1,2}(,\d{1,2})?$/.test(stift) ? stift : '', anteil: wert / .15, grenzen: PUNKTE, note: NOTEN.indexOf(text($('convertDesc'))) };
     }],
@@ -54,7 +56,7 @@
     if (t === zuletzt) return;
     let vorn = 0, hinten = 0, x = 0, zug = 0, html = '';
     while (vorn < t.length && t[vorn] === zuletzt[vorn]) vorn++;
-    while (hinten < Math.min(t.length, zuletzt.length) - vorn && t.at(-1 - hinten) === zuletzt.at(-1 - hinten)) hinten++;
+    while (hinten < Math.min(t.length, zuletzt.length) - vorn && t[t.length - 1 - hinten] === zuletzt[zuletzt.length - 1 - hinten]) hinten++;
     const strich = (d, neu, extra = '') => `<path pathLength="1" d="${d}"${extra}${neu ? ` class="zug" style="animation-delay:${zug++ * 75}ms"` : ''}/>`;
     [...t].forEach((c, i) => {
       html += strich(DIGIT[c], i >= vorn && i < t.length - hinten, ` transform="translate(${x} ${(i % 2) * 1.4})"`);
@@ -69,7 +71,7 @@
   if (blatt) {
     const skala = blatt.querySelector('.skala'), teile = [...skala.children];
     const tabelle = document.querySelector('.tabelle'), marke = document.createElement('div');
-    let letzteNote = text(note);
+    let letzteNote = text(note), letzteZeile = '';
     marke.className = 'zeilenmarke';
     if (tabelle) tabelle.append(marke);
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,12 +87,15 @@
     const markieren = () => {
       const row = tabelle && tabelle.querySelector('.active-row');
       marke.classList.toggle('an', !!row);
-      if (!row) return;
+      if (!row) { letzteZeile = ''; return; }
       marke.style.height = row.offsetHeight + 'px';
       const oben = row.getBoundingClientRect().top - tabelle.getBoundingClientRect().top + tabelle.scrollTop;
       marke.style.transform = `translateY(${oben}px)`;
       marke.style.setProperty('--fb', getComputedStyle(row).getPropertyValue('--fb'));
-      // Lange Tabelle im eigenen Fenster: zur erreichten Zeile gleiten
+      // Lange Tabelle im eigenen Fenster: zur neu erreichten Zeile gleiten, sonst das Rollen von Hand achten
+      const zeile = row.sectionRowIndex + '/' + tabelle.clientHeight;
+      if (zeile === letzteZeile) return;
+      letzteZeile = zeile;
       if (tabelle.scrollHeight > tabelle.clientHeight + 9) tabelle.scrollTo({ top: oben - tabelle.clientHeight / 2, behavior: ruhig.matches ? 'auto' : 'smooth' });
     };
     const zeichnen = () => {
@@ -120,6 +125,12 @@
     if (punkte) punkte.addEventListener('focus', () => punkte.select());
     zeichnen();
   }
+
+  // Zurück im Browser: Felder behalten ihre Werte, also muss die Seite dazu neu rechnen
+  const geaendert = f => f.matches('select') ? f.selectedIndex !== Math.max(0, [...f.options].findIndex(o => o.defaultSelected)) : f.value !== f.defaultValue;
+  addEventListener('pageshow', () => document.querySelectorAll('.tool-hero :is(.calc-field, .simple-tool, .converter) :is(input, select)').forEach(f => {
+    if (geaendert(f)) f.dispatchEvent(new Event(f.matches('select') ? 'change' : 'input', { bubbles: true }));
+  }));
 
   // Fehlerquotient: Der Rotstift notiert Fehler und Wortzahl
   const fehler = $('errorCount');

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Notenschlüssel NRW Gymnasium — Klausur und Klassenarbeit in Note umrechnen | Der Notenrechner</title>
   <meta name="description" content="Notenschlüssel für nordrhein-westfälische Gymnasien — Klassenarbeit oder Klausur in Note umrechnen. 50/45 %-Schlüssel mit Knick. Sek&nbsp;I (1–6) und Oberstufe (15–0 Notenpunkte) gemäß APO-S&nbsp;I und APO-GOSt.">
   <meta property="og:title" content="Notenschlüssel NRW Gymnasium — Klausur und Klassenarbeit in Note umrechnen | Der Notenrechner">
@@ -159,7 +160,6 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
 <script src="/assets/calculations.js" data-preset-validation></script>
 </head>
 <body>
@@ -407,6 +407,7 @@ const tableBody = document.getElementById('tableBody');
 function calculate() {
       const suppliedMaximum = NotenrechnerMath.number((document.getElementById('maxPts') || document.getElementById('maxPoints')).value);
       if (suppliedMaximum === null || suppliedMaximum <= 0) {
+        calcResult.classList.add('leer');
         resultGrade.textContent = '—';
         resultDesc.textContent = 'Bitte eine positive Maximalpunktzahl eingeben.';
         resultPct.textContent = '';
@@ -444,6 +445,7 @@ function calculate() {
   if (!hasAchieved) {
     calcResult.style.background = 'var(--border-light)';
     calcResult.style.color = 'var(--text-muted)';
+    calcResult.classList.add('leer');
     resultGrade.textContent = '—';
     resultDesc.textContent = achievedRaw ? 'Bitte Punkte zwischen 0 und dem Maximum eingeben.' : 'Punkte eingeben';
     resultPct.textContent = '';
@@ -452,6 +454,7 @@ function calculate() {
 
   calcResult.style.background = gradeBg(activeGrade);
   calcResult.style.color = gradeColor(activeGrade);
+  calcResult.classList.remove('leer');
   resultGrade.textContent = activeGrade;
   resultDesc.textContent = (NP_MAP[activeGrade] || '') + ' · ' + gradeDesc(activeGrade);
   resultPct.textContent = fmtPct(pct) + ' % erreicht';

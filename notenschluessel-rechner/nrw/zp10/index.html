@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>ZP10 Notenschlüssel NRW — Punkte in Note umrechnen | Der Notenrechner</title>
   <meta name="description" content="ZP10-Notenschlüssel NRW: Note 4 ab etwa 45 %, Grenze 5/6 bei 18 %. Punkte einer ZP10-Prüfung in Deutsch, Mathe und Englisch sofort in die Note umrechnen — kostenlos, ohne Anmeldung.">
   <meta property="og:title" content="ZP10 Notenschlüssel NRW — Punkte in Note umrechnen | Der Notenrechner">
@@ -159,7 +160,6 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
 </head>
 <body>
   <nav class="nav" role="navigation" aria-label="Hauptnavigation">
@@ -380,6 +380,7 @@ function calculate() {
   if (!hasAchieved) {
     calcResult.style.background = 'var(--border-light)';
     calcResult.style.color = 'var(--text-muted)';
+    calcResult.classList.add('leer');
     resultGrade.textContent = '—';
     resultDesc.textContent = 'Punkte eingeben';
     resultPct.textContent = '';
@@ -389,6 +390,7 @@ function calculate() {
   const entry = ZP10.find(t => t.note === activeNote);
   calcResult.style.background = gradeBg(activeNote);
   calcResult.style.color = gradeColor(activeNote);
+  calcResult.classList.remove('leer');
   resultGrade.textContent = activeNote;
   resultDesc.textContent = entry ? entry.label : '';
   resultPct.textContent = fmtPct(pct) + ' % erreicht';

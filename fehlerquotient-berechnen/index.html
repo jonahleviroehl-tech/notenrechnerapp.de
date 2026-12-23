@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Fehlerquotient berechnen: Fehler pro 100 Wörter</title>
   <meta name="description" content="Fehlerzahl und Wortzahl eingeben: Fehlerquotient sofort als Fehler pro 100 Wörter berechnen. Mit Rechenweg, ohne Anmeldung und ohne automatische Schulnote.">
   <meta property="og:title" content="Fehlerquotient berechnen: Fehler pro 100 Wörter">
@@ -39,7 +40,18 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <style>
+    /* Der kleine Rechner als Hauptsache mit großem Blatt. Alles Übrige steht in site-enhancements.css. */
+    .rechner .simple-tool--haupt { position: relative; isolation: isolate; margin: 0; }
+    .rechner .simple-tool--haupt output::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 2px; background: #FFFEFC; box-shadow: var(--blatt); transform: rotate(-.9deg); }
+    .rechner .simple-tool--haupt output { order: -1; position: relative; display: flex; align-items: flex-end; min-height: 206px; margin-bottom: 8px; padding: 70px 20px 20px; font-size: clamp(42px, 12vw, 54px); line-height: 1; text-wrap: balance; }
+    .rechner .simple-tool--haupt #errorHelp { order: 1; }
+    .rechner .simple-tool--haupt #errorFormula { font-size: 20px; font-weight: 600; color: var(--text); }
+    .rechner .simple-tool--haupt #errorFormula:empty { display: none; }
+    @media (min-width: 1000px) {
+      .rechner .simple-tool--haupt output { min-height: 226px; padding: 70px 26px 26px; font-size: 58px; }
+    }
+  </style>
 </head>
 <body>
   <nav class="nav" role="navigation" aria-label="Hauptnavigation">

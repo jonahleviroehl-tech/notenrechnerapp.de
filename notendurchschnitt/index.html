@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Notendurchschnitt mit Gewichtung berechnen | Der Notenrechner</title>
   <meta name="description" content="Notendurchschnitt aus Schulnoten oder Notenpunkten berechnen. Gewichte frei wählen, schriftlich und mündlich kombinieren, Rechenweg direkt sehen.">
   <meta property="og:title" content="Notendurchschnitt mit Gewichtung berechnen | Der Notenrechner">
@@ -178,7 +179,51 @@
 }
 </script>
 
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <style>
+    /* Leistungen als Schreibzeilen unter dem Blatt. Alles Übrige steht in site-enhancements.css. */
+    .rechner .avg-calc, .rechner .avg-card { display: contents; }
+    .rechner .avg-result { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto 1fr; min-height: 268px; }
+    .rechner .avg-result.leer { grid-template-rows: auto auto 1fr; }
+    .rechner .avg-result > * { grid-row: auto; }
+    .rechner .avg-result .calc-result-label { min-height: 28px; }
+    .rechner .avg-result .calc-result-desc { margin-top: 8px; font-size: 17px; }
+    .rechner .avg-result .calc-result-pct { padding-bottom: 0; }
+    .rechner .avg-result.leer .calc-result-desc { grid-row: auto; margin-top: 0; max-width: 17em; font-size: 20px; }
+    .rechner .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 10px; background: #E9E6E0; }
+    .rechner .mode-btn { min-height: 44px; padding: 0 8px; border-radius: 8px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--text-secondary); transition: background .18s, color .18s; }
+    .rechner .mode-btn.active { background: #fff; color: var(--text); box-shadow: 0 0 0 .5px rgba(40, 34, 24, .16), 0 1px 2px rgba(40, 34, 24, .1); }
+    .rechner .example-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+    .rechner .example-actions button { min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--primary); transition: border-color .18s, background .18s; }
+    .rechner .example-actions button:hover { border-color: #C9C5BE; background: #fff; }
+    .rechner .avg-rows { display: grid; gap: 14px; }
+    .rechner .avg-rows:has(noscript) { min-height: 368px; }
+    .rechner .avg-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 44px; gap: 10px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .rechner .average-field { display: grid; gap: 5px; min-width: 0; }
+    .rechner .average-field:first-child { grid-column: 1 / -1; }
+    .rechner .average-field > span { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+    .rechner .avg-row input { height: 50px; font-size: 21px; }
+    .rechner .avg-row input.subj { font-size: 17px; font-weight: 500; letter-spacing: 0; }
+    .rechner .avg-row input.subj::placeholder { font-weight: 400; }
+    .rechner .avg-row input[aria-invalid="true"] { border-color: var(--grade-5); box-shadow: inset 0 -2px 0 var(--grade-5); }
+    .rechner .remove-btn { width: 44px; height: 50px; border-radius: 8px; font-size: 24px; font-weight: 400; color: var(--text-muted); transition: color .18s, background .18s; }
+    .rechner .remove-btn:hover { color: var(--grade-5); background: var(--grade-5-bg); }
+    .rechner .add-row-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; margin-top: 8px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--primary); transition: color .18s; }
+    .rechner .add-row-btn:hover { color: var(--primary-dark); }
+    .rechner .add-row-btn svg { width: 17px; height: 17px; }
+    .rechner .avg-tool #averageFormula { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 16px; color: var(--text-secondary); }
+    @media (forced-colors: active) {
+      .rechner .mode-toggle { border: 1px solid; }
+      .rechner .mode-btn.active { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+    @media (max-width: 999px) {
+      .rechner .avg-tool { order: -1; }
+    }
+    @media (min-width: 640px) {
+      .rechner .avg-rows:has(noscript) { min-height: 166px; }
+      .rechner .avg-row { grid-template-columns: minmax(0, 1fr) 112px 84px 44px; padding-bottom: 0; border: 0; }
+      .rechner .average-field:first-child { grid-column: auto; }
+    }
+  </style>
 </head>
 <body>
   <nav class="nav" role="navigation" aria-label="Hauptnavigation">

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>Notenschlüssel NRW — Rechner für Grundschule, Gymnasium und Sek-I-Klausuren | Der Notenrechner</title>
   <meta name="description" content="Notenschlüssel für Schulen in Nordrhein-Westfalen — Punkte sofort in Note umrechnen. 50/45/40 %-Schlüssel, auch mit Knick. Schulform-Hinweise zu Grundschule und Gymnasium.">
   <meta property="og:title" content="Notenschlüssel NRW — Rechner für Grundschule, Gymnasium und Sek-I-Klausuren | Der Notenrechner">
@@ -161,7 +162,6 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
 <script src="/assets/calculations.js" data-preset-validation></script>
 </head>
 <body>
@@ -437,6 +437,7 @@ const tableBody = document.getElementById('tableBody');
 function calculate() {
       const suppliedMaximum = NotenrechnerMath.number((document.getElementById('maxPts') || document.getElementById('maxPoints')).value);
       if (suppliedMaximum === null || suppliedMaximum <= 0) {
+        calcResult.classList.add('leer');
         resultGrade.textContent = '—';
         resultDesc.textContent = 'Bitte eine positive Maximalpunktzahl eingeben.';
         resultPct.textContent = '';
@@ -474,6 +475,7 @@ function calculate() {
   if (!hasAchieved) {
     calcResult.style.background = 'var(--border-light)';
     calcResult.style.color = 'var(--text-muted)';
+    calcResult.classList.add('leer');
     resultGrade.textContent = '—';
     resultDesc.textContent = achievedRaw ? 'Bitte Punkte zwischen 0 und dem Maximum eingeben.' : 'Punkte eingeben';
     resultPct.textContent = '';
@@ -482,6 +484,7 @@ function calculate() {
 
   calcResult.style.background = gradeBg(activeGrade);
   calcResult.style.color = gradeColor(activeGrade);
+  calcResult.classList.remove('leer');
   resultGrade.textContent = activeGrade;
   resultDesc.textContent = (NP_MAP[activeGrade] || '') + ' · ' + gradeDesc(activeGrade);
   resultPct.textContent = fmtPct(pct) + ' % erreicht';

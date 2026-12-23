@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
   <title>IHK-Notenschlüssel Hamburg — Punkte in Note umrechnen | Der Notenrechner</title>
   <meta name="description" content="IHK-Notenschlüssel für Hamburg: Punkte sofort in Note (1,0–6,0) umrechnen. Bestanden ab 50 %. Übersicht aller IHK-Kammern in Hamburg.">
   <meta property="og:title" content="IHK-Notenschlüssel Hamburg — Punkte in Note umrechnen | Der Notenrechner">
@@ -124,7 +125,6 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
 </head>
 <body>
   <nav class="nav" role="navigation" aria-label="Hauptnavigation">
@@ -289,9 +289,9 @@ const IHK_DETAIL = [
   { grade: 58, minPct: 12 }, { grade: 59, minPct: 6 }, { grade: 60, minPct: 0 }
 ];
 function gradeColor(n) {
-  if (n <= 1.5) return { bg: 'var(--grade-1-bg)', text: 'var(--grade-1)', dot: 'var(--grade-1)' };
-  if (n <= 2.5) return { bg: 'var(--grade-2-bg)', text: 'var(--grade-2)', dot: 'var(--grade-2)' };
-  if (n <= 3.5) return { bg: 'var(--grade-3-bg)', text: 'var(--grade-3)', dot: 'var(--grade-3)' };
+  if (n < 1.5) return { bg: 'var(--grade-1-bg)', text: 'var(--grade-1)', dot: 'var(--grade-1)' };
+  if (n < 2.5) return { bg: 'var(--grade-2-bg)', text: 'var(--grade-2)', dot: 'var(--grade-2)' };
+  if (n < 3.5) return { bg: 'var(--grade-3-bg)', text: 'var(--grade-3)', dot: 'var(--grade-3)' };
   if (n <= 4.4) return { bg: 'var(--grade-4-bg)', text: 'var(--grade-4)', dot: 'var(--grade-4)' };
   return { bg: 'var(--grade-5-bg)', text: 'var(--grade-5)', dot: 'var(--grade-5)' };
 }
@@ -332,6 +332,7 @@ function calculate() {
   if (!hasAchieved) {
     calcResult.style.background = 'var(--border-light)';
     calcResult.style.color = 'var(--text-muted)';
+    calcResult.classList.add('leer');
     resultGrade.textContent = '—';
     resultDesc.textContent = 'Punkte eingeben';
     resultPct.textContent = '';
@@ -347,6 +348,7 @@ function calculate() {
   const c = gradeColor(decGrade / 10);
   calcResult.style.background = c.bg;
   calcResult.style.color = c.text;
+  calcResult.classList.remove('leer');
   resultGrade.textContent = decimal;
   resultDesc.textContent = label;
   resultPct.textContent = pct.toFixed(1).replace('.', ',') + ' % erreicht';
