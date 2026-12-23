@@ -83,7 +83,7 @@ for file in [ROOT / 'llms.txt', *(ROOT / urlparse(url).path.lstrip('/') / 'index
     if not file.exists(): continue
     source = file.read_text()
     check('5,99' not in source and '5.99' not in source, f'{file.relative_to(ROOT)}: outdated price')
-    check('[Release-Tag]' not in source, f'{file.relative_to(ROOT)}: release date missing')
+    check('[Release-' not in source, f'{file.relative_to(ROOT)}: release date missing')
 
 if errors:
     for error in errors: print(error)
