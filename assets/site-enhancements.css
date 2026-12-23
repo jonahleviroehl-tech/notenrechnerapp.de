@@ -81,9 +81,10 @@
 .cta-banner::before, .cta-banner::after { display: none !important; }
 .cta-banner h2 { color: var(--text) !important; font-weight: 700 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; text-wrap: balance; }
 .cta-banner p, .cta-banner .cta-banner-sub, .cta-banner .cta-fine, .cta-banner .cta-social, .cta-banner .cta-social a { color: var(--text-secondary) !important; opacity: 1 !important; }
-.cta-banner .store-prices { color: var(--text-muted) !important; }
-.cta-banner .play-store-new { display: none; }
-.cta-banner .app-store-badge { background: #0F0F10 !important; color: #fff !important; box-shadow: none !important; }
+.cta-banner .cta-feature, .cta-banner .cta-note, .cta-banner .cta-android-note { color: var(--text-secondary) !important; opacity: 1 !important; }
+.cta-banner .cta-feature svg { color: var(--primary) !important; stroke: var(--primary); opacity: 1 !important; }
+.cta-banner .play-store-new, .cta-banner .store-badge-new { display: none; }
+.cta-banner .app-store-badge { margin: 4px; background: #0F0F10 !important; color: #fff !important; box-shadow: none !important; }
 .footer { background: var(--bg); color: var(--text-secondary); border-top: 1px solid var(--border); padding: 40px 22px 48px; }
 .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 22px; justify-items: start; text-align: left; }
 .footer-nav, .footer-links { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; justify-content: flex-start; margin: 0; padding: 0; font-size: 15px; }
@@ -111,3 +112,5 @@
   .nav-brand { font-size: 15px !important; gap: 7px !important; }
   .nav-app-mobile { font-size: 14px; padding: 0 4px; }
 }
+/* Android-Seite: Das Band liegt wie bisher vollständig hinter dem festen Kopf */
+.launch-ribbon { height: 44px; }

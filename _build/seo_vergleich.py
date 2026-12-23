@@ -41,14 +41,14 @@ def facts(path, rel):
 def compare(args):
     old, new, rel = args
     a, b, notes = facts(old / rel, rel), None, []
-    if not (new / rel).exists(): return rel, ['SEITE FEHLT'], 0, 0
+    if not (new / rel).exists(): return rel, ['SEITE FEHLT'], 0, 0, set(), set(a['links'])
     b = facts(new / rel, rel)
     for key in ('title', 'lang', 'meta', 'link', 'schema'):
         if a[key] != b[key]: notes.append(f'{key} geändert')
     for key in ('h1', 'h2', 'h3'):
-        joined = ' '.join(b[key])
-        for h in a[key]:
-            if h not in joined: notes.append(f'{key} fehlt: {h}')
+        # H1 darf wachsen, H2 und H3 müssen einzeln wieder auftauchen
+        gone = [h for h in a[key] if h not in ' '.join(b[key])] if key == 'h1' else (Counter(a[key]) - Counter(b[key])).elements()
+        for h in gone: notes.append(f'{key} fehlt: {h}')
     gone = a['words'] - b['words']
     lost = sorted(w for w in gone if w not in b['words'])
     if lost: notes.append('Wörter ganz verschwunden: ' + ', '.join(lost))
@@ -56,20 +56,23 @@ def compare(args):
     if internal(a['links']) - internal(b['links']): notes.append('interne Links fehlen: ' + ', '.join(sorted(internal(a['links']) - internal(b['links']))))
     for img in a['images']:
         if img not in b['images'] and 'logo' not in img[0]: notes.append(f'Bild fehlt: {img}')
-    for i in a['ids'] - b['ids']:
-        if any(u.endswith('#' + i) for u in a['links']): notes.append(f'Sprungziel fehlt: #{i}')
-    return rel, notes, sum(a['words'].values()), sum(b['words'].values())
+    page = urljoin(BASE, rel.replace('index.html', ''))
+    anchors = {page + '#' + i for i in a['ids'] - b['ids']}
+    return rel, notes, sum(a['words'].values()), sum(b['words'].values()), anchors, set(a['links'])
 
 if __name__ == '__main__':
     old = Path(sys.argv[1]).resolve()
     new = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent
     pages = sorted(str(p.relative_to(old)) for p in old.rglob('*.html') if '_build' not in p.parts)
-    bad = 0
+    bad, lost_anchors, targets = 0, set(), set()
     with ProcessPoolExecutor(4) as pool:
-        for rel, notes, wa, wb in pool.map(compare, [(old, new, r) for r in pages]):
+        for rel, notes, wa, wb, anchors, links in pool.map(compare, [(old, new, r) for r in pages]):
+            lost_anchors |= anchors
+            targets |= links
             if notes or wa != wb:
                 print(f'{rel}: {wa} -> {wb} Wörter')
                 for n in notes: print('   ', n); bad += 1
+    for u in sorted(lost_anchors & targets): print('Sprungziel fehlt:', u); bad += 1
     for f in FIXED:
         if (old / f).read_bytes() != (new / f).read_bytes(): print('GEÄNDERT:', f); bad += 1
     print(f'{len(pages)} Seiten verglichen, {bad} Verluste')

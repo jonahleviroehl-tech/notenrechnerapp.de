@@ -1,11 +1,15 @@
 /* Startseite: der Klausurenstapel wandert beim Scrollen ins Telefon.
    Reines HTML, CSS und Vektorbilder, keine Bibliothek, keine fremden Server.
-   Läuft nur, wenn <html> die Klasse "buehne-an" trägt (siehe Kopf der Startseite). */
+   Läuft nur mit gewünschter Bewegung und genug Fensterhöhe. Sonst, und bei jedem Fehler,
+   bleibt die Seite bei Text und Standbildern (Klasse "buehne-an" fehlt dann an <html>). */
 (() => {
   'use strict';
   const root = document.documentElement;
   const scene = document.getElementById('szene');
-  if (!scene || !root.classList.contains('buehne-an')) return;
+  if (!scene || root.dataset.buehne === 'aus') return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const flat = matchMedia('(orientation: landscape) and (max-height: 599px)');
+  const wide = matchMedia('(min-width: 900px)');
 
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -14,6 +18,7 @@
   const smooth = t => t * t * (3 - 2 * t);
   const $ = id => document.getElementById(id);
 
+  function build(giveUp) {
   /* ---------- Beispielklasse, gerechnet wie in der App (50-%-Schlüssel) ---------- */
   const KEY = [98, 95, 92, 88, 85, 81, 76, 72, 67, 61, 56, 50, 43, 37, 30, 0];
   const MAX = 70;
@@ -85,7 +90,7 @@
   const EXAMS = [['Deutsch Arbeit 2', 14, 40], ['Deutsch Test 1', 4, 20], ['Deutsch Arbeit 1', 14, 40]];
   const PARTS = [['September', 10], ['Oktober', 12], ['November', 12], ['Dezember', 1], ['Januar', 10]];
   const tr = (n, g, w) => `<tr><td>${n}</td><td style="color:${COLOR[bucket(g)]}">${g}</td><td>${w} %</td></tr>`;
-  const pdf = add('pdf', `<small>Zeugnisnote</small><h3>Alfred, Deutsch 10b</h3><table>${EXAMS.map(e => tr(...e)).join('')}</table><table>${PARTS.map(p => tr(p[0], p[1], 20)).join('')}</table><p>Endnote <b>10</b></p>`);
+  const pdf = add('pdf', `<small>Zeugnisnote</small><h3>Alfred, Deutsch 10b</h3><table>${EXAMS.map(e => tr(...e)).join('')}</table><table>${PARTS.map(p => tr(p[0], p[1], 20)).join('')}</table><p>Zeugnisnote <b>10</b></p>`);
 
   // Drei Bögen als Vorlage, jedes Blatt zeigt eine davon
   add('vorlagen', `<svg width="0" height="0">${[0, 1, 2].map(sheet).join('')}</svg>`);
@@ -117,7 +122,7 @@
   // cx/cy Tischmitte in px, s Maß, rx Neigung, rz Drehung, t* Telefon, s* Stapel
   const measure = () => {
     cw = root.clientWidth;
-    small = cw < 900;
+    small = !wide.matches;
     K = small ? 1 : 1.4;
     const vh = innerHeight, sceneTop = scene.offsetTop;
     tops = steps.map(s => s.offsetTop + sceneTop);
@@ -244,18 +249,24 @@
   const fade = P => copies.forEach((c, i) => {
     const d = P - i;
     const o = i === 0 && d <= 0 ? 1 : d < 0 ? smooth(clamp((d + 0.14) / 0.12)) : i === LAST ? 1 : 1 - smooth(clamp((d - 0.46) / 0.16));
-    show(c, o);
+    // Nur durchsichtig, nicht versteckt: Vorleseprogramme und Tab erreichen jeden Abschnitt
+    c.style.opacity = o;
+    c.style.pointerEvents = o < 0.5 ? 'none' : '';
     c.style.transform = o === 1 ? '' : `translateY(${((d < 0 ? 1 : -1) * (1 - o) * 14).toFixed(1)}px)`;
   });
 
   /* ---------- Takt: zeichnet nur, wenn sich etwas bewegt und die Bühne sichtbar ist ---------- */
-  let P = null, running = false, visible = true, last = 0, hot = 0;
+  let P = null, active = true, running = false, visible = true, last = 0, hot = 0;
   const target = () => {
     let t = 0;
     for (let i = 0; i <= LAST; i++) if (scrollY >= tops[i]) t = i + Math.min((scrollY - tops[i]) / heights[i], 0.9999);
     return Math.min(t, LAST);
   };
   const loop = t => {
+    if (!active) { running = false; return; }
+    try { step(t); } catch (e) { giveUp(e); }
+  };
+  const step = t => {
     const dt = clamp((t - last) / 1000, 0.004, 0.05), T = target();
     last = t;
     if (P === null) P = T;
@@ -267,9 +278,10 @@
   };
   const kick = (ms = 0) => {
     hot = Math.max(hot, performance.now() + ms);
-    if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(loop); }
+    if (active && !running && visible) { running = true; last = performance.now(); requestAnimationFrame(loop); }
   };
   const relayout = () => {
+    if (!active) return;
     // Auf dem Handy ändert die Adressleiste nur die Höhe: nicht neu ausrichten
     if (seenW === root.clientWidth && small && Math.abs(innerHeight - seenH) < 130) return;
     seenW = root.clientWidth; seenH = innerHeight;
@@ -277,12 +289,12 @@
   };
   relayout();
   addEventListener('resize', relayout);
-  addEventListener('load', () => { measure(); kick(); });
+  addEventListener('load', () => { if (active) { measure(); kick(); } });
   addEventListener('scroll', () => kick(), { passive: true });
   new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); }).observe(scene);
 
   steps[0].addEventListener('click', e => {
-    if (e.target.closest('a,button') || P > 0.6) return;
+    if (!active || e.target.closest('a,button') || P > 0.6) return;
     const r = copies[0].getBoundingClientRect();
     if (small ? e.clientY < r.bottom : e.clientX < cw * 0.5) return;
     taps = Math.min(taps + 1, 8);
@@ -290,5 +302,33 @@
     kick(900);
   });
   setTimeout(() => { if (P !== null && P < 0.1 && !taps) { taps = 1; kick(900); } }, 1600);
+
+  const pause = () => {
+    active = false;
+    copies.forEach(c => c.removeAttribute('style'));
+    if (outLeft) outLeft.textContent = '10';
+  };
+  const resume = () => { active = true; P = null; seenW = 0; relayout(); };
+  return { pause, resume, remove: () => { pause(); stage.remove(); } };
+  }
+
+  /* ---------- An, Pause, Aufgeben ---------- */
+  let stageApi = null, dead = false;
+  const giveUp = error => {
+    dead = true;
+    root.classList.remove('buehne-an');
+    if (stageApi) stageApi.remove(); else scene.querySelectorAll('.buehne').forEach(b => b.remove());
+    if (error) console.error(error);
+  };
+  const sync = () => {
+    if (dead) return;
+    const on = 'IntersectionObserver' in window && !calm.matches && !flat.matches;
+    root.classList.toggle('buehne-an', on);
+    try {
+      if (!on) { if (stageApi) stageApi.pause(); } else if (stageApi) stageApi.resume(); else stageApi = build(giveUp);
+    } catch (e) { giveUp(e); }
+  };
+  sync();
+  [calm, flat].forEach(q => q.addEventListener('change', sync));
   root.classList.add('buehne-bereit');
 })();

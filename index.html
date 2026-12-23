@@ -209,8 +209,15 @@
 </script>
 
   <script>
-    // Bühne nur mit JavaScript und nur, wenn Bewegung erwünscht ist. Sonst: Text und Standbilder.
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('buehne-an');
+    // Bühne nur mit JavaScript, gewünschter Bewegung und genug Höhe. Sonst: Text und Standbilder.
+    // Meldet sich assets/stapel.js nicht, wird ebenfalls auf die Standbilder umgeschaltet.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(orientation: landscape) and (max-height: 599px)').matches) {
+      const wurzel = document.documentElement;
+      wurzel.classList.add('buehne-an');
+      const pruefen = () => { if (!wurzel.classList.contains('buehne-bereit')) { wurzel.classList.remove('buehne-an'); wurzel.dataset.buehne = 'aus'; } };
+      addEventListener('load', pruefen);
+      setTimeout(pruefen, 6000);
+    }
   </script>
   <style>
     :root {
@@ -253,7 +260,7 @@
     .schritt { max-width: 1200px; margin: 0 auto; padding: 56px 0 8px; }
     .schritt:first-child { padding-top: calc(var(--nav-height) + 18px); }
     .standbild { margin: 22px auto 0; width: auto; max-width: min(100%, 440px); max-height: 560px; padding: 0 12px; }
-    #app-download { scroll-margin-top: 0; }
+    .szene #app-download { scroll-margin-top: 0; }
     @media (max-width: 350px) { .laden { gap: 8px; } .laden a { gap: 8px; padding: 0 12px 0 10px; } .laden svg { width: 18px; } .laden b { font-size: 16px; } .copy { padding: 0 16px; } }
     @media (min-width: 900px) {
       h1 { font-size: clamp(56px, 5.7vw, 86px); } h1 small { font-size: clamp(22px, 1.9vw, 28px); margin-top: 22px; }
@@ -269,6 +276,7 @@
     .buehne-an .schritt:not(:first-child) .copy { opacity: 0; }
     .buehne-an #app-download .copy { position: absolute; top: auto; left: 0; right: 0; bottom: 0; padding-bottom: 30px; }
     .buehne-an .tipp { display: block; position: absolute; top: calc(100svh - 44px); left: 0; right: 0; text-align: center; font-size: 14px; color: var(--text-secondary); z-index: 2; transition: opacity .4s; pointer-events: none; }
+    html:not(.buehne-an) .buehne { display: none; }
     .buehne { position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; perspective: 1500px; perspective-origin: 50% 40%; --k: 1; }
     @media (min-width: 900px) {
       .buehne { --k: 1.4; }
@@ -327,7 +335,7 @@
 
     /* Inhalt unter der Vorführung */
     .inhalt { position: relative; z-index: 3; background: var(--bg); }
-    .teil { max-width: 1200px; margin: 0 auto; padding: 64px 22px; scroll-margin-top: 24px; }
+    .teil { max-width: 1200px; margin: 0 auto; padding: 64px 22px; scroll-margin-top: 64px; }
     .teil + .teil { padding-top: 24px; }
     .kopfteil { max-width: 40em; }
     .kopfteil p { font-size: 17px; line-height: 1.55; color: var(--text-secondary); margin-top: 14px; }
@@ -371,9 +379,14 @@
       .schritte { grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 40px; } .schluss .teil { padding-top: 100px; }
     }
     /* Rechtliches */
-    .legal-section { display: none; background: #fff; padding: 56px 0; border-top: 1px solid var(--border); }
+    .legal-section { display: none; background: #fff; padding: 88px 0 56px; border-top: 1px solid var(--border); }
     .legal-section:target { display: block; }
     .legal-section .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    @media print {
+      .buehne, .tipp { display: none !important; }
+      .buehne-an .schritt, .buehne-an .schritt:last-child { height: auto !important; padding: 12px 0; break-inside: avoid; }
+      .buehne-an .copy, .buehne-an #app-download .copy { position: static !important; height: auto !important; width: auto !important; opacity: 1 !important; transform: none !important; padding: 0 22px !important; }
+    }
    
     .legal-close { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; font-size: 14px; font-weight: 600; color: var(--primary); cursor: pointer; padding: 8px 0; min-height: 44px; transition: opacity 0.2s; }
     .legal-close:hover { opacity: 0.7; }
@@ -386,7 +399,7 @@
     .legal-content li { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 4px; }
   </style>
   <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261223">
-  <script src="/assets/stapel.js?v=20261223" defer onerror="document.documentElement.classList.remove('buehne-an')"></script>
+  <script src="/assets/stapel.js?v=20261223" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></symbol><symbol id="i-play" viewBox="0 0 512 512"><defs><linearGradient id="gp-a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00C2FF"/><stop offset="100%" stop-color="#1B72FF"/></linearGradient><linearGradient id="gp-b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFD600"/><stop offset="100%" stop-color="#FF8A00"/></linearGradient><linearGradient id="gp-c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF3A44"/><stop offset="100%" stop-color="#C31162"/></linearGradient><linearGradient id="gp-d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00DE5C"/><stop offset="100%" stop-color="#00B649"/></linearGradient></defs><path fill="url(#gp-d)" d="M52 0c-12 6.3-20 17.7-20 32.4v447.2c0 14.7 8 26.1 20 32.4l232.4-232L52 0z"/><path fill="url(#gp-a)" d="M284.4 280 52 512c4.4 2.3 9.2 3.5 14.2 3.5 5.4 0 11.1-1.5 16.7-4.7l267.5-152-65.9-78.8z"/><path fill="url(#gp-c)" d="M480.3 219.2 350.4 144.3 282 211l65.9 78.8 132.4-75.3c10-5.7 16.3-15.7 16.3-26.5 0-10.7-6.3-20.8-16.3-26.5z" transform="translate(0 48)"/><path fill="url(#gp-b)" d="M82.9 1.2c-5.5-3.3-11.3-4.7-16.7-4.7-5 0-9.7 1.2-14.1 3.5L284.4 232l65.9-78.8L82.9 1.2z"/></symbol></svg>
@@ -436,7 +449,7 @@
     <section class="schritt"><div class="copy">
       <h2>Zurück aufs Papier, wenn Sie es brauchen</h2>
       <p>Als PDF zum Drucken. Sonst bleibt alles auf Ihrem Gerät, ohne Konto und ohne Cloud.</p>
-    </div><img class="standbild" src="/assets/stapel-5.webp" alt="Zeugnisnote als PDF mit Klausuren, Teilnoten, Gewichten und Endnote" width="726" height="1100" loading="lazy" decoding="async"></section>
+    </div><img class="standbild" src="/assets/stapel-5.webp" alt="Zeugnisnote als PDF mit Klausuren, Teilnoten und Gewichten" width="726" height="1100" loading="lazy" decoding="async"></section>
     <section class="schritt" id="app-download"><div class="copy">
       <h2>Der nächste Stapel kommt bestimmt</h2>
       <p>Eine App, alle Geräte, offline.</p>
@@ -520,15 +533,15 @@
     <section class="teil" id="faq"><div class="zwei">
       <div class="kopfteil"><h2>Alles rund um Notenschlüssel &amp; Notenverwaltung</h2><p>Häufige Fragen: Antworten auf die häufigsten Fragen von Lehrkräften an Gymnasium, Realschule, Hauptschule und Berufsschule.</p></div>
       <div class="fragen">
-        <details name="fragen"><summary>Was ist ein Notenschlüssel?</summary><div>Ein Notenschlüssel definiert, wie viele Punkte für welche Note nötig sind. Er legt die Prozentgrenzen fest, ab denen eine bestimmte Note vergeben wird — z.&nbsp;B. ab 50&nbsp;% eine 4, ab 81&nbsp;% eine 2. Lehrkräfte an Gymnasien, Realschulen, Hauptschulen und Berufsschulen verwenden unterschiedliche Schlüssel je nach Schulform und Bundesland.</div></details>
-        <details name="fragen"><summary>Wie berechne ich Noten mit dem IHK-Notenschlüssel?</summary><div>Beim IHK-Notenschlüssel teilen Sie die erreichten Punkte durch die Maximalpunktzahl und lesen die Note an festen Prozentgrenzen ab. Ab 92&nbsp;% gibt es eine 1, ab 81&nbsp;% eine 2, ab 67&nbsp;% eine 3, ab 50&nbsp;% eine 4, ab 30&nbsp;% eine 5, darunter eine 6. Der Notenrechner berechnet das automatisch — einfach Punkte eingeben und die Note ablesen.</div></details>
-        <details name="fragen"><summary>Welche Notenschlüssel gibt es in der App?</summary><div>Der Notenrechner bietet den IHK-Notenschlüssel (Dezimalnoten 1,0–6,0), Notenpunkte (15–0, für die Oberstufe an Gymnasien) mit optionaler Anzeige traditioneller Noten, sowie lineare Schlüssel mit 50&nbsp;%, 45&nbsp;% und 40&nbsp;% Bestehensgrenze. Zusätzlich können Sie eigene Notenschlüssel mit individuellen Prozentgrenzen erstellen.</div></details>
-        <details name="fragen"><summary>Wie werden meine Daten gespeichert?</summary><div>Alle Daten bleiben lokal auf Ihrem Gerät. Es gibt keine Cloud-Anbindung, kein Tracking, keine Werbung und keine Datenübertragung an Dritte. Die App funktioniert zu 100&nbsp;% offline.</div></details>
-        <details name="fragen"><summary>Kann ich eigene Notenschlüssel erstellen?</summary><div>Ja, mit individuellen Prozentgrenzen und drei Rundungsmodi. Legen Sie für jede Note die Mindestprozentzahl fest und passen Sie den Schlüssel genau an Ihre Schule und Ihre Anforderungen an — egal ob Gymnasium, Realschule, Hauptschule oder Berufsschule.</div></details>
-        <details name="fragen"><summary>Funktioniert die App auf dem iPad?</summary><div>Ja, Der Notenrechner ist eine Universal-App: ein Download im App Store, optimiert für iPhone und iPad. Auf dem iPad läuft die App im Splitscreen-Layout — Klassenliste links, geöffnete Klausur rechts — so sehen Sie mehr auf einen Blick und arbeiten effizienter. Hoch- und Querformat werden beide unterstützt.</div></details>
-        <details name="fragen"><summary>Welche iPad-Modelle werden unterstützt?</summary><div>Alle iPads ab iPadOS 15 — also iPad (6. Generation und neuer), iPad mini 5, iPad Air 3 sowie alle iPad Pro Modelle. Die App läuft im Hoch- und Querformat in beiden Richtungen und passt sich automatisch an die Bildschirmgröße an.</div></details>
-        <details name="fragen"><summary>Synchronisiert sich die App zwischen iPhone und iPad?</summary><div>Nein, deine Daten bleiben bewusst lokal — keine Cloud, kein Tracking. Über die Backup-Funktion in der App kannst du deine Daten als Datei exportieren und auf einem anderen Gerät importieren, wenn du zwischen iPhone und iPad wechseln möchtest.</div></details>
-        <details name="fragen"><summary>Gibt es eine extra iPad-Version?</summary><div>Nein, Der Notenrechner ist eine Universal-App. Sie installieren sie einmal und sie passt sich automatisch an iPhone oder iPad an. Auf dem iPad nutzt sie automatisch das größere Display für ein Splitscreen-Layout mit Master/Detail-Ansicht.</div></details>
+        <details name="fragen"><summary class="faq-question">Was ist ein Notenschlüssel?</summary><div class="faq-answer-inner">Ein Notenschlüssel definiert, wie viele Punkte für welche Note nötig sind. Er legt die Prozentgrenzen fest, ab denen eine bestimmte Note vergeben wird — z.&nbsp;B. ab 50&nbsp;% eine 4, ab 81&nbsp;% eine 2. Lehrkräfte an Gymnasien, Realschulen, Hauptschulen und Berufsschulen verwenden unterschiedliche Schlüssel je nach Schulform und Bundesland.</div></details>
+        <details name="fragen"><summary class="faq-question">Wie berechne ich Noten mit dem IHK-Notenschlüssel?</summary><div class="faq-answer-inner">Beim IHK-Notenschlüssel teilen Sie die erreichten Punkte durch die Maximalpunktzahl und lesen die Note an festen Prozentgrenzen ab. Ab 92&nbsp;% gibt es eine 1, ab 81&nbsp;% eine 2, ab 67&nbsp;% eine 3, ab 50&nbsp;% eine 4, ab 30&nbsp;% eine 5, darunter eine 6. Der Notenrechner berechnet das automatisch — einfach Punkte eingeben und die Note ablesen.</div></details>
+        <details name="fragen"><summary class="faq-question">Welche Notenschlüssel gibt es in der App?</summary><div class="faq-answer-inner">Der Notenrechner bietet den IHK-Notenschlüssel (Dezimalnoten 1,0–6,0), Notenpunkte (15–0, für die Oberstufe an Gymnasien) mit optionaler Anzeige traditioneller Noten, sowie lineare Schlüssel mit 50&nbsp;%, 45&nbsp;% und 40&nbsp;% Bestehensgrenze. Zusätzlich können Sie eigene Notenschlüssel mit individuellen Prozentgrenzen erstellen.</div></details>
+        <details name="fragen"><summary class="faq-question">Wie werden meine Daten gespeichert?</summary><div class="faq-answer-inner">Alle Daten bleiben lokal auf Ihrem Gerät. Es gibt keine Cloud-Anbindung, kein Tracking, keine Werbung und keine Datenübertragung an Dritte. Die App funktioniert zu 100&nbsp;% offline.</div></details>
+        <details name="fragen"><summary class="faq-question">Kann ich eigene Notenschlüssel erstellen?</summary><div class="faq-answer-inner">Ja, mit individuellen Prozentgrenzen und drei Rundungsmodi. Legen Sie für jede Note die Mindestprozentzahl fest und passen Sie den Schlüssel genau an Ihre Schule und Ihre Anforderungen an — egal ob Gymnasium, Realschule, Hauptschule oder Berufsschule.</div></details>
+        <details name="fragen"><summary class="faq-question">Funktioniert die App auf dem iPad?</summary><div class="faq-answer-inner">Ja, Der Notenrechner ist eine Universal-App: ein Download im App Store, optimiert für iPhone und iPad. Auf dem iPad läuft die App im Splitscreen-Layout — Klassenliste links, geöffnete Klausur rechts — so sehen Sie mehr auf einen Blick und arbeiten effizienter. Hoch- und Querformat werden beide unterstützt.</div></details>
+        <details name="fragen"><summary class="faq-question">Welche iPad-Modelle werden unterstützt?</summary><div class="faq-answer-inner">Alle iPads ab iPadOS 15 — also iPad (6. Generation und neuer), iPad mini 5, iPad Air 3 sowie alle iPad Pro Modelle. Die App läuft im Hoch- und Querformat in beiden Richtungen und passt sich automatisch an die Bildschirmgröße an.</div></details>
+        <details name="fragen"><summary class="faq-question">Synchronisiert sich die App zwischen iPhone und iPad?</summary><div class="faq-answer-inner">Nein, deine Daten bleiben bewusst lokal — keine Cloud, kein Tracking. Über die Backup-Funktion in der App kannst du deine Daten als Datei exportieren und auf einem anderen Gerät importieren, wenn du zwischen iPhone und iPad wechseln möchtest.</div></details>
+        <details name="fragen"><summary class="faq-question">Gibt es eine extra iPad-Version?</summary><div class="faq-answer-inner">Nein, Der Notenrechner ist eine Universal-App. Sie installieren sie einmal und sie passt sich automatisch an iPhone oder iPad an. Auf dem iPad nutzt sie automatisch das größere Display für ein Splitscreen-Layout mit Master/Detail-Ansicht.</div></details>
       </div>
     </div></section>
 
@@ -727,6 +740,7 @@
       navToggle.setAttribute('aria-expanded', String(open));
       navToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     }
+    function closeMenu() { setMenu(false); }
     navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
     navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); navToggle.focus(); } });
