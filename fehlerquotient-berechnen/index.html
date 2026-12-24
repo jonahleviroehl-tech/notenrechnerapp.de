@@ -108,7 +108,7 @@
     function closeMenu() { navToggle.classList.remove('active'); navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
 
   </script>
-  <script src="/assets/calculations.js"></script>
+  <script src="/assets/calculations.js?v=20261224"></script>
 
 <script>(()=>{function update(){const e=document.getElementById('errorCount').value,w=document.getElementById('wordCount').value;const result=NotenrechnerMath.errorQuotient(e,w);document.getElementById('errorResult').textContent=result===null?'Bitte eine Fehlerzahl ab 0 und eine positive ganze Wortzahl eingeben.':result.toLocaleString('de-DE',{maximumFractionDigits:4})+' Fehler pro 100 Wörter';document.getElementById('errorFormula').textContent=result===null?'':e+' ÷ '+w+' × 100 = '+result.toLocaleString('de-DE',{maximumFractionDigits:4});}document.getElementById('errorCount').addEventListener('input',update);document.getElementById('wordCount').addEventListener('input',update);update();})();</script>
 <script src="/assets/rechner.js?v=20261224" defer></script>
