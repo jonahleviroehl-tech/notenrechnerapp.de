@@ -27,7 +27,7 @@
       const stufen = typeof PRESETS !== 'undefined' ? [1, 4, 7, 10, 13].map(g => PRESETS[$('gradeType', 'preset').value].find(t => t.grade === g))
         : (typeof ZP10 !== 'undefined' ? ZP10 : IHK_GRADES).slice(0, 5).reverse();
       const anteil = zahl(text($('resultPct'))), genau = Math.min(100, zahl(punkte.value) / zahl(maximum.value) * 100);
-      // Die IHK-Hauptseite rechnet nur mit ganzen Punkten: Weicht die Eingabe vom Ergebnis ab, schweigt der Rotstift
+      // Weicht die Eingabe vom Ergebnis ab, etwa bei einem Maximum unter 1, schweigt der Rotstift
       return { stift: Math.abs(genau - anteil) < .06 ? bruch(punkte, maximum) : '', anteil, grenzen: stufen.map(s => s.minPct),
         note: NOTEN.indexOf(text($('resultDesc')).split('· ').pop()) };
     }],

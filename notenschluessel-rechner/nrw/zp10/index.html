@@ -304,6 +304,7 @@
     </div>
   </footer>
 
+  <script src="/assets/calculations.js?v=20261224"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
@@ -340,7 +341,6 @@ function gradeBg(n) {
   if (n <= 4) return 'var(--grade-4-bg)';
   return 'var(--grade-5-bg)';
 }
-function fmtPts(v) { return v === Math.floor(v) ? v.toString() : v.toFixed(1).replace('.', ','); }
 function fmtPct(n) { return n.toFixed(1).replace('.', ','); }
 
 const maxInput = document.getElementById('maxPts');
@@ -362,7 +362,7 @@ function calculate() {
   if (hasAchieved) {
     const clamped = Math.min(achievedNum, maxPts);
     pct = (clamped / maxPts) * 100;
-    for (const t of ZP10) { if (pct >= t.minPct) { activeNote = t.note; break; } }
+    for (const t of ZP10) { if (NotenrechnerMath.reaches(pct, t.minPct)) { activeNote = t.note; break; } }
   }
 
   let html = '';
@@ -372,7 +372,7 @@ function calculate() {
     const cls = (activeNote === t.note) ? ' class="active-row"' : '';
     html += '<tr' + cls + '>'
       + '<td><div class="grade-cell"><span class="grade-dot" style="background:' + color + '"></span><span class="grade-name">' + t.note + '</span><span class="grade-label">' + t.label + '</span></div></td>'
-      + '<td><span class="grade-points">' + (t.minPct === 0 ? '0' : fmtPts(minPts)) + ' Punkte</span> <span class="grade-percent">(' + (t.minPct === 0 ? 'unter 18' : t.minPct) + ' %)</span></td>'
+      + '<td><span class="grade-points">' + (t.minPct === 0 ? '0' : NotenrechnerMath.formatPoints(minPts)) + ' Punkte</span> <span class="grade-percent">(' + (t.minPct === 0 ? 'unter 18' : t.minPct) + ' %)</span></td>'
       + '</tr>';
   }
   tableBody.innerHTML = html;

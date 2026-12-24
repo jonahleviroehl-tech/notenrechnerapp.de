@@ -259,6 +259,7 @@
     </div>
   </footer>
 
+  <script src="/assets/calculations.js?v=20261224"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
@@ -321,13 +322,13 @@ function calculate() {
   let activePctMin = null;
   if (hasAchieved) {
     const pct = (Math.min(achieved, maxPts) / maxPts) * 100;
-    for (const g of IHK_GRADES) { if (pct >= g.minPct) { activePctMin = g.minPct; break; } }
+    for (const g of IHK_GRADES) { if (NotenrechnerMath.reaches(pct, g.minPct)) { activePctMin = g.minPct; break; } }
   }
   let html = '';
   for (const g of IHK_GRADES) {
     const c = gradeColor(parseFloat(g.note));
     const minPts = (g.minPct / 100) * maxPts;
-    const minPtsStr = minPts === Math.floor(minPts) ? String(minPts) : minPts.toFixed(1).replace('.', ',');
+    const minPtsStr = NotenrechnerMath.formatPoints(minPts);
     const cls = (activePctMin === g.minPct) ? ' class="active-row"' : '';
     html += '<tr' + cls + '>'
       + '<td><div class="grade-cell"><span class="grade-dot" style="background:' + c.dot + '"></span><span class="grade-name">' + g.note + '</span></div></td>'
@@ -350,9 +351,9 @@ function calculate() {
   const clamped = Math.min(Math.max(achieved, 0), maxPts);
   const pct = (clamped / maxPts) * 100;
   let decGrade = 60;
-  for (const d of IHK_DETAIL) { if (pct >= d.minPct) { decGrade = d.grade; break; } }
+  for (const d of IHK_DETAIL) { if (NotenrechnerMath.reaches(pct, d.minPct)) { decGrade = d.grade; break; } }
   let label = 'ungenügend';
-  for (const ig of IHK_GRADES) { if (pct >= ig.minPct) { label = ig.label; break; } }
+  for (const ig of IHK_GRADES) { if (NotenrechnerMath.reaches(pct, ig.minPct)) { label = ig.label; break; } }
   const decimal = (decGrade / 10).toFixed(1).replace('.', ',');
   const c = gradeColor(decGrade / 10);
   calcResult.style.background = c.bg;

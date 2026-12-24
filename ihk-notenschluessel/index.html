@@ -264,11 +264,11 @@
             <div class="calc-controls">
               <div class="calc-field">
                 <label class="calc-label" for="achieved">Erreichte Punkte</label>
-                <input type="number" id="achieved" class="calc-input" value="" placeholder="?" min="0" inputmode="numeric">
+                <input type="text" id="achieved" class="calc-input" inputmode="decimal" placeholder="?" autocomplete="off">
               </div>
               <div class="calc-field">
                 <label class="calc-label" for="maxPts">Maximale Punkte</label>
-                <input type="number" id="maxPts" class="calc-input" value="100" min="1" max="999" inputmode="numeric">
+                <input type="text" id="maxPts" class="calc-input" inputmode="decimal" value="100" autocomplete="off">
               </div>
             </div>
             <div class="calc-result leer" id="calcResult" aria-live="polite" style="background: var(--border-light); color: var(--text-muted);">
@@ -459,6 +459,7 @@
     </div>
   </footer>
 
+  <script src="/assets/calculations.js?v=20261224"></script>
   <script>
     // Nav
     const navToggle = document.getElementById('navToggle');
@@ -515,16 +516,16 @@
     const ihkTableBody = document.getElementById('ihkTableBody');
 
     function calculate() {
-      const maxPts = Math.max(1, parseInt(maxPtsInput.value) || 100);
-      const achieved = parseInt(achievedInput.value);
-      tableBadge.textContent = maxPts + ' Punkte';
+      const maxPts = Math.max(1, parseFloat(maxPtsInput.value.replace(',', '.')) || 100);
+      const achieved = parseFloat(achievedInput.value.replace(',', '.'));
+      tableBadge.textContent = String(maxPts).replace('.', ',') + ' Punkte';
 
       // Determine active decimal grade from achieved points
       let activeDecimalGrade = null;
       if (!isNaN(achieved) && achieved >= 0) {
-        const pct = Math.round((Math.min(achieved, maxPts) / maxPts) * 10000) / 100;
+        const pct = (Math.min(achieved, maxPts) / maxPts) * 100;
         for (const d of IHK_DETAIL) {
-          if (pct >= d.minPct) { activeDecimalGrade = d.grade; break; }
+          if (NotenrechnerMath.reaches(pct, d.minPct)) { activeDecimalGrade = d.grade; break; }
         }
       }
 
@@ -533,7 +534,6 @@
       for (const d of IHK_DETAIL) {
         const decNote = (d.grade / 10).toFixed(1).replace('.', ',');
         const minPoints = (d.minPct / 100) * maxPts;
-        const minPtsStr = minPoints === Math.floor(minPoints) ? minPoints.toString() : minPoints.toFixed(1).replace('.', ',');
         const c = gradeColor(d.grade / 10);
         const isActive = activeDecimalGrade === d.grade;
         const isPassing = d.grade === 44; // 4.4 is the passing boundary
@@ -542,7 +542,7 @@
         tableHtml += '<tr style="--f:' + c.dot + ';--fb:' + c.bg + '"' + (cls ? ' class="' + cls.trim() + '"' : '') + '>'
           + '<td><div class="grade-cell"><span class="grade-dot" style="background:' + c.dot + '"></span><span class="grade-name">' + decNote + '</span></div></td>'
           + '<td><span class="grade-pct">' + d.minPct + ' %</span></td>'
-          + '<td><span class="grade-pts">' + minPtsStr + '</span></td>'
+          + '<td><span class="grade-pts">' + NotenrechnerMath.formatPoints(minPoints) + '</span></td>'
           + '</tr>';
       }
       ihkTableBody.innerHTML = tableHtml;
@@ -559,19 +559,19 @@
       }
 
       const clamped = Math.min(Math.max(achieved, 0), maxPts);
-      const pct = Math.round((clamped / maxPts) * 10000) / 100;
+      const pct = (clamped / maxPts) * 100;
 
       // Find precise decimal grade
       let decimalGrade = 60;
       for (const d of IHK_DETAIL) {
-        if (pct >= d.minPct) { decimalGrade = d.grade; break; }
+        if (NotenrechnerMath.reaches(pct, d.minPct)) { decimalGrade = d.grade; break; }
       }
       const displayGrade = (decimalGrade / 10).toFixed(1).replace('.', ',');
 
       // Find main grade label
       let mainLabel = 'ungenügend';
       for (const ig of IHK_GRADES) {
-        if (pct >= ig.minPct) { mainLabel = ig.label; break; }
+        if (NotenrechnerMath.reaches(pct, ig.minPct)) { mainLabel = ig.label; break; }
       }
 
       const c = gradeColor(decimalGrade / 10);

@@ -287,7 +287,7 @@
     .rechner .pdf-download-btn:active { transform: scale(.98); }
     .rechner .pdf-download-btn svg { width: 16px; height: 16px; }
   </style>
-<script src="/assets/calculations.js" data-preset-validation></script>
+<script src="/assets/calculations.js?v=20261224" data-preset-validation></script>
 <script src="/assets/rechner.js?v=20261224" defer></script>
 </head>
 <body>
@@ -702,7 +702,7 @@
         const clamped = Math.min(achievedNum, maxPoints);
         pct = (clamped / maxPoints) * 100;
         for (const t of thresholds) {
-          if (pct >= t.minPct) { activeGrade = t.grade; break; }
+          if (NotenrechnerMath.reaches(pct, t.minPct)) { activeGrade = t.grade; break; }
         }
       }
 
