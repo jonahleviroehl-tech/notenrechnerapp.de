@@ -19,6 +19,7 @@
     });
     grade.textContent = result.value == null ? '—' : format(result.value);
     grade.classList.toggle('avg-empty', result.value == null);
+    document.getElementById('avgResult').classList.toggle('leer', result.value == null);
     meta.textContent = result.error || (result.value == null ? 'Noten eingeben; mindestens ein Gewicht muss größer als 0 sein.' : mode === 'np' ? 'Notenpunkte · rechnerischer Mittelwert' : 'Schulnote · rechnerischer Mittelwert');
     count.textContent = result.value == null ? '' : `Aus ${result.count} Leistungen · Summe der Gewichte: ${format(result.weights)}`;
     document.getElementById('avgResult').style.background = 'var(--primary-50)';
