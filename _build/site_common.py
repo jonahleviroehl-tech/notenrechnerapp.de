@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 APPLE = 'https://apps.apple.com/de/app/der-notenrechner/id1662507346'
 PLAY = 'https://play.google.com/store/apps/details?id=com.notenrechner.App'
-PRICE_TEXT = 'iPhone &amp; iPad: kostenlos laden, eine Klasse frei, Pro optional · Android: kostenlos bei Google Play. Stand: [Release-Tag].'
+PRICE_TEXT = 'iPhone &amp; iPad: kostenlos laden, eine Klasse frei, Pro optional · Android: kostenlos bei Google Play. Stand: 26.12.2026.'
 NP_MAP = dict(zip(range(15, -1, -1), ['1+','1','1-','2+','2','2-','3+','3','3-','4+','4','4-','5+','5','5-','6']))
 
 def replace_element(source, selector, replacement, required=True):
