@@ -234,3 +234,115 @@ test('Zeugnisnote: ein Punkt, mehrere Punkte', () => {
   assert.equal(seite.nodes.zeugnisFormel.textContent.replaceAll('\u00a0', ' '), 'Note 5- = 1 Punkt. 1 × 50 % + 1 × 50 % = 1, gerundet 1 Punkt (5-).');
   assert.equal(seite.rechnerisch(), 'Rechnerisch 1 Punkt');
 });
+
+// Notenspiegel: gegen eine unabhängige Rechnung mit ganzen Zahlen geprüft
+const spiegel = require('../assets/notenspiegel.js');
+const spiegelSeite = fs.readFileSync(path.join(root, 'notenspiegel-berechnen/index.html'), 'utf8');
+const glatt = text => String(text).replaceAll('\u00a0', ' ').replaceAll('&nbsp;', ' ');
+test('Notenspiegel: Durchschnitt und Anteil stimmen mit der exakten Rechnung überein', () => {
+  let zufall = 7, mitte = 0;
+  const wuerfel = n => (zufall = (zufall * 48271) % 2147483647) % n;
+  for (const art of ['noten', 'punkte']) for (let lauf = 0; lauf < 20000; lauf++) {
+    const { werte } = spiegel.ARTEN[art], anzahl = werte.map(() => wuerfel(3) ? wuerfel(9) : 0), liste = werte.flatMap((w, i) => Array(anzahl[i]).fill(w));
+    const e = spiegel.rechnen(anzahl, art);
+    if (!liste.length) { assert.equal(e, null); continue; }
+    const summe = liste.reduce((a, b) => a + b, 0), n = liste.length;
+    assert.deepEqual([e.arbeiten, e.summe], [n, summe]);
+    // Kaufmännisch auf zwei Stellen: der angezeigte Wert liegt höchstens ein halbes Hundertstel daneben, in der Mitte nach oben
+    const h = Math.round(e.schnitt * 100), abstand = 2 * (100 * summe - h * n);
+    assert.ok(abstand < n && abstand >= -n, `${summe} : ${n} = ${e.schnitt}`);
+    if (abstand === -n) mitte++;
+    assert.equal(e.schwach, liste.filter(w => art === 'noten' ? w === 5 || w === 6 : w <= 4).length);
+  }
+  assert.ok(mitte > 100, `nur ${mitte} Mal genau die Mitte`);
+  // Genau zwischen zwei Noten richtet sich die Farbe nach der besseren
+  assert.equal(spiegel.rechnen([0, 1, 1, 0, 0, 0], 'noten').farbe, 2);
+  assert.equal(spiegel.rechnen(spiegel.ARTEN.punkte.werte.map(w => +(w === 9 || w === 10)), 'punkte').farbe, 2);
+});
+test('Notenspiegel: Nur ganze Zahlen von 0 bis 999 gelten als Anzahl', () => {
+  for (const [text, wert] of [['', 0], [' ', 0], ['0', 0], ['7', 7], [' 12 ', 12], ['999', 999], ['3,0', 3]]) assert.equal(spiegel.lesen(text), wert, text);
+  for (const text of ['-1', '2,5', '1000', '1e2', 'drei', '3 4', 'NaN', 'Infinity']) assert.equal(spiegel.lesen(text), null, text);
+});
+/** Die echte Seite mit ihrem Skript, nur ohne Browser. */
+function openSpiegel() {
+  const attribute = text => Object.fromEntries([...text.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map(m => [m[1], m[2] ?? '']));
+  const element = (attr, inhalt = '') => {
+    const hoerer = {}, klassen = new Set((attr.class ?? '').split(' ').filter(Boolean));
+    return { value: attr.value ?? '', textContent: inhalt.replaceAll('&nbsp;', '\u00a0'), innerHTML: inhalt, style: {}, hidden: 'hidden' in attr, attr,
+      get className() { return [...klassen].join(' '); }, set className(k) { klassen.clear(); klassen.add(k); },
+      classList: { add: k => klassen.add(k), remove: k => klassen.delete(k), contains: k => klassen.has(k), toggle: (k, an) => klassen[an ? 'add' : 'delete'](k) },
+      setAttribute: (name, wert) => { attr[name] = wert; }, select() {}, addEventListener: (typ, f) => { hoerer[typ] = f; }, ausloesen: typ => hoerer[typ]() };
+  };
+  const nodes = {};
+  for (const m of spiegelSeite.matchAll(/<(\w+)([^>]*\bid="([^"]+)"[^>]*)>/g)) {
+    const rest = spiegelSeite.slice(m.index + m[0].length);
+    nodes[m[3]] = element(attribute(m[2]), m[3] === 'spiegelBody' || m[3] === 'spiegelStreifen' ? rest.slice(0, rest.indexOf(m[3] === 'spiegelBody' ? '</tbody>' : '</div>')).replace(/>\s+</g, '><').trim() : rest.slice(0, Math.max(0, rest.indexOf('<'))));
+  }
+  for (const id of ['feldNoten', 'feldPunkte']) {
+    const block = spiegelSeite.split(`id="${id}"`)[1].split('\n            </div>')[0];
+    const knoepfe = [...block.matchAll(/<button([^>]*)>(\d+)</g)].map(m => element(attribute(m[1]), m[2])), felder = [...block.matchAll(/<input[^>]*\bid="(\w+)"/g)].map(m => nodes[m[1]]);
+    nodes[id].querySelectorAll = was => was === 'input' ? felder : knoepfe;
+  }
+  const teile = ['spiegelLabel', 'spiegelGrade', 'spiegelDesc', 'spiegelPct', 'spiegelBadge', 'spiegelSpalte'];
+  const bild = () => [...teile.map(id => nodes[id].textContent), nodes.spiegelBody.className, nodes.spiegelBody.innerHTML, nodes.spiegelStreifen.innerHTML];
+  const vorher = bild();
+  let gedruckt = 0;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/notenspiegel.js'), 'utf8'), { window: { NotenrechnerMath: math, print: () => gedruckt++ }, document: { getElementById: id => nodes[id] ?? null } });
+  return { nodes, vorher, bild, gedruckt: () => gedruckt, klick: id => nodes[id].ausloesen('click'),
+    tippen: (gruppe, wert) => nodes[gruppe].querySelectorAll('button').find(b => b.textContent === String(wert)).ausloesen('click'),
+    setzen: (id, wert) => { nodes[id].value = wert; nodes[id].ausloesen('input'); },
+    stand: () => ['spiegelGrade', 'spiegelDesc', 'spiegelPct'].map(id => glatt(nodes[id].textContent)) };
+}
+test('Notenspiegel: Beim Laden steht schon im HTML, was das Skript ausrechnet, auch im Rechenweg', () => {
+  const seite = openSpiegel();
+  assert.deepEqual(seite.bild(), seite.vorher);
+  const [, formel, n, summe, n2, schnitt] = /sind das \((.*?)\) ?: (\d+) = (\d+) : (\d+) = ([\d,]+)/.exec(glatt(spiegelSeite.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' '));
+  const glieder = formel.split('+').map(t => t.split('×').map(Number));
+  assert.deepEqual(glieder.map(g => g[1]), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(glieder.map(g => String(g[0])), [1, 2, 3, 4, 5, 6].map(w => seite.nodes[`n${w}`].value));
+  assert.deepEqual([Number(n), Number(summe), n2, schnitt], [glieder.reduce((a, g) => a + g[0], 0), glieder.reduce((a, g) => a + g[0] * g[1], 0), n, seite.stand()[0]]);
+  // Jede Kachel zählt in ihr eigenes Feld
+  for (const [gruppe, buchstabe] of [['feldNoten', 'n'], ['feldPunkte', 'p']]) {
+    const ids = [...spiegelSeite.split(`id="${gruppe}"`)[1].split('\n            </div>')[0].matchAll(/dazu">(\d+)<\/button><input type="text" id="(\w+)"/g)];
+    assert.deepEqual(ids.map(m => m[2]), ids.map(m => buchstabe + m[1]));
+    assert.deepEqual(ids.map(m => Number(m[1])), spiegel.ARTEN[gruppe === 'feldNoten' ? 'noten' : 'punkte'].werte);
+  }
+});
+test('Notenspiegel: Das Beispiel verschwindet mit der ersten eigenen Eingabe', () => {
+  let seite = openSpiegel();
+  seite.tippen('feldNoten', 2);
+  assert.deepEqual(seite.stand(), ['2,0', '1 Arbeit', 'Keine schlechter als 4']);
+  assert.equal(seite.nodes.spiegelLabel.textContent, 'Klassendurchschnitt');
+  seite.tippen('feldNoten', 2); seite.tippen('feldNoten', 5);
+  assert.deepEqual(seite.stand(), ['3,0', '3 Arbeiten', '1 schlechter als 4 (33,3 %)']);
+  seite = openSpiegel();
+  seite.setzen('n4', '8');
+  assert.deepEqual(seite.stand(), ['4,0', '8 Arbeiten', 'Keine schlechter als 4']);
+  assert.deepEqual([1, 2, 3, 5, 6].map(w => seite.nodes[`n${w}`].value), ['', '', '', '', '']);
+  // Die andere Notenart behält ihr eigenes Beispiel und ihre eigenen Zahlen
+  seite.klick('modeNP');
+  assert.equal(seite.nodes.spiegelLabel.textContent, 'Durchschnitt in Notenpunkten (Beispiel)');
+  assert.deepEqual([seite.nodes.feldNoten.hidden, seite.nodes.feldPunkte.hidden, seite.nodes.spiegelBody.className], [true, false, 'stufen16']);
+  seite.tippen('feldPunkte', 4); seite.tippen('feldPunkte', 5);
+  assert.deepEqual(seite.stand(), ['4,5', '2 Arbeiten', '1 unter 5 Punkten (50 %)']);
+  seite.klick('modeNote');
+  assert.deepEqual(seite.stand(), ['4,0', '8 Arbeiten', 'Keine schlechter als 4']);
+});
+test('Notenspiegel: Leer, falsch und Grenzfälle', () => {
+  const seite = openSpiegel(), leer = () => seite.nodes.spiegelResult.classList.contains('leer');
+  seite.klick('spiegelLeeren');
+  assert.ok(leer() && seite.stand()[0] === '—' && !/NaN|Infinity|undefined/.test(seite.bild().join()));
+  seite.setzen('n3', '2,5');
+  assert.ok(leer());
+  assert.equal(seite.stand()[1], 'Bitte ganze Zahlen von 0 bis 999 eingeben.');
+  assert.equal(seite.nodes.n3.attr['aria-invalid'], 'true');
+  // Ein Tippen auf eine Note mit falschem Feld beginnt wieder bei 1
+  seite.tippen('feldNoten', 3);
+  assert.deepEqual(seite.stand(), ['3,0', '1 Arbeit', 'Keine schlechter als 4']);
+  seite.setzen('n3', '999'); seite.tippen('feldNoten', 3);
+  assert.equal(seite.nodes.n3.value, 999);
+  seite.klick('spiegelLeeren'); seite.setzen('n6', '1');
+  assert.deepEqual(seite.stand(), ['6,0', '1 Arbeit', '1 schlechter als 4 (100 %)']);
+  seite.klick('spiegelDrucken');
+  assert.equal(seite.gedruckt(), 1);
+});

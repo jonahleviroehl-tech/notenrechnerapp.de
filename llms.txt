@@ -13,6 +13,7 @@
 - [IHK-Notenschlüssel](https://notenrechnerapp.de/ihk-notenschluessel/): Punkte → Note 1,0–6,0 für IHK-Zwischen- und Abschlussprüfungen, Fachwirt, AEVO. Bestanden ab 50 %.
 - [Notendurchschnitt-Rechner](https://notenrechnerapp.de/notendurchschnitt/): Notendurchschnitt aus mehreren Klausuren oder Halbjahresnoten — mit Notenpunkten oder Schulnoten.
 - [Zeugnisnote berechnen](https://notenrechnerapp.de/zeugnisnote-berechnen/): Fachnote aus schriftlicher und mündlicher Note mit frei einstellbarer Gewichtung, mit Noten 1–6 oder Notenpunkten.
+- [Notenspiegel berechnen](https://notenrechnerapp.de/notenspiegel-berechnen/): Anzahl je Note antippen oder eintragen, Klassendurchschnitt, Verteilung und Anteil schlechter als 4 sofort sehen, mit Noten 1–6 oder Notenpunkten.
 - [Punkte in Noten umrechnen](https://notenrechnerapp.de/punkte-in-noten/): Erreichte Punkte und Maximalpunktzahl eingeben, Note sofort ablesen — linearer 50/45/40-%-Schlüssel, mit Mindestpunktzahl je Note (auch rückwärts).
 
 ## Vergleich & Alternativen
