@@ -11,7 +11,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Prüfungen:
 
 ```sh
-node --test _build/calculations.test.cjs
+node --test _build/calculations.test.cjs _build/store-ziel.test.cjs
 python3 _build/verify_site.py
 ```
 
@@ -20,6 +20,8 @@ Für die Python-Prüfung wird `beautifulsoup4` benötigt. Die virtuelle Umgebung
 `site_common.py` hält die gemeinsamen Plattformpreise, Store-Kampagnen, Navigationslinks und die anfänglichen Rechner-Tabellen konsistent. Die älteren `gen_*.py`-Skripte wenden diese Regeln beim Schreiben an. Ihre Inhalte stammen aus älteren Vorlagen: Generatoren nicht pauschal über die redaktionell ergänzten Seiten laufen lassen. Neue Seiten einzeln erzeugen und den Diff prüfen.
 
 Die gemeinsamen Store-Links enthalten nur drei feste Seitengruppen, keine Nutzerkennung oder Formulareingabe. Apple-Provider-Token und Kampagnen-URLs wurden am 20.10.2026 in App Store Connect erzeugt. Android verwendet einen kodierten UTM-Referrer. Kampagnenwerte sind erst nach ausreichend Store-Daten sichtbar; Installationsklicks in Google Play sind von abgeschlossenen Akquisitionen zu unterscheiden.
+
+„App laden“ und der App-Hinweis unter den Rechnern zeigen im HTML auf `/#app-download`. `assets/store-ziel.js` tauscht das Ziel beim Antippen: iPhone und iPad in den App Store, Android zu Google Play. Das Ziel samt Kampagne liest es aus den Store-Abzeichen derselben Seite, jede Unterseite braucht also beide. Am Computer und ohne Skript bleibt der Link, wie er ist.
 
 Preisstand Deutschland ab Version 3.2: iOS/iPadOS kostenlos mit einer Klasse, Pro für beliebig viele Klassen als In-App-Kauf, Android kostenlos. Die Website nennt keine Preise für Pro. Vor Preisänderungen sichtbare Aussagen, strukturierte Daten und `llms.txt` zusammen aktualisieren.
 
@@ -33,12 +35,13 @@ Preisstand Deutschland ab Version 3.2: iOS/iPadOS kostenlos mit einer Klasse, Pr
 
 ## Rechner-Seiten: Ergebnis auf dem Blatt
 
-Alle 38 Seiten mit Eingabefeldern tragen `<html class="rechner">`. Ihr Aussehen steht gesammelt in `assets/site-enhancements.css` (Abschnitt „Rechner-Seiten“). Nur was eine einzige Seite braucht, steht in deren `<style>`, damit die übrigen es nicht mitladen.
+Alle 39 Seiten mit Eingabefeldern tragen `<html class="rechner">`. Ihr Aussehen steht gesammelt in `assets/site-enhancements.css` (Abschnitt „Rechner-Seiten“). Nur was eine einzige Seite braucht, steht in deren `<style>`, damit die übrigen es nicht mitladen.
 
 - Gerechnet wird weiterhin im Skript der jeweiligen Seite. Ob eine Notengrenze erreicht ist, entscheidet dort immer `NotenrechnerMath.reaches` aus `assets/calculations.js`: Ein direktes `>=` stuft Kommapunkte genau auf der Grenze manchmal zu niedrig ein. Der Test führt die Skripte aller Seiten aus und prüft jede Grenze.
 - `assets/rechner.js` liest nur Felder und Ergebnis ab und zeichnet Rotstift, Notenskala und Zeilenmarke. Fehlt das Skript, bleiben Ergebnis und Tabelle vollständig: Die Klasse `leer` am Ergebnisblatt schaltet die Rechnung der Seite selbst.
+- `zeugnisnote-berechnen/` rechnet in `assets/zeugnis.js` nach den Regeln der App (`src/utils/zeugnisCalculator.ts`): in Notenpunkten, und genau in der Mitte zählt die bessere Note. Ändert sich die Regel in der App, beides zusammen anpassen. Einziger Unterschied: 66,67 % zählt hier als genau zwei Drittel, die App rechnet mit 66,67 %.
 - Am Handy zeigt die Seite Überschrift, Ergebnis und Felder vor dem Einleitungstext. Das regelt nur die Gestaltung; die Reihenfolge im HTML ist unverändert.
-- Nach Änderungen an `site-enhancements.css`, `rechner.js` oder `calculations.js` deren `?v=` in allen Seiten und in `site_common.py` erhöhen.
+- Nach Änderungen an `site-enhancements.css`, `rechner.js` oder `calculations.js` deren `?v=` in allen Seiten und in `site_common.py` erhöhen. Betrifft eine Änderung nur eine einzige Seite, genügt es dort.
 - Die `gen_*.py`-Skripte erzeugen noch das alte Gerüst. Neue Rechner-Seiten besser aus einer vorhandenen ableiten.
 
 Kopf, Download-Bereich und Fuß aller Seiten stehen in `assets/site-enhancements.css`, das passende Markup setzt `apply_frame` in `site_common.py`.

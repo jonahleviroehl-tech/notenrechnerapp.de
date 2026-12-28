@@ -149,7 +149,7 @@ def normalize_html(source, path):
                     node.pop('aggregateRating', None)
                 if node.get('@type') == 'Person' and node.get('name') == 'Jonah Röhl':
                     node['jobTitle'] = 'Entwickler'
-                if 'dateModified' in node: node['dateModified'] = '2026-10-20'
+                if 'dateModified' in node: node['dateModified'] = max(node['dateModified'], '2026-10-20')
                 for value in node.values(): walk(value)
         walk(data)
         return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n  </script>'
@@ -181,6 +181,10 @@ def normalize_html(source, path):
             replacement = original[:insert_at] + '<p class="store-prices">'+PRICE_TEXT+'</p>\n' + original[insert_at:]
             source = interim.replace(placeholder, replacement, 1)
             soup = BeautifulSoup(source, 'html.parser')
+
+    # Phones and tablets go straight to their store; the link in the HTML stays the fallback.
+    if 'href="/#app-download"' in source and '/assets/store-ziel.js' not in source:
+        source = source.replace('</head>', '<script src="/assets/store-ziel.js?v=20261228" defer></script>\n</head>')
 
     apple, play = store_links(campaign_for(path))
     # Only anchor hrefs are decorated: schema URLs and canonical URLs stay clean.

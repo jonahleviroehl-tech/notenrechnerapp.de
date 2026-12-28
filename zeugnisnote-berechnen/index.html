@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de" class="rechner">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <title>Zeugnisnote berechnen: schriftlich und mündlich | Der Notenrechner</title>
+  <meta name="description" content="Zeugnisnote aus schriftlicher und mündlicher Note berechnen. Gewichtung frei einstellen, mit Noten von 1 bis 6 oder Notenpunkten, Rechenweg direkt sehen.">
+  <meta property="og:title" content="Zeugnisnote berechnen: schriftlich und mündlich | Der Notenrechner">
+  <meta property="og:description" content="Zeugnisnote aus schriftlicher und mündlicher Note berechnen. Gewichtung frei einstellen, mit Noten von 1 bis 6 oder Notenpunkten, Rechenweg direkt sehen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://notenrechnerapp.de/zeugnisnote-berechnen/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Der Notenrechner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zeugnisnote berechnen: schriftlich und mündlich | Der Notenrechner">
+  <meta name="twitter:description" content="Zeugnisnote aus schriftlicher und mündlicher Note berechnen. Gewichtung frei einstellen, mit Noten von 1 bis 6 oder Notenpunkten, Rechenweg direkt sehen.">
+  <meta name="theme-color" content="#2F60C0">
+  <meta name="apple-itunes-app" content="app-id=1662507346">
+  <link rel="canonical" href="https://notenrechnerapp.de/zeugnisnote-berechnen/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://notenrechnerapp.de/#organization",
+      "name": "Der Notenrechner",
+      "url": "https://notenrechnerapp.de/",
+      "logo": "https://notenrechnerapp.de/assets/logo.png",
+      "founder": {
+        "@id": "https://notenrechnerapp.de/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://notenrechnerapp.de/#author",
+      "name": "Jonah Röhl",
+      "jobTitle": "Entwickler",
+      "description": "Entwickler von Der Notenrechner.",
+      "url": "https://notenrechnerapp.de/#author",
+      "worksFor": {
+        "@id": "https://notenrechnerapp.de/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Zeugnisnoten-Rechner",
+      "description": "Zeugnisnote aus schriftlicher und mündlicher Note berechnen. Gewichtung frei einstellen, mit Noten von 1 bis 6 oder Notenpunkten, Rechenweg direkt sehen.",
+      "url": "https://notenrechnerapp.de/zeugnisnote-berechnen/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "datePublished": "2026-12-28",
+      "inLanguage": "de-DE",
+      "author": {
+        "@id": "https://notenrechnerapp.de/#author"
+      },
+      "publisher": {
+        "@id": "https://notenrechnerapp.de/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://notenrechnerapp.de/#app",
+      "name": "Der Notenrechner",
+      "applicationCategory": "EducationApplication",
+      "operatingSystem": "iOS, iPadOS, Android",
+      "downloadUrl": "https://apps.apple.com/de/app/der-notenrechner/id1662507346",
+      "installUrl": [
+        "https://apps.apple.com/de/app/der-notenrechner/id1662507346",
+        "https://play.google.com/store/apps/details?id=com.notenrechner.App"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "iPhone und iPad",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://apps.apple.com/de/app/der-notenrechner/id1662507346"
+        },
+        {
+          "@type": "Offer",
+          "name": "Android",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://play.google.com/store/apps/details?id=com.notenrechner.App"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Der Notenrechner",
+          "item": "https://notenrechnerapp.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zeugnisnote berechnen",
+          "item": "https://notenrechnerapp.de/zeugnisnote-berechnen/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie wird eine Zeugnisnote berechnet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Schriftliche und mündliche Note werden jeweils mit ihrem Gewicht malgenommen und dann zusammengezählt. Beispiel mit 60 % schriftlich und 40 % mündlich: Schriftlich 3 und mündlich 2 ergeben 3 × 0,6 + 2 × 0,4 = 2,6. Gerundet ist das eine 3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Gewichtung gilt für schriftlich und mündlich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das hängt von Bundesland, Schulform und Fach ab. Maßgeblich sind die Vorgaben Ihres Landes und die Beschlüsse Ihrer Schule oder Fachkonferenz. Die Einstellung 50 : 50 ist hier nur ein Startwert und keine Empfehlung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie wird gerundet, wenn das Ergebnis genau in der Mitte liegt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dann zählt hier die bessere Note, genau wie in unserer App. Schriftlich 2 und mündlich 3 ergeben bei 50 : 50 rechnerisch 2,5 und damit eine 2. Ob das im Einzelfall passt, entscheiden Sie."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Zeugnisnoten-Rechner",
+      "url": "https://notenrechnerapp.de/zeugnisnote-berechnen/",
+      "inLanguage": "de-DE",
+      "learningResourceType": "Berechnungswerkzeug",
+      "educationalUse": [
+        "Notenberechnung",
+        "Zeugnisnoten"
+      ],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "teacher",
+        "name": "Lehrkräfte"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Zeugnisnote aus schriftlicher und mündlicher Note"
+      },
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://notenrechnerapp.de/#author"
+      },
+      "publisher": {
+        "@id": "https://notenrechnerapp.de/#organization"
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    /* Notenart, Schnellwahl und die Tabelle für ganze Noten. Alles Übrige steht in site-enhancements.css. */
+    .rechner .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 18px; padding: 3px; border-radius: 10px; background: #E9E6E0; }
+    .rechner .mode-btn { min-height: 44px; padding: 0 8px; border-radius: 8px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--text-secondary); transition: background .18s, color .18s; }
+    .rechner .mode-btn.active { background: #fff; color: var(--text); box-shadow: 0 0 0 .5px rgba(40, 34, 24, .16), 0 1px 2px rgba(40, 34, 24, .1); }
+    .rechner .calc-input[aria-invalid="true"] { border-color: var(--grade-5); box-shadow: inset 0 -2px 0 var(--grade-5); }
+    .rechner .example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; color: var(--text-secondary); }
+    .rechner .example-actions span { flex: 1 0 100%; }
+    .rechner .example-actions button { min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--primary); transition: border-color .18s, background .18s; }
+    .rechner .example-actions button:hover { border-color: #C9C5BE; background: #fff; }
+    .rechner .calc-card .average-explanation { padding-top: 14px; border-top: 1px solid var(--border); font-size: 16px; color: var(--text-secondary); }
+    .rechner .kreuztabelle table { table-layout: fixed; }
+    .rechner .kreuztabelle :is(th, td) { height: 48px; padding: 0 !important; text-align: center !important; border-bottom: 1px solid var(--border-light); }
+    .rechner .kreuztabelle thead th { height: 34px; border-bottom: 0; }
+    .rechner .kreuztabelle thead tr:last-child th { font-size: 16px; font-weight: 650; color: var(--text); border-bottom: 1px solid var(--border); }
+    .rechner .kreuztabelle thead td { width: 34%; border-bottom: 1px solid var(--border); }
+    .rechner .kreuztabelle .grade-table-badge { white-space: nowrap; }
+    .rechner .kreuztabelle tbody th { padding-left: 20px !important; font-size: 16px; font-weight: 500; text-align: left !important; color: var(--text-secondary); white-space: nowrap; }
+    .rechner .kreuztabelle tbody th b { font-weight: 650; color: var(--text); }
+    .rechner .kreuztabelle tbody td { font-size: 19px; font-weight: 700; color: var(--f); background: var(--fb); box-shadow: inset 1px 0 0 #fff; }
+    .rechner .kreuztabelle td.hier { box-shadow: inset 0 0 0 2px var(--f); border-radius: 4px; }
+    .rechner .n1 { --f: var(--grade-1); --fb: var(--grade-1-bg); }
+    .rechner .n2 { --f: var(--grade-2); --fb: var(--grade-2-bg); }
+    .rechner .n3 { --f: var(--grade-3); --fb: var(--grade-3-bg); }
+    .rechner .n4 { --f: var(--grade-4); --fb: var(--grade-4-bg); }
+    .rechner :is(.n5, .n6) { --f: var(--grade-5); --fb: var(--grade-5-bg); }
+    @media (max-width: 350px) { .rechner .kreuztabelle tbody th { padding-left: 14px !important; font-size: 14px; } }
+    @media (forced-colors: active) {
+      .rechner .mode-toggle { border: 1px solid; }
+      .rechner .mode-btn.active { outline: 2px solid Highlight; outline-offset: -2px; }
+      .rechner .kreuztabelle td.hier { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+    @media print {
+      .rechner .kreuztabelle tbody th { padding-left: 16px !important; }
+      .rechner .kreuztabelle :is(th, td) { height: 26px !important; }
+    }
+  </style>
+<script src="/assets/store-ziel.js?v=20261228" defer></script>
+</head>
+<body>
+  <nav class="nav" role="navigation" aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand"><span class="nav-brand-icon"><img src="/assets/logo-96.webp" alt="" width="32" height="32"></span>Der Notenrechner</a>
+      <a class="nav-app-mobile" href="/#app-download" aria-label="App laden für iPhone, iPad und Android">App laden</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" onclick="closeMenu()">Startseite</a></li>
+        <li><a href="/notenschluessel-rechner/" onclick="closeMenu()">Notenschlüssel-Rechner</a></li>
+        <li><a href="/notenpunkte-tabelle/" onclick="closeMenu()">Notenpunkte-Tabelle</a></li>
+        <li><a href="/ihk-notenschluessel/" onclick="closeMenu()">IHK-Rechner</a></li>
+        <li><a href="/#app-download" class="nav-cta" onclick="closeMenu()" aria-label="App laden für iPhone, iPad und Android">App laden</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Brotkrumen">
+          <a href="/">Start</a>
+          <span aria-current="page">Zeugnisnote</span>
+        </nav>
+        <div class="tool-hero-header">
+          <h1>Zeugnisnote <span>berechnen</span></h1>
+          <p class="tool-hero-sub lead-answer">Tragen Sie die schriftliche und die mündliche Note eines Fachs ein und stellen Sie die Gewichtung ein, die an Ihrer Schule gilt. Die Zeugnisnote und der Rechenweg erscheinen sofort, mit Noten von 1 bis 6 oder mit Notenpunkten.</p>
+        </div>
+
+        <div class="calc">
+          <div class="calc-card">
+            <div class="mode-toggle-wrap">
+              <div class="mode-toggle" role="group" aria-label="Notenart">
+                <button type="button" class="mode-btn active" id="modeNote" aria-pressed="true">Noten 1–6</button>
+                <button type="button" class="mode-btn" id="modeNP" aria-pressed="false">Notenpunkte</button>
+              </div>
+            </div>
+            <div class="calc-controls">
+              <div class="calc-field">
+                <label for="schriftlich">Schriftliche Note</label>
+                <input type="text" id="schriftlich" class="calc-input" inputmode="decimal" value="2,4" placeholder="?" autocomplete="off">
+              </div>
+              <div class="calc-field">
+                <label for="muendlich">Mündliche Note</label>
+                <input type="text" id="muendlich" class="calc-input" inputmode="decimal" value="2" placeholder="?" autocomplete="off">
+              </div>
+              <div class="calc-field">
+                <label for="gewichtS">Schriftlich zählt in %</label>
+                <input type="text" id="gewichtS" class="calc-input" inputmode="decimal" value="50" autocomplete="off">
+              </div>
+              <div class="calc-field">
+                <label for="gewichtM">Mündlich zählt in %</label>
+                <input type="text" id="gewichtM" class="calc-input" inputmode="decimal" value="50" autocomplete="off">
+              </div>
+            </div>
+            <div class="example-actions" role="group" aria-label="Gewichtung schriftlich zu mündlich">
+              <span>Schriftlich : mündlich</span>
+              <button type="button" data-gewicht="50">50 : 50</button>
+              <button type="button" data-gewicht="60">60 : 40</button>
+              <button type="button" data-gewicht="40">40 : 60</button>
+              <button type="button" data-gewicht="66,67">2 : 1</button>
+            </div>
+            <p class="average-explanation" id="zeugnisFormel">Note 2,4 = 9,8&nbsp;Punkte, Note 2 = 11&nbsp;Punkte. 9,8 × 50&nbsp;% + 11 × 50&nbsp;% = 10,4, gerundet 10&nbsp;Punkte (2-).</p>
+            <noscript><p class="average-explanation">Zum Rechnen mit eigenen Noten benötigen Sie JavaScript. Die Formel steht weiter unten.</p></noscript>
+            <div class="calc-result" id="zeugnisResult" aria-live="polite" data-punkte="10.4">
+              <div class="calc-result-label" id="zeugnisLabel">Zeugnisnote</div>
+              <div class="calc-result-grade" id="zeugnisGrade" style="color: var(--grade-2)">2</div>
+              <div class="calc-result-desc" id="zeugnisDesc">2- · gut</div>
+              <div class="calc-result-pct" id="zeugnisPct">Rechnerisch 2,2</div>
+              <div class="skala" aria-hidden="true"><i style="--f:var(--grade-5);flex-grow:3.3"></i><i style="--f:var(--grade-5);flex-grow:20"></i><i style="--f:var(--grade-4);flex-grow:20"></i><i style="--f:var(--grade-3);flex-grow:20"></i><i class="an" style="--f:var(--grade-2);flex-grow:20"></i><i style="--f:var(--grade-1);flex-grow:16.7"></i><b style="left:69.3%"></b></div>
+            </div>
+          </div>
+          <aside class="app-bridge"><strong>Sie schreiben Zeugnisnoten für mehrere Klassen?</strong><p>In der App stellen Sie die Gewichtung je Klasse ein. Aus Klausuren und mündlichen Noten entsteht dann die Zeugnisnote für alle Schülerinnen und Schüler, auf Wunsch als PDF. Auf iPhone und iPad ist eine Klasse kostenlos, mit Pro verwalten Sie beliebig viele. Auf Android ist die App kostenlos.</p><p><a href="/#klassenablauf">Klassenverwaltung ansehen</a> · <a href="/#app-download">App für iPhone, iPad und Android</a> · <a href="/notenverwaltungs-apps-vergleich/">Apps für Lehrkräfte vergleichen</a></p></aside><p class="average-explanation">50&nbsp;:&nbsp;50 ist nur ein Startwert. Maßgeblich sind die Vorgaben Ihres Landes und Ihrer Schule. Eine Zeugnisnote kann zusätzlich eine pädagogische Entscheidung erfordern.</p>
+
+          <div class="tabelle kreuztabelle">
+            <div class="grade-table-header"><span class="grade-table-title">Tabelle für ganze Noten</span> <span class="grade-table-badge" id="kreuzBadge">50 : 50</span></div>
+            <table aria-label="Zeugnisnote bei ganzen Noten, schriftlich und mündlich kombiniert">
+              <thead>
+                <tr><td rowspan="2"></td><th colspan="6" scope="colgroup">mündlich</th></tr>
+                <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr>
+              </thead>
+              <tbody id="kreuz">
+                <tr><th scope="row">schriftlich <b>1</b></th><td class="n1">1</td><td class="n1">1</td><td class="n2">2</td><td class="n2">2</td><td class="n3">3</td><td class="n3">3</td></tr>
+                <tr><th scope="row">schriftlich <b>2</b></th><td class="n1">1</td><td class="n2">2</td><td class="n2">2</td><td class="n3">3</td><td class="n3">3</td><td class="n4">4</td></tr>
+                <tr><th scope="row">schriftlich <b>3</b></th><td class="n2">2</td><td class="n2">2</td><td class="n3">3</td><td class="n3">3</td><td class="n4">4</td><td class="n4">4</td></tr>
+                <tr><th scope="row">schriftlich <b>4</b></th><td class="n2">2</td><td class="n3">3</td><td class="n3">3</td><td class="n4">4</td><td class="n4">4</td><td class="n5">5</td></tr>
+                <tr><th scope="row">schriftlich <b>5</b></th><td class="n3">3</td><td class="n3">3</td><td class="n4">4</td><td class="n4">4</td><td class="n5">5</td><td class="n5">5</td></tr>
+                <tr><th scope="row">schriftlich <b>6</b></th><td class="n3">3</td><td class="n4">4</td><td class="n4">4</td><td class="n5">5</td><td class="n5">5</td><td class="n6">6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <article class="content-prose">
+          <h2>Wie wird eine Zeugnisnote berechnet?</h2>
+          <p>Schriftliche und mündliche Note werden jeweils mit ihrem Gewicht malgenommen und dann zusammengezählt. Beispiel mit 60&nbsp;% schriftlich und 40&nbsp;% mündlich: Schriftlich 3 und mündlich 2 ergeben <strong>3&nbsp;×&nbsp;0,6&nbsp;+&nbsp;2&nbsp;×&nbsp;0,4&nbsp;=&nbsp;2,6</strong>. Gerundet ist das eine 3.</p>
+
+          <h3>Mehrere Klassenarbeiten oder Klausuren</h3>
+          <p>Bilden Sie zuerst den Schnitt der schriftlichen Noten, zum Beispiel mit dem <a href="/notendurchschnitt/">Notendurchschnitt-Rechner</a>, und tragen Sie ihn hier als Kommazahl ein. Für mehrere mündliche Noten geht das genauso. Zwischendurch runden sollten Sie nicht, sonst verschiebt sich das Ergebnis.</p>
+
+          <h3>Welche Gewichtung gilt für schriftlich und mündlich?</h3>
+          <p>Das hängt von Bundesland, Schulform und Fach ab. Maßgeblich sind die Vorgaben Ihres Landes und die Beschlüsse Ihrer Schule oder Fachkonferenz. Die Einstellung 50&nbsp;:&nbsp;50 ist hier nur ein Startwert und keine Empfehlung.</p>
+
+          <h3>Wie wird gerundet, wenn das Ergebnis genau in der Mitte liegt?</h3>
+          <p>Dann zählt hier die bessere Note, genau wie in unserer App. Schriftlich 2 und mündlich 3 ergeben bei 50&nbsp;:&nbsp;50 rechnerisch 2,5 und damit eine 2. Ob das im Einzelfall passt, entscheiden Sie.</p>
+
+          <h3>Warum der Rechner Notenpunkte benutzt</h3>
+          <p>In Notenpunkten hat eine 1 den Wert 14, eine 2 den Wert 11, eine 3 den Wert 8, eine 4 den Wert 5, eine 5 den Wert 2 und eine 6 den Wert 0. So lassen sich auch Tendenzen wie 2+ und 2- verrechnen. Fehlen Plus und Minus auf der Handytastatur, stellen Sie auf Notenpunkte um: 2+ sind 12 Punkte, 2- sind 10. Die ganze Zuordnung steht in der <a href="/notenpunkte-tabelle/">Notenpunkte-Tabelle</a>.</p>
+          <p>Von der 5 zur 6 sind es nur zwei Punkte, zwischen den übrigen Noten jeweils drei. Ist eine 6 oder ein Schnitt zwischen 5 und 6 dabei, fällt das Ergebnis deshalb manchmal etwas besser aus, als wenn Sie direkt mit den Noten rechnen. Beispiel: 70&nbsp;% schriftlich 4 und 30&nbsp;% mündlich 6 ergeben 3,5 Punkte, gerundet 4 Punkte und damit eine 4-. Mit den Noten gerechnet wären es 4,6.</p>
+
+          <h2>Zeugnisnote in der Oberstufe</h2>
+          <p>In der gymnasialen Oberstufe wird mit 0 bis 15 Notenpunkten bewertet. Schalten Sie oben auf Notenpunkte um. Beispiel: 11 Punkte schriftlich und 8 Punkte mündlich ergeben bei 50&nbsp;:&nbsp;50 rechnerisch 9,5 und damit 10 Notenpunkte, also eine 2-.</p>
+
+          <h2>Zeugnisnote oder Zeugnisdurchschnitt?</h2>
+          <p>Diese Seite berechnet die Note für ein einzelnes Fach. Wenn Sie den Schnitt über alle Fächer eines Zeugnisses suchen, nehmen Sie den <a href="/notendurchschnitt/#zeugnisdurchschnitt">Notendurchschnitt-Rechner</a>.</p>
+
+          <div class="internal-links">
+            <a href="/notendurchschnitt/" class="internal-link">Notendurchschnitt</a>
+            <a href="/notenpunkte-tabelle/" class="internal-link">Notenpunkte-Tabelle</a>
+            <a href="/notenschluessel-rechner/" class="internal-link">Notenschlüssel-Rechner</a>
+            <a href="/punkte-in-noten/" class="internal-link">Punkte in Noten</a>
+            <a href="/lexikon/tendenznoten/" class="internal-link">Lexikon: Tendenznoten</a>
+            <a href="/lexikon/notenpunkte/" class="internal-link">Lexikon: Notenpunkte</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="cta-banner-content">
+        <h2>Zeugnisnoten für alle Ihre Klassen.</h2>
+        <p class="cta-banner-sub">Klausuren und mündliche Noten je Klasse erfassen, gewichten und als Zeugnisnoten ausgeben. Lokal auf Ihrem Gerät, ohne Konto und ohne Cloud.</p>
+        <div class="cta-badges" style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;">
+          <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=general_calculators&amp;mt=8" target="_blank" rel="noopener" class="app-store-badge">
+          <span class="app-store-badge-icon"><svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span>
+          <span class="app-store-badge-text"><span class="app-store-badge-small">Laden im</span><span class="app-store-badge-large">App Store</span></span>
+        </a>
+          <a href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dgeneral_calculators" target="_blank" rel="noopener" class="app-store-badge" aria-label="Bei Google Play laden"><span class="app-store-badge-icon"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.3 60.1 60.1L104.6 499z"/></svg></span><span class="app-store-badge-text"><span class="app-store-badge-small">Jetzt bei</span><span class="app-store-badge-large">Google Play</span></span></a>
+        </div>
+      <p class="store-prices">iPhone &amp; iPad: kostenlos laden, eine Klasse frei, Pro optional · Android: kostenlos bei Google Play. Stand: 26.12.2026.</p>
+</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Seitenübersicht">
+        <a href="/punkte-in-noten/">Punkte in Noten</a>
+        <a href="/fehlerquotient-berechnen/">Fehlerquotient</a>
+        <a href="/android/">Android-App</a>
+        <a href="/notenschluessel-rechner/">Notenschlüssel-Rechner</a>
+        <a href="/notenpunkte-tabelle/">Notenpunkte-Tabelle</a>
+        <a href="/ihk-notenschluessel/">IHK-Notenschlüssel</a>
+        <a href="/notendurchschnitt/">Notendurchschnitt</a>
+        <a href="/lexikon/">Lexikon</a>
+        <a href="/blog/">Blog</a>
+        <a href="/notenverwaltungs-apps-vergleich/">App-Vergleich</a>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="/#datenschutz">Datenschutz</a></li>
+        <li><a href="/#impressum">Impressum</a></li>
+        <li><a href="https://instagram.com/notenrechnerapp" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <div class="footer-tagline">Entwickelt für Lehrkräfte</div>
+      <div class="footer-copy">&copy; 2026 Der Notenrechner. Alle Rechte vorbehalten.</div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const open = !navLinks.classList.contains('open');
+      navToggle.classList.toggle('active', open);
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    function closeMenu() { navToggle.classList.remove('active'); navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
+
+  </script>
+  <script src="/assets/calculations.js?v=20261224"></script>
+  <script src="/assets/zeugnis.js?v=20261228"></script>
+<script src="/assets/rechner.js?v=20261228" defer></script>
+</body>
+</html>

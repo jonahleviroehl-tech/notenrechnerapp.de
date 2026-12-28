@@ -42,7 +42,9 @@
       const note = grenzen.filter(g => anteil >= g).length;
       $('avgGrade').style.color = `var(--grade-${Math.min(5, 6 - note)})`;
       return { stift: '', anteil, grenzen, note };
-    }]
+    }],
+    ['zeugnisResult', 'zeugnisGrade', () => ({ stift: '', anteil: $('zeugnisResult').dataset.punkte / .15, grenzen: PUNKTE,
+      note: NOTEN.indexOf(text($('zeugnisDesc')).split('· ').pop()) })]
   ];
   const [blattId, noteId, lesen] = seiten.find(([id]) => $(id)) || [];
   const blatt = $(blattId), note = $(noteId);

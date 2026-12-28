@@ -73,6 +73,8 @@ for url in urls:
         if parsed.netloc == 'play.google.com' and params.get('id') == ['com.notenrechner.App']:
             ref=parse_qs(params.get('referrer',[''])[0])
             check(ref.get('utm_source') == ['notenrechnerapp.de'] and ref.get('utm_campaign',[None])[0] in GROUPS,f'{relative}: incorrect Play campaign')
+    if soup.select_one('a[href="/#app-download"]'):
+        check(soup.select_one('script[src^="/assets/store-ziel.js"]') is not None, f'{relative}: store-ziel.js missing')
     if soup.select_one('#tableBody') and 'const PRESETS' in source:
         check(len(soup.select('#tableBody tr')) == 16, f'{relative}: no initial preset table')
     if url.endswith('/notenpunkte-tabelle/'):
