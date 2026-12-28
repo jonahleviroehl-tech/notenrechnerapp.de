@@ -182,6 +182,10 @@ def normalize_html(source, path):
             source = interim.replace(placeholder, replacement, 1)
             soup = BeautifulSoup(source, 'html.parser')
 
+    # Phones and tablets go straight to their store; the link in the HTML stays the fallback.
+    if 'href="/#app-download"' in source and '/assets/store-ziel.js' not in source:
+        source = source.replace('</head>', '<script src="/assets/store-ziel.js?v=20261228" defer></script>\n</head>')
+
     apple, play = store_links(campaign_for(path))
     # Only anchor hrefs are decorated: schema URLs and canonical URLs stay clean.
     def store_anchor(match):
