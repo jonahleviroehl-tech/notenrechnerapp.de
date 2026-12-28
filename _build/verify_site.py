@@ -76,7 +76,8 @@ for url in urls:
     if soup.select_one('a[href="/#app-download"]'):
         check(soup.select_one('script[src^="/assets/store-ziel.js"]') is not None, f'{relative}: store-ziel.js missing')
     if soup.select_one('#tableBody') and 'const PRESETS' in source:
-        check(len(soup.select('#tableBody tr')) == 16, f'{relative}: no initial preset table')
+        rows = 6 if 'stufen6' in soup.select_one('#tableBody').get('class', []) else 16
+        check(len(soup.select('#tableBody tr')) == rows, f'{relative}: no initial preset table')
     if url.endswith('/notenpunkte-tabelle/'):
         check(len(soup.select('#mainTable tr')) == 16, 'Missing static 15–0 table')
 

@@ -52,7 +52,7 @@ function openPage(file) {
   const node = id => ids.has(id) ? nodes[id] ??= { value: '', textContent: '', innerHTML: '', style: {}, classList: { add() {}, remove() {}, toggle() {} }, addEventListener() {}, setAttribute() {} } : null;
   const context = vm.createContext({ document: { getElementById: node }, NotenrechnerMath: math });
   const maximum = node('maxPts') || node('maxPoints'), points = node('achieved') || node('achievedPts'), preset = node('preset') || node('gradeType');
-  if (preset) preset.value = '50';
+  if (preset) preset.value = html.match(/<option value="([^"]+)" selected/)?.[1] ?? '50';
   vm.runInContext([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function calculate')), context);
   const limits = vm.runInContext(`typeof PRESETS !== 'undefined' ? PRESETS : typeof ZP10 !== 'undefined' ? { '': ZP10 } : { '': IHK_DETAIL }`, context);
   return { limits, nodes, grade(max, value, key) {
@@ -63,22 +63,75 @@ function openPage(file) {
   } };
 }
 const german = hundredths => String(hundredths / 100).replace('.', ',');
+const MV = path.join('notenschluessel-rechner', 'mecklenburg-vorpommern', 'index.html');
 test('Alle Rechner-Seiten: Jede Note gilt genau ab ihrer Grenze', () => {
-  assert.equal(pages.length, 35);
+  assert.equal(pages.length, 38);
   for (const file of pages) {
     const page = openPage(file);
     for (const [key, limits] of Object.entries(page.limits)) for (const max of [1000, 1250, 3000, 4000, 4500, 6000, 7250, 10000, 12000]) {
       const names = limits.map(l => page.grade('100', String(l.minPct), key));
+      // Mecklenburg-Vorpommern rundet die Grenzen für Klassenarbeiten auf halbe Punkte auf
+      const step = file === MV && key === 'klassenarbeit' ? 50 : 1;
       assert.equal(new Set(names).size, limits.length, file);
       // Alles in Hundertstelpunkten, damit der Sollwert ganzzahlig und damit exakt ist
-      for (const { minPct } of limits) for (const points of [Math.ceil(minPct * max / 100), Math.ceil(minPct * max / 100) - 1]) {
+      const lowest = ({ minPct }) => Math.ceil(minPct * max / (100 * step)) * step;
+      for (const limit of limits) for (const points of [lowest(limit), lowest(limit) - 1]) {
         if (points < 0) continue;
-        const expected = names[limits.findIndex(l => points * 100 >= l.minPct * max)];
+        const expected = names[limits.findIndex(l => points >= lowest(l))];
         assert.equal(page.grade(german(max), german(points), key), expected, `${file} ${key}: ${german(points)} von ${german(max)}`);
       }
     }
   }
   assert.equal(openPage('punkte-in-noten/index.html').grade('40', '22,4', '50'), '4');
+});
+const LANDESSCHLUESSEL = ['sachsen-anhalt', 'brandenburg', 'mecklenburg-vorpommern'].map(land => path.join('notenschluessel-rechner', land, 'index.html'));
+test('Landesschlüssel: Tabelle im HTML, Eingaben und Umschalten', () => {
+  for (const file of LANDESSCHLUESSEL) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8'), page = openPage(file);
+    const [erster, ...weitere] = Object.keys(page.limits);
+    page.grade(html.match(/id="maxPts"[^>]*value="([^"]+)"/)[1], '', erster);
+    assert.equal(html.match(/<tbody id="tableBody" class="stufen6">\n([\s\S]*?)\n<\/tbody>/)[1], page.nodes.tableBody.innerHTML, file);
+    assert.equal(html.match(/id="tableTitle">([^<]*)</)[1], page.nodes.tableTitle.textContent, file);
+    for (const text of ['', 'abc', '-1', '40,5', '1e1']) assert.equal(page.grade('40', text, erster), '—', `${file}: ${text}`);
+    for (const maximum of ['', '0', '-5', 'abc']) {
+      assert.equal(page.grade(maximum, '10', erster), '—', `${file}: ${maximum}`);
+      assert.equal(page.nodes.tableBody.innerHTML, '');
+    }
+    assert.equal(page.grade('40', '40', erster), 1);
+    assert.equal(page.grade('40', '0', erster), 6);
+    assert.equal(page.nodes.resultLabel.textContent, 'Note');
+    for (const key of weitere) {
+      const best = page.grade('40', '40', key), sechs = page.limits[key].length === 6;
+      assert.deepEqual([best, page.nodes.tableBody.className, page.nodes.resultLabel.textContent], sechs ? [1, 'stufen6', 'Note'] : [15, 'stufen16', 'Notenpunkte'], `${file} ${key}`);
+    }
+  }
+});
+test('Landesschlüssel: Die Prozentanzeige täuscht keine bessere Note vor', () => {
+  const [st, bb, mv] = LANDESSCHLUESSEL.map(openPage), faelle = [[st, 'klassenarbeit', '64', '59,5', 2, '92,97'], [st, 'berufsschule', '42', '34', 3, '80,95'], [bb, 'klasse', '62', '59,5', 2, '95,97'], [mv, 'klassenarbeit', '62', '59,5', 2, '95,97'], [st, 'klassenarbeit', '40', '37,2', 1, '93,0'], [bb, 'klasse', '30', '13', 5, '43,3']];
+  for (const [page, key, maximum, punkte, note, prozent] of faelle) assert.deepEqual([page.grade(maximum, punkte, key), page.nodes.resultPct.textContent], [note, prozent + ' % erreicht']);
+});
+test('Mecklenburg-Vorpommern: Mindestpunkte wie in Anlage 1 der Verordnung, Zeile für Zeile', () => {
+  const amtlich = require('./mv-punktetabelle.json'), page = openPage(MV), html = fs.readFileSync(path.join(root, MV), 'utf8');
+  assert.equal(Object.keys(amtlich).length, 96);
+  for (const [maximum, zeile] of Object.entries(amtlich)) {
+    page.grade(maximum, '', 'klassenarbeit');
+    const punkte = [...page.nodes.tableBody.innerHTML.matchAll(/grade-points">([^ ]+) Punkte/g)].map(m => m[1]);
+    assert.deepEqual(punkte, [...zeile, 0].map(p => String(p).replace('.', ',')), `${maximum} Punkte`);
+    assert.equal(page.nodes.tabellenHinweis.textContent, '');
+    zeile.forEach((p, i) => {
+      assert.equal(page.grade(maximum, String(p), 'klassenarbeit'), i + 1);
+      assert.equal(page.grade(maximum, String(p - .5), 'klassenarbeit'), i + 2 + zeile.slice(i + 1).filter(q => q > p - .5).length);
+    });
+  }
+  for (const maximum of ['4', '101', '22,5']) {
+    page.grade(maximum, '', 'klassenarbeit');
+    assert.match(page.nodes.tabellenHinweis.textContent, /5 bis 100/);
+  }
+  for (const voll of ['0,3', '4,3', '12,25']) assert.equal(page.grade(voll, voll, 'klassenarbeit'), 1, voll);
+  // Auszug im Text
+  const auszug = [...html.matchAll(/<tr><th scope="row">(\d+)<\/th>((?:<td>[\d,]+<\/td>){5})<\/tr>/g)];
+  assert.equal(auszug.length, 19);
+  for (const [, maximum, zellen] of auszug) assert.deepEqual([...zellen.matchAll(/<td>([^<]+)/g)].map(m => Number(m[1].replace(',', '.'))), amtlich[maximum], maximum);
 });
 test('IHK-Hauptseite: Kommazahlen und Tabelle wie auf den Länderseiten', () => {
   const main = openPage('ihk-notenschluessel/index.html'), state = openPage('ihk-notenschluessel/bayern/index.html');

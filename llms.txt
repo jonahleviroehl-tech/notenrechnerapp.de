@@ -45,6 +45,9 @@
 - [Notenschlüssel Sachsen](https://notenrechnerapp.de/notenschluessel-rechner/sachsen/): Sächsisches SchulG; kein fester Klausur-Schlüssel; Besondere Leistungsfeststellung (BLF) Klasse 10 am Gymnasium (D/M/E, doppelt gewichtet, § 29 SOGYA); Zentralabitur.
 - [Notenschlüssel Baden-Württemberg](https://notenrechnerapp.de/notenschluessel-rechner/baden-wuerttemberg/): SchG; kein fester Klausur-Schlüssel; verbindliche Grundschulempfehlung (2,5 in D/M, „zwei aus drei"); Zentralabitur-Pionier.
 - [Notenschlüssel Hessen](https://notenrechnerapp.de/notenschluessel-rechner/hessen/): HSchG/OAVO; kein fester Klausur-Schlüssel; G8/G9-Wahlfreiheit (§§ 24/26 HSchG); Landesabitur seit 2007.
+- [Notenschlüssel Sachsen-Anhalt](https://notenrechnerapp.de/notenschluessel-rechner/sachsen-anhalt/): Amtlicher Schlüssel für Klassenarbeiten 93/75/60/40/20 %, Oberstufe 95 bis 20 % für 15 bis 1 Notenpunkte, Berufsschule 92/81/67/50/30 %.
+- [Notenschlüssel Brandenburg](https://notenrechnerapp.de/notenschluessel-rechner/brandenburg/): VV-Leistungsbewertung mit vier Schlüsseln: Klasse 5 bis 10 mit 96/80/60/45/16 %, Oberstufe, Fachoberschule 85/70/55/40/20 %, übrige berufliche Bildungsgänge 92/81/67/50/30 %.
+- [Notenschlüssel Mecklenburg-Vorpommern](https://notenrechnerapp.de/notenschluessel-rechner/mecklenburg-vorpommern/): Verordnung seit 01.08.2026 mit 96/80/60/40/20 % und amtlicher Punktetabelle, Mindestpunkte auf halbe Punkte aufgerundet; Diktate, Latein und Griechisch.
 
 ## Lexikon
 
