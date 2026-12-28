@@ -13,11 +13,12 @@
 - [IHK-Notenschlüssel](https://notenrechnerapp.de/ihk-notenschluessel/): Punkte → Note 1,0–6,0 für IHK-Zwischen- und Abschlussprüfungen, Fachwirt, AEVO. Bestanden ab 50 %.
 - [Notendurchschnitt-Rechner](https://notenrechnerapp.de/notendurchschnitt/): Notendurchschnitt aus mehreren Klausuren oder Halbjahresnoten — mit Notenpunkten oder Schulnoten.
 - [Zeugnisnote berechnen](https://notenrechnerapp.de/zeugnisnote-berechnen/): Fachnote aus schriftlicher und mündlicher Note mit frei einstellbarer Gewichtung, mit Noten 1–6 oder Notenpunkten.
+- [Notenspiegel berechnen](https://notenrechnerapp.de/notenspiegel-berechnen/): Anzahl je Note antippen oder eintragen, Klassendurchschnitt, Verteilung und Anteil schlechter als 4 sofort sehen, mit Noten 1–6 oder Notenpunkten.
 - [Punkte in Noten umrechnen](https://notenrechnerapp.de/punkte-in-noten/): Erreichte Punkte und Maximalpunktzahl eingeben, Note sofort ablesen — linearer 50/45/40-%-Schlüssel, mit Mindestpunktzahl je Note (auch rückwärts).
 
 ## Vergleich & Alternativen
 
-- [Notenverwaltungs-Apps für Lehrkräfte 2026 — Vergleich](https://notenrechnerapp.de/notenverwaltungs-apps-vergleich/): Acht Apps gegenübergestellt (TeacherTool, TeacherStudio, flixGRADE, Maiß, Lehrmeister, Grady, Lehrerfreund, Der Notenrechner). Plattformen, Preise, Datenschutz-Modelle, Funktionsumfang.
+- [Notenverwaltungs-Apps für Lehrkräfte 2026 — Vergleich](https://notenrechnerapp.de/notenverwaltungs-apps-vergleich/): Neun Apps gegenübergestellt (TeacherTool, TeacherStudio, flixGRADE, Maiß, Lehrmeister, neno, NotenBox, Grady, Der Notenrechner). Geräte, kostenloser Umfang, Preise, Konto und Speicherort nach Herstellerangaben vom 28.12.2026.
 - [Notenschlüssel-Rechner ohne Werbung — werbefreie Alternative](https://notenrechnerapp.de/notenschluessel-rechner/lehrerfreund-alternative/): Werbefreier Notenschlüssel-Rechner mit Knick, IHK und Abitur — ohne Newsletter-Wall, ohne Tracking.
 
 ## Notenschlüssel Bayern (Schulform-spezifisch)
@@ -44,6 +45,9 @@
 - [Notenschlüssel Sachsen](https://notenrechnerapp.de/notenschluessel-rechner/sachsen/): Sächsisches SchulG; kein fester Klausur-Schlüssel; Besondere Leistungsfeststellung (BLF) Klasse 10 am Gymnasium (D/M/E, doppelt gewichtet, § 29 SOGYA); Zentralabitur.
 - [Notenschlüssel Baden-Württemberg](https://notenrechnerapp.de/notenschluessel-rechner/baden-wuerttemberg/): SchG; kein fester Klausur-Schlüssel; verbindliche Grundschulempfehlung (2,5 in D/M, „zwei aus drei"); Zentralabitur-Pionier.
 - [Notenschlüssel Hessen](https://notenrechnerapp.de/notenschluessel-rechner/hessen/): HSchG/OAVO; kein fester Klausur-Schlüssel; G8/G9-Wahlfreiheit (§§ 24/26 HSchG); Landesabitur seit 2007.
+- [Notenschlüssel Sachsen-Anhalt](https://notenrechnerapp.de/notenschluessel-rechner/sachsen-anhalt/): Amtlicher Schlüssel für Klassenarbeiten 93/75/60/40/20 %, Oberstufe 95 bis 20 % für 15 bis 1 Notenpunkte, Berufsschule 92/81/67/50/30 %.
+- [Notenschlüssel Brandenburg](https://notenrechnerapp.de/notenschluessel-rechner/brandenburg/): VV-Leistungsbewertung mit vier Schlüsseln: Klasse 5 bis 10 mit 96/80/60/45/16 %, Oberstufe, Fachoberschule 85/70/55/40/20 %, übrige berufliche Bildungsgänge 92/81/67/50/30 %.
+- [Notenschlüssel Mecklenburg-Vorpommern](https://notenrechnerapp.de/notenschluessel-rechner/mecklenburg-vorpommern/): Verordnung seit 01.08.2026 mit 96/80/60/40/20 % und amtlicher Punktetabelle, Mindestpunkte auf halbe Punkte aufgerundet; Diktate, Latein und Griechisch.
 
 ## Lexikon
 

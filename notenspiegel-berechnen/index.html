@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de" class="rechner">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/site-enhancements.css?v=20261224">
+  <title>Notenspiegel berechnen mit Klassendurchschnitt | Der Notenrechner</title>
+  <meta name="description" content="Notenspiegel online erstellen: Anzahl je Note antippen, Klassendurchschnitt, Verteilung und Anteil schlechter als 4 sofort sehen. Für Noten 1 bis 6 und Notenpunkte.">
+  <meta property="og:title" content="Notenspiegel berechnen mit Klassendurchschnitt | Der Notenrechner">
+  <meta property="og:description" content="Notenspiegel online erstellen: Anzahl je Note antippen, Klassendurchschnitt, Verteilung und Anteil schlechter als 4 sofort sehen. Für Noten 1 bis 6 und Notenpunkte.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://notenrechnerapp.de/notenspiegel-berechnen/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Der Notenrechner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notenspiegel berechnen mit Klassendurchschnitt | Der Notenrechner">
+  <meta name="twitter:description" content="Notenspiegel online erstellen: Anzahl je Note antippen, Klassendurchschnitt, Verteilung und Anteil schlechter als 4 sofort sehen. Für Noten 1 bis 6 und Notenpunkte.">
+  <meta name="theme-color" content="#2F60C0">
+  <meta name="apple-itunes-app" content="app-id=1662507346">
+  <link rel="canonical" href="https://notenrechnerapp.de/notenspiegel-berechnen/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://notenrechnerapp.de/#organization",
+      "name": "Der Notenrechner",
+      "url": "https://notenrechnerapp.de/",
+      "logo": "https://notenrechnerapp.de/assets/logo.png",
+      "founder": {
+        "@id": "https://notenrechnerapp.de/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://notenrechnerapp.de/#author",
+      "name": "Jonah Röhl",
+      "jobTitle": "Entwickler",
+      "description": "Entwickler von Der Notenrechner.",
+      "url": "https://notenrechnerapp.de/#author",
+      "worksFor": {
+        "@id": "https://notenrechnerapp.de/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Notenspiegel-Rechner",
+      "description": "Notenspiegel online erstellen: Anzahl je Note antippen, Klassendurchschnitt, Verteilung und Anteil schlechter als 4 sofort sehen. Für Noten 1 bis 6 und Notenpunkte.",
+      "url": "https://notenrechnerapp.de/notenspiegel-berechnen/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "datePublished": "2026-12-28",
+      "inLanguage": "de-DE",
+      "author": {
+        "@id": "https://notenrechnerapp.de/#author"
+      },
+      "publisher": {
+        "@id": "https://notenrechnerapp.de/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://notenrechnerapp.de/#app",
+      "name": "Der Notenrechner",
+      "applicationCategory": "EducationApplication",
+      "operatingSystem": "iOS, iPadOS, Android",
+      "downloadUrl": "https://apps.apple.com/de/app/der-notenrechner/id1662507346",
+      "installUrl": [
+        "https://apps.apple.com/de/app/der-notenrechner/id1662507346",
+        "https://play.google.com/store/apps/details?id=com.notenrechner.App"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "iPhone und iPad",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://apps.apple.com/de/app/der-notenrechner/id1662507346"
+        },
+        {
+          "@type": "Offer",
+          "name": "Android",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://play.google.com/store/apps/details?id=com.notenrechner.App"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Der Notenrechner",
+          "item": "https://notenrechnerapp.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Notenspiegel berechnen",
+          "item": "https://notenrechnerapp.de/notenspiegel-berechnen/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie berechnet man den Klassendurchschnitt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nehmen Sie jede Note mit ihrer Anzahl mal, zählen Sie alles zusammen und teilen Sie durch die Zahl der Arbeiten. Im Beispiel oben sind das (3 × 1 + 7 × 2 + 9 × 3 + 5 × 4 + 2 × 5 + 1 × 6) : 27 = 80 : 27 = 2,96."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zählen Schülerinnen und Schüler mit, die gefehlt haben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wer entschuldigt gefehlt hat, gehört nicht in den Notenspiegel. Ob nachgeschriebene Arbeiten zählen, regelt Ihr Land oder Ihre Schule. In Mecklenburg-Vorpommern bleiben sie beim Durchschnitt und beim Notenspiegel außen vor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ein Notenspiegel unter die Klassenarbeit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das regeln die Länder unterschiedlich. In Mecklenburg-Vorpommern muss der Durchschnitt unter die Arbeit, über den Notenspiegel entscheidet die Lehrkraft. In Brandenburg kann ein Notenspiegel dazukommen, wenn die Elternversammlung das beschließt."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Notenspiegel-Rechner",
+      "url": "https://notenrechnerapp.de/notenspiegel-berechnen/",
+      "inLanguage": "de-DE",
+      "learningResourceType": "Berechnungswerkzeug",
+      "educationalUse": [
+        "Notenberechnung",
+        "Klassenarbeiten"
+      ],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "teacher",
+        "name": "Lehrkräfte"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Notenspiegel und Klassendurchschnitt"
+      },
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://notenrechnerapp.de/#author"
+      },
+      "publisher": {
+        "@id": "https://notenrechnerapp.de/#organization"
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    /* Zählkacheln und Balken im Notenspiegel. Alles Übrige steht in site-enhancements.css. */
+    .rechner .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 18px; padding: 3px; border-radius: 10px; background: #E9E6E0; }
+    .rechner .mode-btn { min-height: 44px; padding: 0 8px; border-radius: 8px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--text-secondary); transition: background .18s, color .18s; }
+    .rechner .mode-btn.active { background: #fff; color: var(--text); box-shadow: 0 0 0 .5px rgba(40, 34, 24, .16), 0 1px 2px rgba(40, 34, 24, .1); }
+    .rechner .kacheln { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 6px; }
+    .rechner .kacheln[hidden] { display: none; }
+    .rechner .kachel button { display: block; width: 100%; height: 50px; border-radius: 8px 8px 0 0; background: var(--fb); color: var(--f); font-size: 22px; font-weight: 700; letter-spacing: -.02em; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: filter .15s, transform .1s; }
+    .rechner .kachel button:hover { filter: brightness(.96); }
+    .rechner .kachel button:active { transform: scale(.96); }
+    .rechner .kachel input { display: block; width: 100%; height: 48px; padding: 0; border: 1px solid var(--border); border-top: 0; border-bottom-color: #8A867F; border-radius: 0 0 2px 2px; background: #fff; color: var(--text); font: 600 20px/1 var(--font); font-variant-numeric: tabular-nums; text-align: center; -webkit-appearance: none; appearance: none; }
+    .rechner .kachel input:focus { outline: none; border-bottom-color: var(--text); box-shadow: inset 0 -2px 0 var(--text); }
+    .rechner .kachel input[aria-invalid="true"] { border-color: var(--grade-5); box-shadow: inset 0 -2px 0 var(--grade-5); }
+    .rechner .kachel input::placeholder { color: #A5A19A; opacity: 1; }
+    /* Verteilung als Streifen, Reihenfolge wie die Kacheln */
+    .rechner .calc-result .skala i { opacity: .85; }
+    .rechner .calc-result .skala i[style*="flex-grow:0"] { display: none; }
+    .rechner .calc-result .skala i:is(:first-child, :last-child) { border-radius: 1px; }
+    .rechner .kachel-hinweis { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+    .rechner .tool-actions { margin: 14px 0 0; gap: 8px; }
+    .rechner .tool-actions button { min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; background: none; font-size: 15px; font-weight: 600; transition: border-color .18s, background .18s; }
+    .rechner .tool-actions button:hover { border-color: #C9C5BE; background: #fff; }
+    .rechner .n1 { --f: var(--grade-1); --fb: var(--grade-1-bg); }
+    .rechner .n2 { --f: var(--grade-2); --fb: var(--grade-2-bg); }
+    .rechner .n3 { --f: var(--grade-3); --fb: var(--grade-3-bg); }
+    .rechner .n4 { --f: var(--grade-4); --fb: var(--grade-4-bg); }
+    .rechner .n5 { --f: var(--grade-5); --fb: var(--grade-5-bg); }
+    .rechner .spiegel tbody th { padding: 0 6px 0 20px; font-weight: 400; color: var(--text); border-bottom: 1px solid var(--border-light); box-shadow: inset 4px 0 0 var(--f, transparent); }
+    .rechner .spiegel tbody tr:last-child th { border-bottom: 0; }
+    .rechner .tabelle.spiegel thead tr:last-child td { height: auto; border-bottom: 1px solid var(--border); box-shadow: none; }
+    .rechner .spiegel :is(th:first-child, td:nth-child(3), th:nth-child(3), td:last-child) { width: 1%; white-space: nowrap; }
+    .rechner .spiegel :is(th, td):nth-child(3) { text-align: right; }
+    .rechner .spiegel .balken { padding: 0 8px; }
+    .rechner .spiegel .balken i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--f); opacity: .82; transition: width .3s cubic-bezier(.2, .8, .3, 1); }
+    .rechner .spiegel .null :is(.grade-points, .grade-percent, .grade-name, .grade-label) { color: var(--text-muted); font-weight: 400; }
+    .rechner .spiegel .grade-points { font-size: 18px; font-weight: 650; }
+    .rechner .spiegel .grade-percent { display: table-cell; padding-left: 12px; font-size: 15px; }
+    .rechner .spiegel .stufen16 .grade-name { width: 24px; text-align: right; }
+    .rechner .spiegel .stufen16 tr:nth-child(3n) th { border-bottom-color: #D3CFC8; }
+    .rechner .landesregeln table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 16px; line-height: 1.5; }
+    .rechner .landesregeln :is(th, td) { padding: 13px 12px 13px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+    .rechner .landesregeln tr:first-child > * { border-top: 1px solid var(--border); }
+    .rechner .landesregeln th { width: 34%; font-weight: 650; color: var(--text); overflow-wrap: break-word; }
+    @media (max-width: 480px) { .rechner .spiegel .grade-label { display: none; } }
+    @media (max-width: 350px) { .rechner .kacheln { gap: 8px 4px; } }
+    /* Am Handy folgt die Verteilung direkt auf die Eingabe */
+    @media (max-width: 999px) { .rechner .tool-hero :is(.app-bridge, .calc > .average-explanation) { order: 1; } }
+    @media (max-width: 540px) { .rechner .landesregeln :is(th, td) { display: block; width: auto; padding-right: 0; } .rechner .landesregeln th { padding-bottom: 2px; border-bottom: 0; } .rechner .landesregeln td { padding-top: 0; } .rechner .landesregeln tr:first-child td { border-top: 0; } }
+    @media (forced-colors: active) {
+      .rechner .mode-toggle { border: 1px solid; }
+      .rechner .mode-btn.active { outline: 2px solid Highlight; outline-offset: -2px; }
+      .rechner .kachel button { border: 1px solid; }
+      .rechner .spiegel .balken i { forced-color-adjust: none; }
+    }
+    @media print {
+      .rechner .kacheln, .rechner .kachel-hinweis { display: none !important; }
+      .rechner .spiegel tbody th { padding: 2px 16px !important; }
+      .rechner .spiegel .balken { width: 60%; }
+      .rechner .spiegel .balken i { height: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+<script src="/assets/store-ziel.js?v=20261228" defer></script>
+</head>
+<body>
+  <div class="print-header"><span class="print-header-brand">Der Notenrechner</span><span class="print-header-url">notenrechnerapp.de</span></div>
+  <nav class="nav" role="navigation" aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand"><span class="nav-brand-icon"><img src="/assets/logo-96.webp" alt="" width="32" height="32"></span>Der Notenrechner</a>
+      <a class="nav-app-mobile" href="/#app-download" aria-label="App laden für iPhone, iPad und Android">App laden</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" onclick="closeMenu()">Startseite</a></li>
+        <li><a href="/notenschluessel-rechner/" onclick="closeMenu()">Notenschlüssel-Rechner</a></li>
+        <li><a href="/notenpunkte-tabelle/" onclick="closeMenu()">Notenpunkte-Tabelle</a></li>
+        <li><a href="/ihk-notenschluessel/" onclick="closeMenu()">IHK-Rechner</a></li>
+        <li><a href="/#app-download" class="nav-cta" onclick="closeMenu()" aria-label="App laden für iPhone, iPad und Android">App laden</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Brotkrumen">
+          <a href="/">Start</a>
+          <span aria-current="page">Notenspiegel</span>
+        </nav>
+        <div class="tool-hero-header">
+          <h1>Notenspiegel <span>berechnen</span></h1>
+          <p class="tool-hero-sub lead-answer">Gehen Sie den Stapel durch und tippen Sie bei jeder Arbeit auf die Note. Klassendurchschnitt, Verteilung und der Anteil schlechter als 4 stehen sofort da. Bei Notenpunkten zählt der Rechner alles unter 5 Punkten.</p>
+        </div>
+
+        <div class="calc">
+          <div class="calc-card">
+            <div class="mode-toggle-wrap">
+              <div class="mode-toggle" role="group" aria-label="Notenart">
+                <button type="button" class="mode-btn active" id="modeNote" aria-pressed="true">Noten 1–6</button>
+                <button type="button" class="mode-btn" id="modeNP" aria-pressed="false">Notenpunkte</button>
+              </div>
+            </div>
+            <div class="kacheln" id="feldNoten" role="group" aria-label="Anzahl je Note">
+                <div class="kachel n1"><button type="button" aria-label="Eine Arbeit mit Note 1 dazu">1</button><input type="text" id="n1" inputmode="numeric" value="3" placeholder="0" autocomplete="off" aria-label="Anzahl mit Note 1"></div>
+                <div class="kachel n2"><button type="button" aria-label="Eine Arbeit mit Note 2 dazu">2</button><input type="text" id="n2" inputmode="numeric" value="7" placeholder="0" autocomplete="off" aria-label="Anzahl mit Note 2"></div>
+                <div class="kachel n3"><button type="button" aria-label="Eine Arbeit mit Note 3 dazu">3</button><input type="text" id="n3" inputmode="numeric" value="9" placeholder="0" autocomplete="off" aria-label="Anzahl mit Note 3"></div>
+                <div class="kachel n4"><button type="button" aria-label="Eine Arbeit mit Note 4 dazu">4</button><input type="text" id="n4" inputmode="numeric" value="5" placeholder="0" autocomplete="off" aria-label="Anzahl mit Note 4"></div>
+                <div class="kachel n5"><button type="button" aria-label="Eine Arbeit mit Note 5 dazu">5</button><input type="text" id="n5" inputmode="numeric" value="2" placeholder="0" autocomplete="off" aria-label="Anzahl mit Note 5"></div>
+                <div class="kachel n5"><button type="button" aria-label="Eine Arbeit mit Note 6 dazu">6</button><input type="text" id="n6" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit Note 6"></div>
+            </div>
+            <div class="kacheln" id="feldPunkte" role="group" aria-label="Anzahl je Notenpunkt" hidden>
+                <div class="kachel n1"><button type="button" aria-label="Eine Arbeit mit 15 Punkten dazu">15</button><input type="text" id="p15" inputmode="numeric" value="0" placeholder="0" autocomplete="off" aria-label="Anzahl mit 15 Punkten"></div>
+                <div class="kachel n1"><button type="button" aria-label="Eine Arbeit mit 14 Punkten dazu">14</button><input type="text" id="p14" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit 14 Punkten"></div>
+                <div class="kachel n1"><button type="button" aria-label="Eine Arbeit mit 13 Punkten dazu">13</button><input type="text" id="p13" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit 13 Punkten"></div>
+                <div class="kachel n2"><button type="button" aria-label="Eine Arbeit mit 12 Punkten dazu">12</button><input type="text" id="p12" inputmode="numeric" value="2" placeholder="0" autocomplete="off" aria-label="Anzahl mit 12 Punkten"></div>
+                <div class="kachel n2"><button type="button" aria-label="Eine Arbeit mit 11 Punkten dazu">11</button><input type="text" id="p11" inputmode="numeric" value="2" placeholder="0" autocomplete="off" aria-label="Anzahl mit 11 Punkten"></div>
+                <div class="kachel n2"><button type="button" aria-label="Eine Arbeit mit 10 Punkten dazu">10</button><input type="text" id="p10" inputmode="numeric" value="3" placeholder="0" autocomplete="off" aria-label="Anzahl mit 10 Punkten"></div>
+                <div class="kachel n3"><button type="button" aria-label="Eine Arbeit mit 9 Punkten dazu">9</button><input type="text" id="p9" inputmode="numeric" value="2" placeholder="0" autocomplete="off" aria-label="Anzahl mit 9 Punkten"></div>
+                <div class="kachel n3"><button type="button" aria-label="Eine Arbeit mit 8 Punkten dazu">8</button><input type="text" id="p8" inputmode="numeric" value="3" placeholder="0" autocomplete="off" aria-label="Anzahl mit 8 Punkten"></div>
+                <div class="kachel n3"><button type="button" aria-label="Eine Arbeit mit 7 Punkten dazu">7</button><input type="text" id="p7" inputmode="numeric" value="2" placeholder="0" autocomplete="off" aria-label="Anzahl mit 7 Punkten"></div>
+                <div class="kachel n4"><button type="button" aria-label="Eine Arbeit mit 6 Punkten dazu">6</button><input type="text" id="p6" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit 6 Punkten"></div>
+                <div class="kachel n4"><button type="button" aria-label="Eine Arbeit mit 5 Punkten dazu">5</button><input type="text" id="p5" inputmode="numeric" value="2" placeholder="0" autocomplete="off" aria-label="Anzahl mit 5 Punkten"></div>
+                <div class="kachel n4"><button type="button" aria-label="Eine Arbeit mit 4 Punkten dazu">4</button><input type="text" id="p4" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit 4 Punkten"></div>
+                <div class="kachel n5"><button type="button" aria-label="Eine Arbeit mit 3 Punkten dazu">3</button><input type="text" id="p3" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit 3 Punkten"></div>
+                <div class="kachel n5"><button type="button" aria-label="Eine Arbeit mit 2 Punkten dazu">2</button><input type="text" id="p2" inputmode="numeric" value="0" placeholder="0" autocomplete="off" aria-label="Anzahl mit 2 Punkten"></div>
+                <div class="kachel n5"><button type="button" aria-label="Eine Arbeit mit 1 Punkt dazu">1</button><input type="text" id="p1" inputmode="numeric" value="1" placeholder="0" autocomplete="off" aria-label="Anzahl mit 1 Punkt"></div>
+                <div class="kachel n5"><button type="button" aria-label="Eine Arbeit mit 0 Punkten dazu">0</button><input type="text" id="p0" inputmode="numeric" value="0" placeholder="0" autocomplete="off" aria-label="Anzahl mit 0 Punkten"></div>
+            </div>
+            <p class="kachel-hinweis">Jedes Tippen auf eine Note zählt eine Arbeit dazu. Sie können die Anzahl auch direkt ins Feld schreiben.</p>
+            <div class="tool-actions"><button type="button" id="spiegelLeeren">Neu beginnen</button><button type="button" id="spiegelDrucken">Drucken</button></div>
+            <noscript><p class="average-explanation">Zum Zählen eigener Noten benötigen Sie JavaScript. Die Formel steht weiter unten.</p></noscript>
+            <div class="calc-result" id="spiegelResult" aria-live="polite">
+              <div class="calc-result-label" id="spiegelLabel">Klassendurchschnitt (Beispiel)</div>
+              <div class="calc-result-grade" id="spiegelGrade" style="color: var(--grade-3)">2,96</div>
+              <div class="calc-result-desc" id="spiegelDesc">27 Arbeiten</div>
+              <div class="calc-result-pct" id="spiegelPct">3 schlechter als 4 (11,1&nbsp;%)</div>
+              <div class="skala" id="spiegelStreifen" aria-hidden="true"><i style="--f:var(--grade-1);flex-grow:3"></i><i style="--f:var(--grade-2);flex-grow:7"></i><i style="--f:var(--grade-3);flex-grow:9"></i><i style="--f:var(--grade-4);flex-grow:5"></i><i style="--f:var(--grade-5);flex-grow:2"></i><i style="--f:var(--grade-5);flex-grow:1"></i></div>
+            </div>
+          </div>
+          <aside class="app-bridge"><strong>Zählen Sie nach jeder Klausur von Hand?</strong><p>In der App tragen Sie die Punkte Ihrer Klasse ein. Noten, Durchschnitt und Verteilung ergeben sich daraus von selbst und bleiben auf Ihrem Gerät gespeichert. Auf iPhone und iPad ist eine Klasse kostenlos, mit Pro verwalten Sie beliebig viele. Auf Android ist die App kostenlos.</p><p><a href="/#klassenablauf">Klassenverwaltung ansehen</a> · <a href="/#app-download">App für iPhone, iPad und Android</a> · <a href="/notenverwaltungs-apps-vergleich/">Apps für Lehrkräfte vergleichen</a></p></aside><p class="average-explanation">Ihre Eingaben verlassen den Browser nicht und werden nicht gespeichert. Beim Schließen der Seite sind sie weg.</p>
+
+          <div class="tabelle spiegel">
+            <div class="grade-table-header"><span class="grade-table-title">Notenspiegel</span> <span class="grade-table-badge" id="spiegelBadge">27 Arbeiten</span></div>
+            <table aria-label="Notenspiegel: Anzahl und Anteil je Note">
+              <thead>
+                <tr><th scope="col" id="spiegelSpalte">Note</th><td></td><th scope="col">Anzahl</th><th scope="col">Anteil</th></tr>
+              </thead>
+              <tbody id="spiegelBody" class="stufen6">
+                <tr><th scope="row"><span class="grade-cell"><span class="grade-name">1</span><span class="grade-label">sehr gut</span></span></th><td class="balken"><i style="width:33.33%"></i></td><td class="grade-points">3</td><td class="grade-percent">11,1 %</td></tr>
+                <tr><th scope="row"><span class="grade-cell"><span class="grade-name">2</span><span class="grade-label">gut</span></span></th><td class="balken"><i style="width:77.78%"></i></td><td class="grade-points">7</td><td class="grade-percent">25,9 %</td></tr>
+                <tr><th scope="row"><span class="grade-cell"><span class="grade-name">3</span><span class="grade-label">befriedigend</span></span></th><td class="balken"><i style="width:100%"></i></td><td class="grade-points">9</td><td class="grade-percent">33,3 %</td></tr>
+                <tr><th scope="row"><span class="grade-cell"><span class="grade-name">4</span><span class="grade-label">ausreichend</span></span></th><td class="balken"><i style="width:55.56%"></i></td><td class="grade-points">5</td><td class="grade-percent">18,5 %</td></tr>
+                <tr><th scope="row"><span class="grade-cell"><span class="grade-name">5</span><span class="grade-label">mangelhaft</span></span></th><td class="balken"><i style="width:22.22%"></i></td><td class="grade-points">2</td><td class="grade-percent">7,4 %</td></tr>
+                <tr><th scope="row"><span class="grade-cell"><span class="grade-name">6</span><span class="grade-label">ungenügend</span></span></th><td class="balken"><i style="width:11.11%"></i></td><td class="grade-points">1</td><td class="grade-percent">3,7 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <article class="content-prose">
+          <h2>Wie berechnet man den Klassendurchschnitt?</h2>
+          <p>Nehmen Sie jede Note mit ihrer Anzahl mal, zählen Sie alles zusammen und teilen Sie durch die Zahl der Arbeiten. Im Beispiel oben sind das <strong>(3&nbsp;×&nbsp;1&nbsp;+ 7&nbsp;×&nbsp;2&nbsp;+ 9&nbsp;×&nbsp;3&nbsp;+ 5&nbsp;×&nbsp;4&nbsp;+ 2&nbsp;×&nbsp;5&nbsp;+ 1&nbsp;×&nbsp;6)&nbsp;: 27 = 80&nbsp;:&nbsp;27 = 2,96</strong>. Der Rechner zeigt höchstens zwei Stellen nach dem Komma.</p>
+
+          <h3>Zählen Schülerinnen und Schüler mit, die gefehlt haben?</h3>
+          <p>Wer entschuldigt gefehlt hat, gehört nicht in den Notenspiegel. Ob nachgeschriebene Arbeiten zählen, regelt Ihr Land oder Ihre Schule. In Mecklenburg-Vorpommern bleiben sie beim Durchschnitt und beim Notenspiegel außen vor.</p>
+
+          <h3>Muss ein Notenspiegel unter die Klassenarbeit?</h3>
+          <p>Das regeln die Länder unterschiedlich. In Mecklenburg-Vorpommern muss der Durchschnitt unter die Arbeit, über den Notenspiegel entscheidet die Lehrkraft. In Brandenburg kann ein Notenspiegel dazukommen, wenn die Elternversammlung das beschließt.</p>
+
+          <h3>Was der Durchschnitt nicht zeigt</h3>
+          <p>Zwei Klassen mit dem Schnitt 3,0 können sehr verschieden sein: In der einen schreiben fast alle eine 3, in der anderen gibt es viele Zweien und viele Vieren. Erst die Verteilung zeigt, ob eine Aufgabe die halbe Klasse abgehängt hat.</p>
+
+          <h2>Wann muss eine Arbeit geprüft werden?</h2>
+          <p>Fällt eine Arbeit schlecht aus, darf sie in manchen Ländern nicht einfach zurückgegeben werden. Der Rechner zeigt deshalb, wie viele Arbeiten schlechter als 4 sind. Drei Beispiele aus den amtlichen Vorschriften:</p>
+          <div class="landesregeln"><table>
+            <tbody>
+              <tr><th scope="row"><a href="/notenschluessel-rechner/brandenburg/">Brandenburg</a></th><td>Mehr als ein Drittel mit 5 oder 6, Jahrgangsstufen 2 bis 10, nicht in Jahrgangsstufe 10 am Gymnasium: Vorbereitung und Anforderungen sind zu prüfen. Ob die Arbeit zählt, entscheidet die Schulleitung.</td></tr>
+              <tr><th scope="row"><a href="/notenschluessel-rechner/mecklenburg-vorpommern/">Mecklenburg-Vorpommern</a></th><td>Mehr als die Hälfte schlechter als „ausreichend“: Die Arbeit ist der Schulleitung unverzüglich anzuzeigen, sie entscheidet.</td></tr>
+              <tr><th scope="row"><a href="/notenschluessel-rechner/sachsen-anhalt/">Sachsen-Anhalt</a></th><td>Weniger als zwei Drittel mit mindestens einer 4, bei Klausuren die Hälfte unter 5 Punkten: Die Arbeit ist vor der Rückgabe zu prüfen, die Schulleitung entscheidet.</td></tr>
+            </tbody>
+          </table>
+          <p class="source-note">Quellen: <a href="https://bravors.brandenburg.de/verwaltungsvorschriften/vv_leistungsbewertung" target="_blank" rel="noopener">VV-Leistungsbewertung Brandenburg</a>, Nr. 4 Abs. 4 und Nr. 8 Abs. 5, Fassung vom 18.08.2025. <a href="https://land-mv.de/sites/default/files/2026-10/2.AK_Mitteilungsblatt_7_2026.pdf" target="_blank" rel="noopener">Leistungsbewertungsverordnung Mecklenburg-Vorpommern</a> vom 08.06.2026, § 5 Abs. 9 und 11 (Mitteilungsblatt 2026, S. 350). <a href="https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Leistungsbewertung_SekI_und_II.pdf" target="_blank" rel="noopener">Leistungsbewertungserlass Sachsen-Anhalt</a>, Nr. 4.1.17, Fassung vom 08.11.2023. Gelesen am 28.12.2026. Für andere Länder und einzelne Schulformen gelten eigene Regeln.</p></div>
+
+          <h2>Notenspiegel in der Oberstufe</h2>
+          <p>Schalten Sie oben auf Notenpunkte um. Dann zählen Sie von 15 bis 0 Punkten, und der Rechner zeigt, wie viele Klausuren unter 5 Punkten liegen. Welche Note zu welcher Punktzahl gehört, steht in der <a href="/notenpunkte-tabelle/">Notenpunkte-Tabelle</a>.</p>
+
+          <h2>Notenspiegel oder Notenschlüssel?</h2>
+          <p>Der Notenspiegel zeigt, wie eine Arbeit ausgefallen ist. Der Notenschlüssel legt vorher fest, ab wie vielen Punkten es welche Note gibt. Wenn Sie erst noch Punkte in Noten umrechnen möchten, beginnen Sie mit dem <a href="/notenschluessel-rechner/">Notenschlüssel-Rechner</a>.</p>
+
+          <div class="internal-links">
+            <a href="/notenschluessel-rechner/" class="internal-link">Notenschlüssel-Rechner</a>
+            <a href="/punkte-in-noten/" class="internal-link">Punkte in Noten</a>
+            <a href="/notendurchschnitt/" class="internal-link">Notendurchschnitt</a>
+            <a href="/zeugnisnote-berechnen/" class="internal-link">Zeugnisnote berechnen</a>
+            <a href="/notenpunkte-tabelle/" class="internal-link">Notenpunkte-Tabelle</a>
+            <a href="/fehlerquotient-berechnen/" class="internal-link">Fehlerquotient berechnen</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="cta-banner-content">
+        <h2>Der Notenspiegel zu jeder Klausur.</h2>
+        <p class="cta-banner-sub">Punkte eintragen, Noten, Durchschnitt und Verteilung sofort sehen und für jede Klasse behalten. Lokal auf Ihrem Gerät, ohne Konto und ohne Cloud.</p>
+        <div class="cta-badges" style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;">
+          <a href="https://apps.apple.com/de/app/der-notenrechner/id1662507346?pt=125935959&amp;ct=general_calculators&amp;mt=8" target="_blank" rel="noopener" class="app-store-badge">
+          <span class="app-store-badge-icon"><svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span>
+          <span class="app-store-badge-text"><span class="app-store-badge-small">Laden im</span><span class="app-store-badge-large">App Store</span></span>
+        </a>
+          <a href="https://play.google.com/store/apps/details?id=com.notenrechner.App&amp;referrer=utm_source%3Dnotenrechnerapp.de%26utm_medium%3Dwebsite%26utm_campaign%3Dgeneral_calculators" target="_blank" rel="noopener" class="app-store-badge" aria-label="Bei Google Play laden"><span class="app-store-badge-icon"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.3 60.1 60.1L104.6 499z"/></svg></span><span class="app-store-badge-text"><span class="app-store-badge-small">Jetzt bei</span><span class="app-store-badge-large">Google Play</span></span></a>
+        </div>
+      <p class="store-prices">iPhone &amp; iPad: kostenlos laden, eine Klasse frei, Pro optional · Android: kostenlos bei Google Play. Stand: 26.12.2026.</p>
+</div>
+    </section>
+  </main>
+
+  <div class="print-footer">Erstellt mit notenrechnerapp.de/notenspiegel-berechnen/</div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Seitenübersicht">
+        <a href="/punkte-in-noten/">Punkte in Noten</a>
+        <a href="/fehlerquotient-berechnen/">Fehlerquotient</a>
+        <a href="/android/">Android-App</a>
+        <a href="/notenschluessel-rechner/">Notenschlüssel-Rechner</a>
+        <a href="/notenpunkte-tabelle/">Notenpunkte-Tabelle</a>
+        <a href="/ihk-notenschluessel/">IHK-Notenschlüssel</a>
+        <a href="/notendurchschnitt/">Notendurchschnitt</a>
+        <a href="/lexikon/">Lexikon</a>
+        <a href="/blog/">Blog</a>
+        <a href="/notenverwaltungs-apps-vergleich/">App-Vergleich</a>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="/#datenschutz">Datenschutz</a></li>
+        <li><a href="/#impressum">Impressum</a></li>
+        <li><a href="https://instagram.com/notenrechnerapp" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <div class="footer-tagline">Entwickelt für Lehrkräfte</div>
+      <div class="footer-copy">&copy; 2026 Der Notenrechner. Alle Rechte vorbehalten.</div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const open = !navLinks.classList.contains('open');
+      navToggle.classList.toggle('active', open);
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    function closeMenu() { navToggle.classList.remove('active'); navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
+
+  </script>
+  <script src="/assets/calculations.js?v=20261224"></script>
+  <script src="/assets/notenspiegel.js?v=20261228"></script>
+</body>
+</html>
