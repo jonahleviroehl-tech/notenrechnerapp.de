@@ -17,7 +17,7 @@
 
 ## Vergleich & Alternativen
 
-- [Notenverwaltungs-Apps für Lehrkräfte 2026 — Vergleich](https://notenrechnerapp.de/notenverwaltungs-apps-vergleich/): Acht Apps gegenübergestellt (TeacherTool, TeacherStudio, flixGRADE, Maiß, Lehrmeister, Grady, Lehrerfreund, Der Notenrechner). Plattformen, Preise, Datenschutz-Modelle, Funktionsumfang.
+- [Notenverwaltungs-Apps für Lehrkräfte 2026 — Vergleich](https://notenrechnerapp.de/notenverwaltungs-apps-vergleich/): Neun Apps gegenübergestellt (TeacherTool, TeacherStudio, flixGRADE, Maiß, Lehrmeister, neno, NotenBox, Grady, Der Notenrechner). Geräte, kostenloser Umfang, Preise, Konto und Speicherort nach Herstellerangaben vom 28.12.2026.
 - [Notenschlüssel-Rechner ohne Werbung — werbefreie Alternative](https://notenrechnerapp.de/notenschluessel-rechner/lehrerfreund-alternative/): Werbefreier Notenschlüssel-Rechner mit Knick, IHK und Abitur — ohne Newsletter-Wall, ohne Tracking.
 
 ## Notenschlüssel Bayern (Schulform-spezifisch)
