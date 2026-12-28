@@ -55,7 +55,7 @@
       "description": "Notendurchschnitt aus Schulnoten oder Notenpunkten berechnen. Gewichte frei wählen, schriftlich und mündlich kombinieren, Rechenweg direkt sehen.",
       "url": "https://notenrechnerapp.de/notendurchschnitt/",
       "datePublished": "2026-04-01",
-      "dateModified": "2026-10-20",
+      "dateModified": "2026-12-28",
       "author": {
         "@id": "https://notenrechnerapp.de/#author"
       },
@@ -182,6 +182,7 @@
   <style>
     /* Leistungen als Schreibzeilen unter dem Blatt. Alles Übrige steht in site-enhancements.css. */
     .rechner .avg-calc, .rechner .avg-card { display: contents; }
+    #zeugnisdurchschnitt { scroll-margin-top: 64px; }
     .rechner .avg-result { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto 1fr; min-height: 268px; }
     .rechner .avg-result.leer { grid-template-rows: auto auto 1fr; }
     .rechner .avg-result > * { grid-row: auto; }
@@ -312,6 +313,9 @@
 
           <h3>3. Halbjahresnoten zur Jahresnote zusammenführen</h3>
           <p>Die <strong>Jahresnote</strong> setzt sich an vielen Schulen aus dem ersten und zweiten Halbjahr zusammen — wieder mit lokal vereinbarter Gewichtung. Häufig zählt das zweite Halbjahr stärker (z.&nbsp;B. 40:60), weil dort die Lernfortschritte aus dem ersten Halbjahr eingeflossen sein sollen. Andere Schulen rechnen 50:50. Für den Übergang in die Qualifikationsphase (Q1, Q2) sind <em>beide</em> Halbjahresnoten getrennt relevant — die Jahresnote ist hier kein zusammenfassender Rundungswert, sondern die beiden Halbjahre erscheinen separat als zwei eingebrachte Halbjahresnoten.</p>
+
+          <h2 id="zeugnisdurchschnitt">Zeugnisdurchschnitt berechnen</h2>
+          <p>Für den Schnitt eines ganzen Zeugnisses stellen Sie den Rechner auf Schulnoten, tragen jede Fachnote in eine eigene Zeile ein und lassen das Gewicht bei 1. Die Note für ein einzelnes Fach aus schriftlich und mündlich berechnen Sie unter <a href="/zeugnisnote-berechnen/">Zeugnisnote berechnen</a>.</p>
 
           <h2>Dezimalnote für Bewerbungen</h2>
           <p>Notenpunkte und Dezimalnoten sind unterschiedliche Darstellungen. Eine rechnerische Orientierung für viele Werte liefert (17 − Notenpunkte) ÷ 3; die <a href="/notenpunkte-tabelle/">Notenpunkte-Tabelle</a> ordnet die einzelnen Stufen ein. Diese Orientierung ersetzt weder eine Zeugnisnote noch die Abitur-Gesamtqualifikation. Der Rechner oben zeigt den Mittelwert in der von Ihnen ausgewählten Skala.</p>

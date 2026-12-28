@@ -149,7 +149,7 @@ def normalize_html(source, path):
                     node.pop('aggregateRating', None)
                 if node.get('@type') == 'Person' and node.get('name') == 'Jonah Röhl':
                     node['jobTitle'] = 'Entwickler'
-                if 'dateModified' in node: node['dateModified'] = '2026-10-20'
+                if 'dateModified' in node: node['dateModified'] = max(node['dateModified'], '2026-10-20')
                 for value in node.values(): walk(value)
         walk(data)
         return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n  </script>'
