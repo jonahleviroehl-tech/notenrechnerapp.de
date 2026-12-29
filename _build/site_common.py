@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 APPLE = 'https://apps.apple.com/de/app/der-notenrechner/id1662507346'
 PLAY = 'https://play.google.com/store/apps/details?id=com.notenrechner.App'
-PRICE_TEXT = 'iPhone &amp; iPad: kostenlos laden, eine Klasse frei, Pro optional · Android: kostenlos bei Google Play. Stand: 26.12.2026.'
+PRICE_TEXT = 'iPhone, iPad &amp; Android: kostenlos laden, eine Klasse frei, Pro optional. Stand: 26.12.2026.'
 NP_MAP = dict(zip(range(15, -1, -1), ['1+','1','1-','2+','2','2-','3+','3','3-','4+','4','4-','5+','5','5-','6']))
 
 def replace_element(source, selector, replacement, required=True):
@@ -76,14 +76,14 @@ def normalize_html(source, path):
         'Jetzt kostenlos laden — App Store &amp; Google Play': 'Für iPhone, iPad und Android laden',
         'Erstellt mit notenrechnerapp.de — Kostenlose App im App Store laden': 'Erstellt mit notenrechnerapp.de — Online-Rechner kostenlos nutzen',
         'eine vollständige App-Lösung, kostenlos, ohne Tracking, offline.': 'eine App für Klassen und Noten, ohne Tracking und offline.',
-        'Funktionsumfang, Datenschutz und Preis (kostenlos) entsprechen 1:1 der iOS-Version.': 'Auch auf Android stehen Notenberechnung, Klassenverwaltung und lokale Datenspeicherung zur Verfügung. Die Android-App ist kostenlos. Auf iPhone und iPad laden Sie die App ebenfalls kostenlos, Pro ist optional.',
-        'Funktionsumfang, Datenschutz-Architektur und Kosten entsprechen 1:1 der iOS-Version: vollständig lokal, ohne Cloud, ohne Werbung, kostenlos.': 'Die Android-App arbeitet lokal, ohne Cloud und ohne Werbung. Sie ist bei Google Play kostenlos erhältlich. Auf iPhone und iPad laden Sie die App ebenfalls kostenlos, Pro ist optional.',
-        'keine Werbung — derselbe Stand wie auf iOS.': 'keine Werbung. Auf iPhone und iPad laden Sie die App ebenfalls kostenlos. Dort ist eine Klasse frei, Pro für beliebig viele Klassen ist optional.',
+        'Funktionsumfang, Datenschutz und Preis (kostenlos) entsprechen 1:1 der iOS-Version.': 'Auch auf Android stehen Notenberechnung, Klassenverwaltung und lokale Datenspeicherung zur Verfügung. Wie auf iPhone und iPad laden Sie die App kostenlos, eine Klasse ist frei, Pro ist optional.',
+        'Funktionsumfang, Datenschutz-Architektur und Kosten entsprechen 1:1 der iOS-Version: vollständig lokal, ohne Cloud, ohne Werbung, kostenlos.': 'Die Android-App arbeitet lokal, ohne Cloud und ohne Werbung. Wie auf iPhone und iPad laden Sie die App kostenlos, eine Klasse ist frei, Pro ist optional.',
+        'keine Werbung — derselbe Stand wie auf iOS.': 'keine Werbung. Eine Klasse ist frei, Pro für beliebig viele Klassen ist optional.',
         'Kostenlos. Offline. Ohne Cloud.': 'Offline. Ohne Werbung. Ohne Cloud.',
         '(Android in Kürze) speichert Klassen, Klausuren und Zeugnisnoten — auch das kostenlos, lokal, ohne Cloud.': 'für iPhone, iPad und Android speichert Klassen, Klausuren und Zeugnisnoten lokal, ohne Cloud.',
         'lädt die kostenlose App:': 'nutzt die App für iPhone, iPad oder Android:',
-        'kostenloser Download im App Store, Android-Version in Kürze.': 'iPhone und iPad kostenlos im App Store (Pro optional), Android kostenlos bei Google Play.',
-        'Nichts. Web-Rechner und App sind kostenlos. Keine In-App-Käufe, kein „Pro"-Modell, kein Abonnement. Die App finanziert sich nicht — sie ist ein Projekt aus dem eigenen Schulalltag, kein Geschäftsmodell.': 'Der Web-Rechner ist kostenlos. Die App laden Sie auf iPhone, iPad und Android kostenlos. Auf iPhone und iPad ist eine Klasse frei, Pro für beliebig viele Klassen ist optional.',
+        'kostenloser Download im App Store, Android-Version in Kürze.': 'kostenlos laden im App Store und bei Google Play, eine Klasse frei, Pro optional.',
+        'Nichts. Web-Rechner und App sind kostenlos. Keine In-App-Käufe, kein „Pro"-Modell, kein Abonnement. Die App finanziert sich nicht — sie ist ein Projekt aus dem eigenen Schulalltag, kein Geschäftsmodell.': 'Der Web-Rechner ist kostenlos. Die App laden Sie auf iPhone, iPad und Android kostenlos. Eine Klasse ist frei, Pro für beliebig viele Klassen ist optional.',
         'Entwickelt von einem Lehrer, für Lehrkräfte': 'Entwickelt für Lehrkräfte',
         '12 → 2-': '12 → 2+',
     }

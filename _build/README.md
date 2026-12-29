@@ -23,7 +23,7 @@ Die gemeinsamen Store-Links enthalten nur drei feste Seitengruppen, keine Nutzer
 
 „App laden“ und der App-Hinweis unter den Rechnern zeigen im HTML auf `/#app-download`. `assets/store-ziel.js` tauscht das Ziel beim Antippen: iPhone und iPad in den App Store, Android zu Google Play. Das Ziel samt Kampagne liest es aus den Store-Abzeichen derselben Seite, jede Unterseite braucht also beide. Am Computer und ohne Skript bleibt der Link, wie er ist.
 
-Preisstand Deutschland ab Version 3.2: iOS/iPadOS kostenlos mit einer Klasse, Pro für beliebig viele Klassen als In-App-Kauf, Android kostenlos. Die Website nennt keine Preise für Pro. Vor Preisänderungen sichtbare Aussagen, strukturierte Daten und `llms.txt` zusammen aktualisieren.
+Preisstand Deutschland ab Version 3.2 (iPhone, iPad) und 3.2.1 (Android): kostenlos mit einer Klasse, Pro für beliebig viele Klassen als In-App-Kauf. Wer die Android-App vor Pro genutzt hat, behält alles. Die Website nennt keine Preise für Pro. Vor Preisänderungen sichtbare Aussagen, strukturierte Daten und `llms.txt` zusammen aktualisieren.
 
 ## Startseite: Vorführung „Vom Stapel zur Zeugnisnote“
 
