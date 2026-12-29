@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote, parse_qs
 from collections import Counter
 import json
+import re
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -87,6 +88,8 @@ for file in [ROOT / 'llms.txt', *(ROOT / urlparse(url).path.lstrip('/') / 'index
     source = file.read_text()
     check('5,99' not in source and '5.99' not in source, f'{file.relative_to(ROOT)}: outdated price')
     check('[Release-' not in source, f'{file.relative_to(ROOT)}: release date missing')
+    # Since 3.2.1 Android has Pro as well: pages must not promise the whole app for free there.
+    check(not re.search(r'Android(</a>)?: (derzeit )?kostenlos bei|Android ist die App kostenlos|Android-(App|Version)( gibt es| ist)? kostenlos|keine In-App-Käufe', source), f'{file.relative_to(ROOT)}: outdated Android price')
 
 if errors:
     for error in errors: print(error)
